@@ -1,12 +1,12 @@
 # Slot 04: Hard — GoEmotions prompt ladder
 
 **Goal:** Four pre-planned GoEmotions prompt variants evaluated on the 500-example dev slice, the best dev variant scored once on the 1,000-example test slice, and `reports/04-hard-goemotions.md`.
-**Read:** `work/RULES.md`, `work/STATUS.md`, `README.md`, `docs/harness.md`, `data/DATASETS.md`, `data/goemotions/labels.json`, `reports/02-easy-agnews.md` (pinned model ID only), `work/slots/04-hard-goemotions.md`.
-**Needs:** Slots 01 and 02 done, U1 done (`.env` present). If missing, stop.
+**Read:** `work/RULES.md`, `work/STATUS.md`, `README.md`, `docs/harness.md`, `data/DATASETS.md`, `data/goemotions/labels.json`, `config/model.json`, `reports/02-easy-agnews.md` (pinned model ID only), `work/slots/04-hard-goemotions.md`.
+**Needs:** Slots 01 and 02 done, U1 done, and this slot running on the assigned builder machine in its own checkout, with `.env` holding the key for the provider in `config/model.json`. If missing, stop. Do not edit `.env` or `config/model.json` in this slot.
 
 ## Do
 
-1. **Preflight and model check.** Run `.venv/bin/python -m evalkit preflight`; show real output. The actual model ID returned must equal the pinned model ID in `reports/02-easy-agnews.md`. If it differs or preflight fails, stop and report; do not choose another model.
+1. **Preflight and model check.** Run `.venv/bin/python -m evalkit preflight`; show real output. The actual model ID returned must equal `actual_model` in `config/model.json` and the pinned model ID in `reports/02-easy-agnews.md`. If it differs or preflight fails, stop and report; do not choose another model or edit config.
 
 2. **Write four prompt variants** in `prompts/04-goemotions/` (`dataset: "goemotions"`, `output_schema: "multi"`). Use only the 28 canonical labels from `labels.json` (27 emotions + `neutral`); never include dev/test examples; definitions and few-shot examples may be grounded only in `labels.json` and `data/goemotions/train_pool.jsonl`:
    - `v0_single_label.json`: zero-shot; list all 28 labels; tell the model to choose exactly one best label and return `{"labels": ["<label>"]}`. This is the single-label baseline; it is scored with the same multi-label scorer on the same dev slice.
@@ -32,10 +32,11 @@
    - caveats: public benchmark, pretraining contamination unverifiable, single run, slice from official test split, CIs, annotator disagreement/ambiguity, rare-label support is small (show support).
    - exact commands used.
 
-7. Commit on `slot-04`; set slot 04 to `review` in `work/STATUS.md`; update handover notes; stop.
+7. Commit prompts, `runs/`, and the report on `slot-04`; set slot 04 to `review` in `work/STATUS.md`; update handover notes; push the branch if `origin` exists; stop.
 
 ## Check
 
+- `config/model.json` is unchanged from `main`; preflight's actual model ID equals its `actual_model`.
 - `validate-prompt` passes for all four files; few-shot examples come only from `train_pool.jsonl` (ids listed), with at least one example per covered label.
 - Dev run directories exist for v0–v3 with n=500 each and `metrics.json`; same provider/actual model/settings.
 - Exactly one test run exists for the selected variant with n=1,000 and `--allow-test`.
