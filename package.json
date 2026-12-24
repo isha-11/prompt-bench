@@ -1,0 +1,22 @@
+{
+  "name": "prompt-bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-tested prompt evaluation harness for AG News, BANKING77 and GoEmotions",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "evalkit": "bin/evalkit.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify:slices": "node scripts/verify-slices.js",
+    "build:slices": "node scripts/build-slices.js"
+  },
+  "dependencies": {
+    "dotenv": "18.0.10",
+    "hyparquet": "1.35.3"
+  }
+}

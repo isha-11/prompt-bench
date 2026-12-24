@@ -1,0 +1,101 @@
+{
+  "dataset": "agnews",
+  "hf_id": "fancyzhx/ag_news",
+  "hf_config": "default",
+  "source": "Hugging Face parquet export (refs/convert/parquet) listed by datasets-server /parquet; label names from datasets-server /info",
+  "source_files": {
+    "test": "https://huggingface.co/datasets/fancyzhx/ag_news/resolve/refs%2Fconvert%2Fparquet/default/test/0000.parquet",
+    "train": "https://huggingface.co/datasets/fancyzhx/ag_news/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet"
+  },
+  "source_rows": {
+    "test": 7600,
+    "train": 120000
+  },
+  "seed": 42,
+  "created_at": "2026-12-24T21:06:08.484Z",
+  "task": "single",
+  "sizes": {
+    "dev": 400,
+    "test": 1000,
+    "train_pool": 400
+  },
+  "label_mapping": {},
+  "stratification": {
+    "method": "gold label",
+    "dev": {
+      "World": 100,
+      "Sports": 100,
+      "Business": 100,
+      "Sci/Tech": 100
+    },
+    "test": {
+      "World": 250,
+      "Sports": 250,
+      "Business": 250,
+      "Sci/Tech": 250
+    },
+    "available_after_dedup": {
+      "World": 1900,
+      "Sports": 1900,
+      "Business": 1900,
+      "Sci/Tech": 1900
+    },
+    "label_frequency_official_test": {
+      "World": 1900,
+      "Sports": 1900,
+      "Business": 1900,
+      "Sci/Tech": 1900
+    }
+  },
+  "support": {
+    "dev": {
+      "World": 100,
+      "Sports": 100,
+      "Business": 100,
+      "Sci/Tech": 100
+    },
+    "test": {
+      "World": 250,
+      "Sports": 250,
+      "Business": 250,
+      "Sci/Tech": 250
+    },
+    "train_pool": {
+      "World": 100,
+      "Sports": 100,
+      "Business": 100,
+      "Sci/Tech": 100
+    }
+  },
+  "duplicates": {
+    "normalization": "lowercase + collapse whitespace + trim",
+    "duplicate_rows_in_official_test": 0,
+    "dropped_from_source_test": 0,
+    "within_dev": 0,
+    "within_test": 0,
+    "dev_test_overlap": 0
+  },
+  "leakage": {
+    "official_train_overlap": {
+      "dev": 1,
+      "test": 3
+    },
+    "train_pool_overlap": {
+      "dev": 0,
+      "test": 0
+    },
+    "note": "Exact normalized-text matches. Source data is not edited for train overlap; train_pool excludes any text that appears in dev/test."
+  },
+  "train_pool": {
+    "rule": "seeded shuffle of official train, first 100 unique rows per label",
+    "excluded_eval_text_matches": 4,
+    "excluded_duplicates": 151,
+    "available_in_train": {
+      "World": 29982,
+      "Sports": 29977,
+      "Business": 29955,
+      "Sci/Tech": 29931
+    },
+    "multi_label_rows": null
+  }
+}

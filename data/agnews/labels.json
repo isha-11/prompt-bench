@@ -1,0 +1,11 @@
+{
+  "dataset": "agnews",
+  "task": "single",
+  "labels": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ],
+  "label_notes": "Source news categories from the AG corpus (annotations_creators: found). Order follows the dataset ClassLabel ids 0-3."
+}

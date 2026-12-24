@@ -4,7 +4,7 @@
 
 | Slot | Work | Needs | State |
 |---|---|---|---|
-| 01 | Harness, data slices, offline tests | — | todo |
+| 01 | Harness, data slices, offline tests | — | doing |
 | U1 | **User:** put the provider key in `.env` on each live-builder machine (deepseek and grok), then mark U1 done | 01 | todo |
 | 02 | Easy: AG News prompt ladder + report | 01, U1 | todo |
 | 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | todo |

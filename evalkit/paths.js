@@ -1,0 +1,18 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+export const DATASETS = ['agnews', 'banking77', 'goemotions'];
+export const SPLITS = ['dev', 'test'];
+
+export function resolvePaths(root = PROJECT_ROOT, overrides = {}) {
+  return {
+    root,
+    dataDir: overrides.dataDir ?? path.join(root, 'data'),
+    runsDir: overrides.runsDir ?? path.join(root, 'runs'),
+    cacheDir: overrides.cacheDir ?? path.join(root, 'cache'),
+    configPath: overrides.configPath ?? path.join(root, 'config', 'model.json'),
+    envPath: overrides.envPath ?? path.join(root, '.env'),
+  };
+}
