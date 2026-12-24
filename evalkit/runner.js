@@ -64,7 +64,12 @@ export async function runEval({ promptPath, split, allowTest = false, limit = nu
   let rows = loadSplit(paths.dataDir, prompt.dataset, split);
   if (limit != null) rows = rows.slice(0, limit);
 
-  const chat = cachedChat({ client, cache: createCache(paths.cacheDir), baseUrl: provider.baseUrl });
+  const chat = cachedChat({
+    client,
+    cache: createCache(paths.cacheDir),
+    baseUrl: provider.baseUrl,
+    accept: (response) => response.model === config.actual_model,
+  });
   const predictions = new Array(rows.length);
   const modelIds = new Set();
   let liveCalls = 0;

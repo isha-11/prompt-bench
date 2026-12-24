@@ -21,6 +21,31 @@ export function createRateLimiter(rpm, { now = () => Date.now(), sleep = default
   };
 }
 
+/** HTTP 200 whose body is an error or has no usable choice: not a model answer, never cached. */
+export class MalformedResponseError extends Error {
+  constructor(detail) {
+    super(`malformed chat response: ${detail}`);
+    this.name = 'MalformedResponseError';
+  }
+}
+
+export function extractChat(data) {
+  if (!data || typeof data !== 'object') throw new MalformedResponseError('body is not a JSON object');
+  if (data.error) throw new MalformedResponseError(`error in body: ${JSON.stringify(data.error).slice(0, 300)}`);
+  const choice = Array.isArray(data.choices) ? data.choices[0] : undefined;
+  if (!choice || typeof choice !== 'object') throw new MalformedResponseError('no choices');
+  const message = choice.message;
+  if (!message || typeof message !== 'object') throw new MalformedResponseError('choice has no message');
+  if (message.content !== null && message.content !== undefined && typeof message.content !== 'string') {
+    throw new MalformedResponseError('message content is not a string');
+  }
+  return {
+    model: typeof data.model === 'string' && data.model !== '' ? data.model : null,
+    content: message.content ?? '',
+    finish_reason: choice.finish_reason ?? null,
+  };
+}
+
 export function parseRetryAfter(value, now = Date.now()) {
   if (value === null || value === undefined || value === '') return null;
   const seconds = Number(value);
@@ -32,6 +57,7 @@ export function parseRetryAfter(value, now = Date.now()) {
 
 export function isRetryable(err) {
   if (err instanceof HttpError) return err.status === 429 || err.status >= 500;
+  if (err instanceof MalformedResponseError) return true;
   // Network failures and timeouts from fetch.
   return err?.name === 'TimeoutError' || err?.name === 'AbortError' || err?.name === 'TypeError';
 }
@@ -86,13 +112,7 @@ export function createHttpClient({ baseUrl, apiKey, rpm, timeoutMs = 60_000, max
   return {
     stats,
     async chat({ model, messages, temperature, max_tokens }) {
-      const data = await retrying(() => request('POST', '/chat/completions', { model, messages, temperature, max_tokens }));
-      const choice = data?.choices?.[0];
-      return {
-        model: typeof data?.model === 'string' && data.model !== '' ? data.model : null,
-        content: typeof choice?.message?.content === 'string' ? choice.message.content : '',
-        finish_reason: choice?.finish_reason ?? null,
-      };
+      return retrying(async () => extractChat(await request('POST', '/chat/completions', { model, messages, temperature, max_tokens })));
     },
     async listModels() {
       const data = await retrying(() => request('GET', '/models'));

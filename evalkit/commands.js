@@ -62,20 +62,37 @@ export function scoreRun({ runDir, paths }) {
   );
   if (changed) writeJsonl(path.join(runDir, 'predictions.jsonl'), updated);
   writeJson(path.join(runDir, 'metrics.json'), metrics);
+  if (meta.invalid_count !== metrics.invalid_count) {
+    meta.invalid_count = metrics.invalid_count;
+    meta.rescored_at = new Date().toISOString();
+    writeJson(path.join(runDir, 'meta.json'), meta);
+  }
   return { meta, metrics, changed };
 }
 
 /** Table of runs on the same dataset/split with deltas (and paired-bootstrap delta CIs) vs the first run. */
-export function compareRuns({ runDirs, paths, allowTest = false }) {
+const SAME_SETTINGS = [
+  ['provider', (m) => m.provider],
+  ['requested_model', (m) => m.requested_model],
+  ['actual_model', (m) => m.actual_model],
+  ['temperature', (m) => m.params?.temperature],
+  ['max_tokens', (m) => m.params?.max_tokens],
+];
+
+export function compareRuns({ runDirs, paths }) {
   if (runDirs.length === 0) throw new Error('compare needs at least one --runs directory');
   const runs = runDirs.map((dir) => ({ dir, ...readRun(dir) }));
   const { dataset, split, task } = runs[0].meta;
   for (const r of runs) {
     if (r.meta.dataset !== dataset || r.meta.split !== split) throw new Error(`cannot compare ${r.dir}: different dataset/split`);
-    if (r.meta.actual_model !== runs[0].meta.actual_model) throw new Error(`cannot compare ${r.dir}: different actual model`);
+    for (const [name, get] of SAME_SETTINGS) {
+      if (get(r.meta) !== get(runs[0].meta)) {
+        throw new Error(`cannot compare ${r.dir}: ${name} is ${JSON.stringify(get(r.meta))}, first run has ${JSON.stringify(get(runs[0].meta))}`);
+      }
+    }
     if (!r.metrics) throw new Error(`${r.dir} has no metrics.json; run score first`);
   }
-  if (split !== 'dev' && !allowTest) throw new Error('compare is for dev runs; never tune on test');
+  if (split !== 'dev') throw new Error('compare is for dev runs only; never tune on test');
   const labelsInfo = loadLabels(paths.dataDir, dataset);
   const names = primaryMetricNames(task);
   const base = runs[0];

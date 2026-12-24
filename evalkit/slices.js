@@ -277,6 +277,11 @@ export function verifyDataset(dataDir, name) {
   const testTexts = new Set(split.test.map((r) => normalizeText(r.text)));
   const devTestOverlap = [...testTexts].filter((t) => devTexts.has(t)).length;
   if (devTestOverlap) errors.push(`${name}: ${devTestOverlap} normalized texts appear in both dev and test`);
+  const recorded = meta.duplicates ?? {};
+  const measured = { within_dev: dupWithin.dev, within_test: dupWithin.test, dev_test_overlap: devTestOverlap };
+  for (const [k, v] of Object.entries(measured)) {
+    if (recorded[k] !== v) errors.push(`${name}: slices_meta.json duplicates.${k} is ${recorded[k]}, measured ${v}`);
+  }
 
   // Label support and exact stratification.
   const support = { dev: supportTable(split.dev, labels), test: supportTable(split.test, labels), train_pool: supportTable(split.train_pool, labels) };

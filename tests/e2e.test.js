@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readJson, readJsonl, writeJson } from '../evalkit/io.js';
-import { runCommand, preflightCommand, compareRuns, listErrors } from '../evalkit/commands.js';
+import { runCommand, preflightCommand, compareRuns, listErrors, scoreRun } from '../evalkit/commands.js';
+import { createHttpClient } from '../evalkit/client.js';
 import { resolveRequestSettings } from '../evalkit/config.js';
 import { getProvider } from '../evalkit/providers.js';
 import { main, HELP } from '../evalkit/cli.js';
@@ -154,6 +155,90 @@ test('run stops when a response model differs from config actual_model', async (
     /differs from config\/model\.json actual_model/,
   );
   assert.equal(fs.existsSync(path.join(root, 'runs', 'agnews', 'dev', 'mismatch')), false);
+
+  // The wrong-model response was not cached: a healthy rerun completes and re-asks only that row.
+  const healthy = fakeClient(perfectResponder);
+  const r = await runCommand({ promptPath: path.join(root, 'prompts/agnews/mismatch.json'), split: 'dev', paths, env: {}, makeClient: injected(healthy), log: quiet });
+  assert.equal(r.metrics.accuracy, 1);
+  assert.deepEqual(r.meta.actual_model_ids_returned, ['vendor/model-a']);
+  assert.equal(r.meta.live_calls + r.meta.cache_hits, 6);
+  assert.ok(r.meta.live_calls >= 1 && r.meta.live_calls === healthy.calls.length);
+});
+
+function httpInjected(fetchImpl) {
+  return (providerName) => {
+    const provider = getProvider(providerName);
+    const settings = resolveRequestSettings(providerName, {});
+    return { provider, settings, client: createHttpClient({ baseUrl: provider.baseUrl, apiKey: 'test', rpm: 60_000, fetchImpl, sleep: async () => {} }) };
+  };
+}
+
+function httpResponse(body) {
+  return { ok: true, status: 200, headers: { get: () => null }, text: async () => JSON.stringify(body) };
+}
+
+test('an error sent with HTTP 200 stops the run instead of scoring invalid answers, and is not cached', async () => {
+  const { root, paths } = project;
+  writeJson(path.join(root, 'prompts', 'agnews', 'http200.json'), { ...readJson(path.join(root, 'prompts/agnews/baseline.json')), name: 'http200', system: 'http200 system' });
+  const promptPath = path.join(root, 'prompts/agnews/http200.json');
+  let broken = 0;
+  const brokenFetch = async () => {
+    broken++;
+    return httpResponse({ error: { message: 'upstream overloaded' } });
+  };
+  await assert.rejects(runCommand({ promptPath, split: 'dev', paths, env: {}, makeClient: httpInjected(brokenFetch), log: quiet }), /malformed chat response/);
+  assert.equal(broken, 12, 'two concurrent rows, each first request plus 5 retries');
+  assert.equal(fs.existsSync(path.join(root, 'runs', 'agnews', 'dev', 'http200')), false);
+
+  const healthyFetch = async (url, init) => {
+    const messages = JSON.parse(init.body).messages;
+    return httpResponse({ model: 'vendor/model-a', choices: [{ message: { content: perfectResponder(messages) }, finish_reason: 'stop' }] });
+  };
+  const r = await runCommand({ promptPath, split: 'dev', paths, env: {}, makeClient: httpInjected(healthyFetch), log: quiet });
+  assert.equal(r.meta.live_calls, 6);
+  assert.equal(r.meta.invalid_count, 0);
+  assert.equal(r.metrics.accuracy, 1);
+});
+
+test('compare refuses runs with different decoding settings or models', async () => {
+  const { root, paths } = project;
+  const base = path.join(root, 'runs', 'agnews', 'dev', 'baseline');
+  const other = path.join(root, 'runs', 'agnews', 'dev', 'fewshot');
+  const copy = path.join(root, 'runs', 'agnews', 'dev', 'fewshot_short');
+  fs.cpSync(other, copy, { recursive: true });
+  const meta = readJson(path.join(copy, 'meta.json'));
+  writeJson(path.join(copy, 'meta.json'), { ...meta, params: { ...meta.params, max_tokens: 8, max_tokens_overridden: true } });
+  assert.throws(() => compareRuns({ runDirs: [base, copy], paths }), /max_tokens is 8, first run has 256/);
+  writeJson(path.join(copy, 'meta.json'), { ...meta, requested_model: 'vendor/model-b' });
+  assert.throws(() => compareRuns({ runDirs: [base, copy], paths }), /requested_model/);
+  writeJson(path.join(copy, 'meta.json'), { ...meta, params: { ...meta.params, temperature: 0.7 } });
+  assert.throws(() => compareRuns({ runDirs: [base, copy], paths }), /temperature/);
+  assert.equal(compareRuns({ runDirs: [base, other], paths }).rows.length, 2);
+});
+
+test('score keeps meta.json invalid_count in step with metrics.json', async () => {
+  const { root, paths } = project;
+  const dir = path.join(root, 'runs', 'agnews', 'dev', 'baseline_rescore');
+  fs.cpSync(path.join(root, 'runs', 'agnews', 'dev', 'baseline'), dir, { recursive: true });
+  assert.equal(readJson(path.join(dir, 'meta.json')).invalid_count, 1);
+  const preds = readJsonl(path.join(dir, 'predictions.jsonl')).map((p) => (p.valid ? p : { ...p, raw: `{"label": "${p.gold}"}` }));
+  fs.writeFileSync(path.join(dir, 'predictions.jsonl'), preds.map((p) => JSON.stringify(p)).join('\n') + '\n');
+  const { changed } = scoreRun({ runDir: dir, paths });
+  assert.equal(changed, 1);
+  assert.equal(readJson(path.join(dir, 'metrics.json')).invalid_count, 0);
+  const meta = readJson(path.join(dir, 'meta.json'));
+  assert.equal(meta.invalid_count, 0);
+  assert.ok(meta.rescored_at);
+});
+
+test('CLI rejects mistyped options and extra arguments before doing any work', async () => {
+  const { root, paths } = project;
+  const prompt = path.join(root, 'prompts/agnews/baseline.json');
+  await assert.rejects(main(['run', '--prompt', prompt, '--split', 'dev', '--limt', '5'], { paths, env: {}, log: quiet }), /run: unknown option\(s\) --limt/);
+  await assert.rejects(main(['compare', '--runs', 'a', '--allow-test'], { paths, env: {}, log: quiet }), /compare: unknown option\(s\) --allow-test/);
+  await assert.rejects(main(['preflight', '--provider', 'nvidia'], { paths, env: {}, log: quiet }), /preflight: unknown option/);
+  await assert.rejects(main(['validate-prompt', prompt, 'extra.json'], { paths, env: {}, log: quiet }), /unexpected argument/);
+  await assert.rejects(main(['bogus'], { paths, env: {}, log: quiet }), /unknown command "bogus"/);
 });
 
 test('run fails clearly without config/model.json or with null actual_model', async () => {

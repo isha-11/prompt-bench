@@ -55,6 +55,28 @@ export function parseArgs(argv) {
   return args;
 }
 
+// Options and number of positional arguments each command accepts; anything else is an error.
+const COMMAND_OPTIONS = {
+  models: { options: ['provider'], positional: 0 },
+  preflight: { options: [], positional: 0 },
+  run: { options: ['prompt', 'split', 'allow-test', 'limit'], positional: 0 },
+  score: { options: ['run'], positional: 0 },
+  compare: { options: ['runs'], positional: 0 },
+  errors: { options: ['run', 'limit'], positional: 0 },
+  'validate-prompt': { options: [], positional: 1 },
+};
+
+function checkArgs(command, args, rest) {
+  const spec = COMMAND_OPTIONS[command];
+  if (!spec) throw new Error(`unknown command "${command}". Run "node bin/evalkit.js help".`);
+  const unknown = Object.keys(args).filter((k) => k !== '_' && !spec.options.includes(k));
+  if (unknown.length) {
+    const allowed = spec.options.length ? spec.options.map((o) => `--${o}`).join(', ') : 'none';
+    throw new Error(`${command}: unknown option(s) ${unknown.map((k) => `--${k}`).join(', ')} (allowed: ${allowed})`);
+  }
+  if (rest.length > spec.positional) throw new Error(`${command}: unexpected argument(s): ${rest.slice(spec.positional).join(' ')}`);
+}
+
 function intOption(value, name) {
   if (value === undefined) return null;
   const n = Number(value);
@@ -69,6 +91,7 @@ export async function main(argv, { paths = resolvePaths(), log = console.log, en
     log(HELP);
     return 0;
   }
+  checkArgs(command, args, rest);
   const abs = (p) => path.resolve(p);
 
   switch (command) {
@@ -107,7 +130,7 @@ export async function main(argv, { paths = resolvePaths(), log = console.log, en
     }
     case 'compare': {
       if (!args.runs?.length) throw new Error('compare needs --runs <dir> [<dir> ...]');
-      log(formatCompare(compareRuns({ runDirs: args.runs.map(abs), paths, allowTest: Boolean(args['allow-test']) })));
+      log(formatCompare(compareRuns({ runDirs: args.runs.map(abs), paths })));
       return 0;
     }
     case 'errors': {
@@ -116,14 +139,13 @@ export async function main(argv, { paths = resolvePaths(), log = console.log, en
       return 0;
     }
     case 'validate-prompt': {
-      const file = rest[0] ?? args.prompt;
+      const file = rest[0];
       if (!file) throw new Error('validate-prompt needs <path>');
       const { ok, errors } = validatePromptCommand({ promptPath: abs(file), paths });
       if (ok) log(`OK ${file}`);
       else log(`INVALID ${file}\n  - ${errors.join('\n  - ')}`);
       return ok ? 0 : 1;
     }
-    default:
-      throw new Error(`unknown command "${command}". Run "node bin/evalkit.js help".`);
   }
+  throw new Error(`unknown command "${command}"`);
 }
