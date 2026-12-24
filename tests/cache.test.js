@@ -44,6 +44,28 @@ test('a cache hit avoids a client call', async () => {
   assert.equal(client.calls.length, 1);
 });
 
+test('rejected responses are not cached, and stored entries that fail accept are misses', async () => {
+  const cache = createCache(dir);
+  const call = { model: 'm', messages: [{ role: 'user', content: 'accept-test' }], temperature: 0, max_tokens: 256 };
+  const accept = (r) => r.model === 'vendor/model-a';
+
+  const wrong = fakeClient(() => '{"label": "World"}', { model: 'vendor/other' });
+  const first = await cachedChat({ client: wrong, cache, baseUrl: req.baseUrl, accept })(call);
+  assert.equal(first.cached, false);
+  assert.equal(cache.get(first.key), null, 'wrong-model response must not be stored');
+
+  // An entry written before this rule existed is ignored, then replaced by the healthy response.
+  cache.set(first.key, { model: 'vendor/other', content: 'stale', finish_reason: 'stop' });
+  const healthy = fakeClient(() => '{"label": "Sports"}');
+  const second = await cachedChat({ client: healthy, cache, baseUrl: req.baseUrl, accept })(call);
+  assert.equal(second.cached, false);
+  assert.equal(healthy.calls.length, 1);
+  assert.equal(cache.get(first.key).model, 'vendor/model-a');
+  const third = await cachedChat({ client: healthy, cache, baseUrl: req.baseUrl, accept })(call);
+  assert.equal(third.cached, true);
+  assert.equal(healthy.calls.length, 1);
+});
+
 test('failed calls are not cached', async () => {
   let n = 0;
   const client = {

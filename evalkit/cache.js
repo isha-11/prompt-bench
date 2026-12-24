@@ -29,14 +29,18 @@ export function createCache(dir) {
   };
 }
 
-/** Wraps a client so identical requests are served from cache. Returns { response, cached }. */
-export function cachedChat({ client, cache, baseUrl }) {
+/**
+ * Wraps a client so identical requests are served from cache. Returns { response, cached }.
+ * Only responses that pass `accept` are stored, and stored entries that fail it are treated as misses,
+ * so a rejected response (for example from the wrong model) never blocks later reruns.
+ */
+export function cachedChat({ client, cache, baseUrl, accept = () => true }) {
   return async function chat({ model, messages, temperature, max_tokens }) {
     const key = cacheKey({ baseUrl, model, messages, params: { temperature, max_tokens } });
     const hit = cache.get(key);
-    if (hit) return { response: hit, cached: true, key };
+    if (hit && accept(hit)) return { response: hit, cached: true, key };
     const response = await client.chat({ model, messages, temperature, max_tokens });
-    cache.set(key, { ...response, cached_at: new Date().toISOString() });
+    if (accept(response)) cache.set(key, { ...response, cached_at: new Date().toISOString() });
     return { response, cached: false, key };
   };
 }

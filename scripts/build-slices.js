@@ -100,6 +100,9 @@ async function buildOne(name) {
   const trainTexts = new Set(trainRows.map((r) => normalizeText(r.text)));
   const poolTexts = new Set(poolOut.map((r) => normalizeText(r.text)));
   const testNorm = testRows.map((r) => normalizeText(r.text));
+  const duplicatesWithin = (rows) => rows.length - new Set(rows.map((r) => normalizeText(r.text))).size;
+  const devNorm = new Set(devOut.map((r) => normalizeText(r.text)));
+  const devTestOverlap = testOut.filter((r) => devNorm.has(normalizeText(r.text))).length;
 
   const meta = {
     dataset: name,
@@ -123,9 +126,9 @@ async function buildOne(name) {
       normalization: 'lowercase + collapse whitespace + trim',
       duplicate_rows_in_official_test: testNorm.length - new Set(testNorm).size,
       dropped_from_source_test: duplicatesDroppedFromSource,
-      within_dev: 0,
-      within_test: 0,
-      dev_test_overlap: 0,
+      within_dev: duplicatesWithin(devOut),
+      within_test: duplicatesWithin(testOut),
+      dev_test_overlap: devTestOverlap,
     },
     leakage: {
       official_train_overlap: { dev: overlapCount(devOut, trainTexts), test: overlapCount(testOut, trainTexts) },

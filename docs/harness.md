@@ -46,8 +46,8 @@ No other keys are allowed. Messages are built as: system, each few-shot user + a
 - Endpoints: `POST /chat/completions` and `GET /models`, over plain `fetch` (no vendor SDK).
 - Decoding: `temperature` 0, `max_tokens` 256. Same settings for every variant in a tier. Recorded in `meta.json` under `params`.
 - Concurrency 2. One shared rate limiter spaces request starts at least `60000 / rpm` ms apart: 35 RPM for nvidia, 25 RPM for gemini. Timeout 60 s per request.
-- On 429, 5xx or a network error: up to 5 retries with exponential backoff (1 s, 2 s, 4 s, ... capped at 60 s), waiting at least `Retry-After` when sent. After the last retry the run stops and reports the error. Other 4xx errors are not retried.
-- **Cache** (`cache/`, gitignored, machine-local): successful responses stored by `sha256` of the stable JSON of (base URL, requested model, messages, `temperature`, `max_tokens`). Failures are never cached.
+- On 429, 5xx, a network error, or an HTTP 200 whose body is an error or has no usable `choices[0].message`: up to 5 retries with exponential backoff (1 s, 2 s, 4 s, ... capped at 60 s), waiting at least `Retry-After` when sent. After the last retry the run stops and reports the error, and no outputs are written. Other 4xx errors are not retried. A well-formed reply whose `content` is `null` counts as an empty model answer (scored invalid).
+- **Cache** (`cache/`, gitignored, machine-local): successful responses stored by `sha256` of the stable JSON of (base URL, requested model, messages, `temperature`, `max_tokens`). Only responses whose `model` equals `config/model.json` `actual_model` are stored; failures, malformed bodies and wrong-model responses are never cached. A stored entry with a different model is ignored and re-requested, so a bad response never blocks a rerun and `cache/` never needs deleting.
 - **Resume:** re-running the same command on the same machine is served from cache with no new API calls (`meta.json` shows `cache_hits`). A different machine has no cache, so it makes live calls again; keep each slot on one machine.
 
 ## Commands
@@ -57,10 +57,12 @@ No other keys are allowed. Messages are built as: system, each few-shot user + a
 | `models --provider nvidia\|gemini` | Lists model IDs from `/models`. Needs that provider's key. |
 | `preflight` | Reads `config/model.json`; makes 5 live AG News dev calls (not cached); prints the model ID, raw output and parsed output for each, then `PASS` or `FAIL`. Fails if any response lacks a model ID, the IDs disagree, or an output does not parse. Never edits config. |
 | `run --prompt <path> --split dev\|test [--allow-test] [--limit N]` | Runs one variant. `--split test` needs `--allow-test`. `--limit` is for debugging and writes under `cache/debug-runs/`, not `runs/`. |
-| `score --run <dir>` | Offline: re-parses each stored raw output with the current parser and recomputes `metrics.json`. |
-| `compare --runs <dir>...` | Dev table; deltas against the first run, each with a paired-bootstrap 95% CI. Refuses runs on different datasets, splits or models, and refuses test runs. |
+| `score --run <dir>` | Offline: re-parses each stored raw output with the current parser and recomputes `metrics.json`. If the invalid count changes, `meta.json` `invalid_count` is updated and `rescored_at` added. |
+| `compare --runs <dir>...` | Dev table; deltas against the first run, each with a paired-bootstrap 95% CI. Refuses runs whose dataset, split, provider, requested model, actual model, `temperature` or `max_tokens` differ, and refuses test runs (there is no override). |
 | `errors --run <dir> [--limit N]` | Misclassified or invalid rows with gold, prediction and text. |
 | `validate-prompt <path>` | Validates a prompt file. |
+
+Each command accepts only the options listed above. A mistyped or unknown option (for example `--limt`) or an extra argument is an error, so a debug run can never silently become a full live run.
 
 ## Outputs (committed)
 

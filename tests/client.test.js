@@ -1,6 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHttpClient, withRetry, HttpError, parseRetryAfter, backoffMs, createRateLimiter } from '../evalkit/client.js';
+import {
+  createHttpClient,
+  withRetry,
+  HttpError,
+  MalformedResponseError,
+  extractChat,
+  parseRetryAfter,
+  backoffMs,
+  createRateLimiter,
+} from '../evalkit/client.js';
 
 function response(status, body, headers = {}) {
   return {
@@ -53,6 +62,37 @@ test('does not retry other 4xx errors', async () => {
   const client = createHttpClient({ baseUrl: 'https://x.test/v1', apiKey: 'k', rpm: 60_000, fetchImpl, sleep: async () => {} });
   await assert.rejects(client.chat({ model: 'm', messages: [], temperature: 0, max_tokens: 1 }), (err) => err instanceof HttpError && err.status === 401);
   assert.equal(fetchImpl.calls.length, 1);
+});
+
+test('HTTP 200 with an error body or no choices is retried, not returned as an empty answer', async () => {
+  const fetchImpl = fakeFetch([response(200, { error: { message: 'overloaded' } }), response(200, { choices: [] }), response(200, { id: 'x' }), ok]);
+  const client = createHttpClient({ baseUrl: 'https://x.test/v1', apiKey: 'k', rpm: 60_000, fetchImpl, sleep: async () => {} });
+  const res = await client.chat({ model: 'm', messages: [], temperature: 0, max_tokens: 1 });
+  assert.equal(res.content, '{"label":"World"}');
+  assert.equal(fetchImpl.calls.length, 4);
+  assert.equal(client.stats.retries, 3);
+});
+
+test('a persistent malformed HTTP 200 fails after 5 retries', async () => {
+  const fetchImpl = fakeFetch([response(200, { choices: [{ finish_reason: 'stop' }] })]);
+  const client = createHttpClient({ baseUrl: 'https://x.test/v1', apiKey: 'k', rpm: 60_000, fetchImpl, sleep: async () => {} });
+  await assert.rejects(
+    client.chat({ model: 'm', messages: [], temperature: 0, max_tokens: 1 }),
+    (err) => err instanceof MalformedResponseError && /choice has no message/.test(err.message),
+  );
+  assert.equal(fetchImpl.calls.length, 6);
+});
+
+test('extractChat rejects bodies without a usable message', () => {
+  assert.throws(() => extractChat(null), MalformedResponseError);
+  assert.throws(() => extractChat({ error: 'quota' }), /error in body/);
+  assert.throws(() => extractChat({ choices: [] }), /no choices/);
+  assert.throws(() => extractChat({ choices: [{ message: { content: 5 } }] }), /not a string/);
+  assert.deepEqual(extractChat({ model: 'a', choices: [{ message: { content: 'hi' }, finish_reason: 'length' }] }), {
+    model: 'a',
+    content: 'hi',
+    finish_reason: 'length',
+  });
 });
 
 test('missing model field is reported as null; null content becomes empty string', async () => {

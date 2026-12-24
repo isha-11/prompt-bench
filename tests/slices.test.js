@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { PROJECT_ROOT, DATASETS } from '../evalkit/paths.js';
-import { readJsonl, readJson } from '../evalkit/io.js';
+import { readJsonl, readJson, writeJson } from '../evalkit/io.js';
 import { allocate, buildEvalSlices, buildTrainPool, normalizeText, rarestLabel, verifyDataset, SLICE_SPECS } from '../evalkit/slices.js';
 
 const dataDir = path.join(PROJECT_ROOT, 'data');
@@ -82,6 +84,20 @@ for (const name of DATASETS) {
     }
   });
 }
+
+test('verification flags recorded duplicate counts that disagree with the data', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'evalkit-slices-'));
+  try {
+    fs.cpSync(path.join(dataDir, 'agnews'), path.join(tmp, 'agnews'), { recursive: true });
+    const metaFile = path.join(tmp, 'agnews', 'slices_meta.json');
+    const meta = readJson(metaFile);
+    assert.deepEqual(verifyDataset(tmp, 'agnews').errors, []);
+    writeJson(metaFile, { ...meta, duplicates: { ...meta.duplicates, within_dev: 3 } });
+    assert.match(verifyDataset(tmp, 'agnews').errors.join('\n'), /duplicates\.within_dev is 3, measured 0/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
 
 test('label lists: AG News order, BANKING77 normalization, GoEmotions 28 labels', () => {
   assert.deepEqual(readJson(path.join(dataDir, 'agnews', 'labels.json')).labels, ['World', 'Sports', 'Business', 'Sci/Tech']);
