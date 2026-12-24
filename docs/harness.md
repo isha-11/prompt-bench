@@ -38,13 +38,13 @@ No other keys are allowed. Messages are built as: system, each few-shot user + a
 |---|---|
 | `NVIDIA_API_KEY` | Key for NVIDIA NIM (`https://integrate.api.nvidia.com/v1`). |
 | `GEMINI_API_KEY` | Key for the Gemini OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai`). |
-| `EVAL_MAX_TOKENS` | Debugging only. Overrides `max_tokens` (default 256). Recorded in `meta.json`. |
+| `EVAL_MAX_TOKENS` | Debugging only. Overrides `max_tokens` (default 1024). Recorded in `meta.json`. |
 | `EVAL_RPM` | Optional. Overrides the requests-per-minute limit. Recorded in `meta.json`. |
 
 ## Requests, retries, rate limit, cache
 
 - Endpoints: `POST /chat/completions` and `GET /models`, over plain `fetch` (no vendor SDK).
-- Decoding: `temperature` 0, `max_tokens` 256. Same settings for every variant in a tier. Recorded in `meta.json` under `params`.
+- Decoding: `temperature` 0, `max_tokens` 1024. Same settings for every variant in a tier. Recorded in `meta.json` under `params`.
 - Concurrency 2. One shared rate limiter spaces request starts at least `60000 / rpm` ms apart: 35 RPM for nvidia, 25 RPM for gemini. Timeout 60 s per request.
 - On 429, 5xx, a network error, or an HTTP 200 whose body is an error or has no usable `choices[0].message`: up to 5 retries with exponential backoff (1 s, 2 s, 4 s, ... capped at 60 s), waiting at least `Retry-After` when sent. After the last retry the run stops and reports the error, and no outputs are written. Other 4xx errors are not retried. A well-formed reply whose `content` is `null` counts as an empty model answer (scored invalid).
 - **Cache** (`cache/`, gitignored, machine-local): successful responses stored by `sha256` of the stable JSON of (base URL, requested model, messages, `temperature`, `max_tokens`). Only responses whose `model` equals `config/model.json` `actual_model` are stored; failures, malformed bodies and wrong-model responses are never cached. A stored entry with a different model is ignored and re-requested, so a bad response never blocks a rerun and `cache/` never needs deleting.

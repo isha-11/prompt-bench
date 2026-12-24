@@ -47,7 +47,7 @@ test('mocked end-to-end: run -> score -> compare -> errors', async () => {
   assert.equal(r1.outDir, path.join(root, 'runs', 'agnews', 'dev', 'baseline'));
   assert.equal(baseClient.calls.length, 6);
   assert.equal(baseClient.calls[0].temperature, 0);
-  assert.equal(baseClient.calls[0].max_tokens, 256);
+  assert.equal(baseClient.calls[0].max_tokens, 1024);
   assert.equal(baseClient.calls[0].model, 'vendor/model-a');
 
   const meta = readJson(path.join(r1.outDir, 'meta.json'));
@@ -61,7 +61,7 @@ test('mocked end-to-end: run -> score -> compare -> errors', async () => {
   assert.equal(meta.cache_hits, 0);
   assert.equal(meta.invalid_count, 1);
   assert.equal(meta.params.temperature, 0);
-  assert.equal(meta.params.max_tokens, 256);
+  assert.equal(meta.params.max_tokens, 1024);
 
   const preds = readJsonl(path.join(r1.outDir, 'predictions.jsonl'));
   assert.equal(preds.length, 6);
@@ -208,7 +208,7 @@ test('compare refuses runs with different decoding settings or models', async ()
   fs.cpSync(other, copy, { recursive: true });
   const meta = readJson(path.join(copy, 'meta.json'));
   writeJson(path.join(copy, 'meta.json'), { ...meta, params: { ...meta.params, max_tokens: 8, max_tokens_overridden: true } });
-  assert.throws(() => compareRuns({ runDirs: [base, copy], paths }), /max_tokens is 8, first run has 256/);
+  assert.throws(() => compareRuns({ runDirs: [base, copy], paths }), /max_tokens is 8, first run has 1024/);
   writeJson(path.join(copy, 'meta.json'), { ...meta, requested_model: 'vendor/model-b' });
   assert.throws(() => compareRuns({ runDirs: [base, copy], paths }), /requested_model/);
   writeJson(path.join(copy, 'meta.json'), { ...meta, params: { ...meta.params, temperature: 0.7 } });

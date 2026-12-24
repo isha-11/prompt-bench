@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import { readJson } from './io.js';
 import { getProvider } from './providers.js';
 
-export const DEFAULT_MAX_TOKENS = 256;
+export const DEFAULT_MAX_TOKENS = 1024;
 export const DEFAULT_CONCURRENCY = 2;
 export const DEFAULT_TIMEOUT_MS = 60_000;
 export const DEFAULT_MAX_RETRIES = 5;
