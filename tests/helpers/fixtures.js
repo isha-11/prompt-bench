@@ -40,14 +40,14 @@ export function makeProject({ config = { provider: 'nvidia', requested_model: 'v
     );
   }
   if (config) writeJson(path.join(root, 'config', 'model.json'), config);
-  writeJson(path.join(root, 'prompts', 'easy', 'baseline.json'), {
+  writeJson(path.join(root, 'prompts', 'agnews', 'baseline.json'), {
     name: 'baseline',
     dataset: 'agnews',
     output_schema: 'single',
     system: 'Classify the article as World, Sports, Business or Sci/Tech. Reply {"label": "..."}.',
     user: 'Article: {text}',
   });
-  writeJson(path.join(root, 'prompts', 'easy', 'fewshot.json'), {
+  writeJson(path.join(root, 'prompts', 'agnews', 'fewshot.json'), {
     name: 'fewshot',
     dataset: 'agnews',
     output_schema: 'single',
@@ -55,7 +55,7 @@ export function makeProject({ config = { provider: 'nvidia', requested_model: 'v
     few_shot: [{ user: 'Article: Cup final tonight', assistant: '{"label": "Sports"}' }],
     user: 'Article: {text}',
   });
-  writeJson(path.join(root, 'prompts', 'hard', 'baseline.json'), {
+  writeJson(path.join(root, 'prompts', 'goemotions', 'baseline.json'), {
     name: 'baseline',
     dataset: 'goemotions',
     output_schema: 'multi',

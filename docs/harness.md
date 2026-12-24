@@ -4,7 +4,7 @@ Plain JavaScript ESM, Node.js 20+, no build step. CLI: `node bin/evalkit.js <com
 
 ## Prompt files
 
-`prompts/<tier>/<variant>.json`:
+`prompts/<dataset>/<variant>.json` (`prompts/agnews/`, `prompts/banking77/`, `prompts/goemotions/`):
 
 | Key | Required | Meaning |
 |---|---|---|
