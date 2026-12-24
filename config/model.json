@@ -1,0 +1,5 @@
+{
+  "provider": "nvidia",
+  "requested_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "actual_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+}

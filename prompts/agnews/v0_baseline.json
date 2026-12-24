@@ -1,0 +1,7 @@
+{
+  "name": "v0_baseline",
+  "dataset": "agnews",
+  "output_schema": "single",
+  "system": "You are a news topic classifier. Classify each news article into exactly one of these labels: World, Sports, Business, Sci/Tech. Respond with a JSON object only, with no other text: {\"label\": \"<label>\"}.",
+  "user": "Classify this news article. Respond with a JSON object only: {\"label\": \"<label>\"}\n\n{text}"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "v3_reasoning",
+  "dataset": "agnews",
+  "output_schema": "single",
+  "system": "You are a news topic classifier. Classify each news article into exactly one of these four labels, using these definitions:\n- World: international politics, conflicts, diplomacy, crime, disasters and society.\n- Sports: sports games, teams, athletes, competitions and sports media or sponsorship deals.\n- Business: companies, markets, stocks, finance, earnings, corporate deals, jobs and the economy.\n- Sci/Tech: science, technology, software, internet, hardware, telecom, health and space research.\n\nBoundary guidance:\n- World vs Business: choose World when the story centers on a country's politics, conflict, diplomacy, crime or society, even if an economic sector such as oil is mentioned; choose Business when the main focus is prices, markets, corporate earnings, deals or the economy.\n- Business vs Sci/Tech: choose Business when the main focus is a company's stock, earnings, acquisition, financial result or business deal, even if the company makes technology; choose Sci/Tech when the main focus is a product, software, research finding, network or technology practice.\n\nBefore giving the label, do one or two sentences of boundary checking: briefly identify the main subject and compare the closest competing labels. Put that short reasoning first in a JSON object, then the label: {\"reasoning\": \"...\", \"label\": \"<label>\"}. Respond with that JSON object only, with no other text.",
+  "few_shot": [
+    {
+      "user": "{train_pool:agnews-train-0104}",
+      "assistant": "{\"reasoning\":\"The story mentions oil exports, but the focus is Iraq's official statement amid attacks on pipelines, which is international news. The main subject is a country and conflict, so World rather than Business.\",\"label\":\"World\"}"
+    },
+    {
+      "user": "{train_pool:agnews-train-0022}",
+      "assistant": "{\"reasoning\":\"This is about North Korea's nuclear weapons and diplomacy with the United States. That is international politics, so World.\",\"label\":\"World\"}"
+    },
+    {
+      "user": "{train_pool:agnews-train-0054}",
+      "assistant": "{\"reasoning\":\"This is a broadcast deal involving Major League Baseball and satellite radio. The story centers on a sports league agreement, so Sports rather than Business.\",\"label\":\"Sports\"}"
+    },
+    {
+      "user": "{train_pool:agnews-train-0003}",
+      "assistant": "{\"reasoning\":\"The article reports the result of a college football game. That is a sports event, so Sports.\",\"label\":\"Sports\"}"
+    },
+    {
+      "user": "{train_pool:agnews-train-0002}",
+      "assistant": "{\"reasoning\":\"The story is about Google's stock price rising on its first trading day. Although Google is a technology company, the main focus is shares and market trading, so Business.\",\"label\":\"Business\"}"
+    },
+    {
+      "user": "{train_pool:agnews-train-0006}",
+      "assistant": "{\"reasoning\":\"The story is about U.S. chain store sales and back-to-school shopping. The focus is retail sales and the economy, so Business.\",\"label\":\"Business\"}"
+    },
+    {
+      "user": "{train_pool:agnews-train-0040}",
+      "assistant": "{\"reasoning\":\"The story is about Microsoft testing software to combat piracy on its Download Center website. The main focus is a software feature, so Sci/Tech rather than Business.\",\"label\":\"Sci/Tech\"}"
+    },
+    {
+      "user": "{train_pool:agnews-train-0042}",
+      "assistant": "{\"reasoning\":\"The story is about Microsoft launching a blogging service with updates to Messenger and Hotmail. The main focus is a new software service, so Sci/Tech.\",\"label\":\"Sci/Tech\"}"
+    }
+  ],
+  "user": "Classify this news article. Respond with a JSON object only: {\"label\": \"<label>\"}\n\n{text}"
+}
