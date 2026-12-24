@@ -33,6 +33,6 @@
 
 - `reports/00-summary.md` exists and every number matches its source report or `metrics.json`.
 - No new files under `runs/` and no API calls made in this slot.
-- `.venv/bin/python -m pytest -q` passes; `git status` is clean after the final commit.
+- `npm test` passes; `git status` is clean after the final commit.
 
 **Replan point:** None; this is the last slot.

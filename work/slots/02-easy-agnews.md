@@ -8,10 +8,10 @@
 
 1. **Pin the model and run preflight.**
    - Determine the provider from the key present in `.env`: use `nvidia` if `NVIDIA_API_KEY` is set, otherwise `gemini` if `GEMINI_API_KEY` is set. If both or neither are set, stop and report (do not print any key).
-   - Run `.venv/bin/python -m evalkit models --provider <provider>` (works without `config/model.json`). Choose one live chat model:
+   - Run `node bin/evalkit.js models --provider <provider>` (works without `config/model.json`). Choose one live chat model:
      * If provider is `nvidia`, prefer ids containing, in order: `mistral-large`, `kimi`, `glm`, `minimax`, `nemotron`; otherwise choose another available chat model. Do not choose embedding, rerank, vision-only, or guard models.
      * If provider is `gemini`, prefer a `gemma-4` model (larger variant first); use a Flash-Lite model only if no Gemma 4 is listed.
-   - Write `config/model.json`: `{"provider": "<provider>", "requested_model": "<chosen id>", "actual_model": null}`. Run `.venv/bin/python -m evalkit preflight`; show real output (actual model ID returned, 5 raw + parsed outputs, PASS/FAIL).
+   - Write `config/model.json`: `{"provider": "<provider>", "requested_model": "<chosen id>", "actual_model": null}`. Run `node bin/evalkit.js preflight`; show real output (actual model ID returned, 5 raw + parsed outputs, PASS/FAIL).
    - If preflight fails because the model is unusable or unavailable, or no actual model ID is returned, try the next candidate from the same preference order, update `requested_model`, and run preflight again. Record every attempt. If no candidate passes, stop and report. Do not switch provider or edit `.env`.
    - When preflight passes, set `actual_model` in `config/model.json` to the model ID returned by the API. That is the **pinned model** for the whole project. Record requested + actual ID in the report and in `work/STATUS.md` handover notes. Other machines get it by pulling `main`; never edit it there.
 
@@ -20,13 +20,13 @@
    - `v1_definitions.json`: add one-line definitions for all four labels plus explicit boundary guidance for World vs Business and Business vs Sci/Tech; same output.
    - `v2_fewshot.json`: v1 plus 8 few-shot examples from `train_pool.jsonl` (2 per class, chosen to include boundary-ish cases); assistant turns are JSON only. List the 8 train ids in the report.
    - `v3_reasoning.json`: v2 plus a requested short `reasoning` field before the label: `{"reasoning": "...", "label": "<label>"}`; instruct one or two sentences of boundary checking. Parser reads `label` and ignores extra fields.
-   - Validate each with `.venv/bin/python -m evalkit validate-prompt <path>`. Prompts must stay identical across examples except the input text.
+   - Validate each with `node bin/evalkit.js validate-prompt <path>`. Prompts must stay identical across examples except the input text.
 
-3. **Run dev.** Run each variant on `dev`, in order: `.venv/bin/python -m evalkit run --prompt prompts/02-agnews/<variant>.json --split dev`. Show each real metrics summary (or `compare` table). Use one run per variant; do not change provider, model, or decoding. If a run fails, fix only harness/prompt-schema mistakes and rerun with cache; record what changed.
+3. **Run dev.** Run each variant on `dev`, in order: `node bin/evalkit.js run --prompt prompts/02-agnews/<variant>.json --split dev`. Show each real metrics summary (or `compare` table). Use one run per variant; do not change provider, model, or decoding. If a run fails, fix only harness/prompt-schema mistakes and rerun with cache; record what changed.
 
 4. **Select on dev.** Pick the best variant by dev macro-F1; tie-break accuracy; if still tied, prefer the simpler variant (v0 simpler than v1, v1 simpler than v2, v2 simpler than v3). Record the selection and reason.
 
-5. **Test once.** Run only the selected variant: `.venv/bin/python -m evalkit run --prompt prompts/02-agnews/<selected>.json --split test --allow-test`. Do not modify the prompt or rerun other variants on test after seeing test results. Keep the test run on this machine; do not delete `cache/` until the slot is merged.
+5. **Test once.** Run only the selected variant: `node bin/evalkit.js run --prompt prompts/02-agnews/<selected>.json --split test --allow-test`. Do not modify the prompt or rerun other variants on test after seeing test results. Keep the test run on this machine; do not delete `cache/` until the slot is merged.
 
 6. **Report.** Write `reports/02-easy-agnews.md` with:
    - model/provider (requested + actual ID from `config/model.json`), decoding settings, date, prompt paths + hashes;
@@ -47,6 +47,6 @@
 - Dev run directories exist for v0–v3, each with n=400 and `metrics.json`; same provider, actual model ID, settings across all four.
 - Exactly one test run exists for the selected variant with n=1,000 and `--allow-test`; no other test runs for this tier.
 - `reports/02-easy-agnews.md` has every required section; numbers match the `metrics.json` files.
-- `.venv/bin/python -m pytest -q` passes; `git status` is clean after the final commit.
+- `npm test` passes; `git status` is clean after the final commit.
 
 **Replan point:** If preflight cannot pass on any candidate model, no actual model ID is returned, or v0 produces more than 20% invalid outputs, stop and report before running the full ladder; the provider/model may need a user decision.

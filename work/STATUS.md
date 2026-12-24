@@ -17,7 +17,7 @@
 
 Slot 01 is first. Follow `work/slots/01-harness-and-slices.md`. After slot 01 is merged, the user does U1: create `.env` with the provider key on each live-builder machine (deepseek and grok; not the claude reviewer). Slot 02 checks the key, picks the provider/model from the live `/models` list, writes `config/model.json` (provider, requested + actual model), runs preflight, and records the model in `reports/02-easy-agnews.md`. Later tiers pull that committed config and must get the same actual model ID.
 
-Separate harnesses per model, coordinated only through the private git remote: G = grok/opencode machine (builds 01 offline, 03, 04; needs the key before 03); D = deepseek/opencode machine (builds 02, 05; needs the key before 02); C = claude machine (reviews 01, 04 offline; no API key needed). Each has its own checkout, `.venv`, `.env`, `cache/` and agent session. Each slot is built, tested, and committed on one machine; a reviewer checks out the pushed `slot-NN` branch in its own checkout. Only the user merges to `main` and pushes `main`.
+Separate harnesses per model, coordinated only through the private git remote: G = grok/opencode machine (builds 01 offline, 03, 04; needs the key before 03); D = deepseek/opencode machine (builds 02, 05; needs the key before 02); C = claude machine (reviews 01, 04 offline; no API key needed). Each has its own checkout, `node_modules/`, `.env`, `cache/` and agent session. Each slot is built, tested, and committed on one machine; a reviewer checks out the pushed `slot-NN` branch in its own checkout. Only the user merges to `main` and pushes `main`.
 
 ## Decisions and targets
 
@@ -26,13 +26,14 @@ Settled by the user. If one looks wrong, stop and say why. Report missed targets
 | Topic | Decision or target | Reason |
 |---|---|---|
 | Purpose | Learning exercise: evaluate prompts and improve them with pre-planned levers; the baseline must leave room | Learn prompt evaluation and iteration on real data |
+| Stack | Node.js 20+ (LTS), plain JavaScript ESM, no build step; built-in `fetch` and `node:test`; npm dependencies pinned in `package.json`/`package-lock.json`; CLI `node bin/evalkit.js` | User preference for JavaScript |
 | Datasets | AG News (easy), BANKING77 (medium), GoEmotions `simplified` (hard) | Real, human/source-labeled; difficulty rises from 4 clear topics to 77 overlapping intents to 28-label ambiguity |
 | Data provenance | Only real dataset labels; no synthetic, model-generated, or manually relabeled gold labels | Ground truth must be independent of the prompt/model being tested |
 | Slices | Seed 42, shuffled, stratified: AG News dev 400 / test 1,000; BANKING77 dev 400 / test 1,000; GoEmotions dev 500 / test 1,000 | Enough per-label support; GoEmotions test is 1,000 for rare labels |
 | Train data | Official `train` split used only via `data/<name>/train_pool.jsonl` for few-shot examples | Few-shot examples must be real and separate from dev/test |
 | Holdout | Iterate on dev; select one variant on dev; score it once on test with `--allow-test`; never tune after seeing test | Prevent overfitting the prompt to the eval |
 | Coordination | Private git remote (`origin`) is the source of truth; `main` is integration; agents push only their `slot-NN` branch; user merges and pushes `main`; one slot at a time, each slot complete on one machine | Builds happen on separate machines for separate models |
-| Separate harnesses | One checkout per model, each with its own `.venv/`, `.env`, `cache/`, agent session; never a shared folder. Machine-local files are gitignored. Code, `data/`, prompts, `runs/`, reports, `config/model.json` are committed | Secrets and machine state must not travel; reviewers and later slots need the real outputs |
+| Separate harnesses | One checkout per model, each with its own `node_modules/`, `.env`, `cache/`, agent session; never a shared folder. Machine-local files are gitignored. Code, `data/`, prompts, `runs/`, reports, `config/model.json` are committed | Secrets and machine state must not travel; reviewers and later slots need the real outputs |
 | API | NVIDIA NIM primary; Gemini OpenAI-compatible free tier fallback (Gemma 4); provider-agnostic runner. `.env` holds API key(s) only | Free, enough daily requests for 400–1,000-call runs; no card |
 | Model pin | `config/model.json` (committed) stores provider, requested model, actual model; created in slot 02; later tiers pull it and must get the same actual model ID | Prompt comparisons are valid only on one model |
 | Decoding | Temperature 0, `max_tokens` 256 (env-overridable), same provider/model/settings across variants; record in `meta.json` | Reproducible comparisons |
