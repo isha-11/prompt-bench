@@ -1,11 +1,11 @@
 # Status
 
-**Current slot: 01**
+**Current slot: 02**
 
 | Slot | Work | Needs | State |
 |---|---|---|---|
 | 01 | Harness, data slices, offline tests | — | done |
-| U1 | **User:** put the provider key in `.env` on each live-builder machine (deepseek and grok), then mark U1 done | 01 | todo |
+| U1 | **User:** put the provider key in `.env` on each live-builder machine (deepseek and grok), then mark U1 done | 01 | done |
 | 02 | Easy: AG News prompt ladder + report | 01, U1 | todo |
 | 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | todo |
 | 04 | Hard: GoEmotions prompt ladder + report | 01, U1, 02 | todo |
@@ -16,6 +16,8 @@
 ## Handover notes
 
 Slot 01 is first. Follow `work/slots/01-harness-and-slices.md`. After slot 01 is merged, the user does U1: create `.env` with the provider key on each live-builder machine (deepseek and grok; not the claude reviewer). Slot 02 checks the key, picks the provider/model from the live `/models` list, writes `config/model.json` (provider, requested + actual model), runs preflight, and records the model in `reports/02-easy-agnews.md`. Later tiers pull that committed config and must get the same actual model ID.
+
+U1 is done: the NVIDIA key is in `.env` on the grok and deepseek checkouts (not in the claude checkout), and `/models` accepted it. Slot 02 starts on deepseek.
 
 Slot 01 is done and merged to `main` (built on the grok machine, reviewed by claude). Slices are committed under `data/` (agnews 400/1,000, banking77 400/1,000, goemotions 500/1,000) and `npm test` (73 offline tests) and `npm run verify:slices` pass. Notes for later slots: GoEmotions `grief`, `relief`, `pride` and `nervousness` have only 2 gold rows in dev and 2-4 in test, so per-label scores for them are noisy; few-shot examples come only from `data/<name>/train_pool.jsonl`; `config/model.json` does not exist yet (slot 02 creates it, `run` needs a non-null `actual_model`); `--limit` debug runs go to `cache/debug-runs/`, not `runs/`.
 
