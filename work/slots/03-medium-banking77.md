@@ -6,20 +6,20 @@
 
 ## Do
 
-1. **Preflight and model check.** Run `.venv/bin/python -m evalkit preflight`; show real output. The actual model ID returned must equal `actual_model` in `config/model.json` and the pinned model ID in `reports/02-easy-agnews.md`. If it differs or preflight fails, stop and report; do not choose another model or edit config.
+1. **Preflight and model check.** Run `node bin/evalkit.js preflight`; show real output. The actual model ID returned must equal `actual_model` in `config/model.json` and the pinned model ID in `reports/02-easy-agnews.md`. If it differs or preflight fails, stop and report; do not choose another model or edit config.
 
 2. **Write four prompt variants** in `prompts/03-banking77/` (`dataset: "banking77"`, `output_schema: "single"`). Use only the 77 canonical labels from `labels.json`; never include dev/test examples; definitions and few-shot examples may be grounded only in `labels.json` and `data/banking77/train_pool.jsonl`:
    - `v0_baseline.json`: zero-shot; list all 77 intent labels; require JSON only: `{"label": "<intent>"}`.
    - `v1_definitions.json`: list each intent with a one-line definition/clarification (grounded in the intent name and up to 5 `train_pool` examples per intent); same output.
    - `v2_grouped.json`: v1 definitions organized into 8–12 coarse groups (define the groups yourself from intent meaning/train_pool; every label appears in exactly one group, no missing/duplicate). Tell the model to first find the group, then the intent within it, and return JSON `{"group": "<group>", "label": "<intent>"}`. The parser reads `label`; extra fields are ignored and stored if available.
    - `v3_fewshot.json`: start from the better of v1 and v2 by dev macro-F1 (tie: v1). Add up to 12 few-shot examples from `train_pool.jsonl`, chosen to target the top confused intent pairs seen on dev in v0/v1 (use `errors --run` and the confusion matrix). List the chosen train ids and target pairs in the report. Same output schema as the base variant.
-   - Validate each with `.venv/bin/python -m evalkit validate-prompt`.
+   - Validate each with `node bin/evalkit.js validate-prompt`.
 
 3. **Run dev.** Run v0, v1, v2 on `dev` (n=400). Pick the base for v3 using the rule above, build v3, then run v3 on `dev`. Show real metrics summaries or a `compare` table. Use one run per variant; same provider, model, settings. Do not use test in this step.
 
 4. **Select on dev.** Pick the best among v0–v3 by dev macro-F1; tie-break accuracy; if still tied, prefer the simpler variant. Record the selection and reason.
 
-5. **Test once.** Run only the selected variant: `.venv/bin/python -m evalkit run --prompt prompts/03-banking77/<selected>.json --split test --allow-test`. Do not tune or rerun variants on test after seeing results.
+5. **Test once.** Run only the selected variant: `node bin/evalkit.js run --prompt prompts/03-banking77/<selected>.json --split test --allow-test`. Do not tune or rerun variants on test after seeing results.
 
 6. **Report.** Write `reports/03-medium-banking77.md` with:
    - model/provider (requested + actual ID), decoding settings, date, prompt paths + hashes;
@@ -39,6 +39,6 @@
 - `validate-prompt` passes for all four files; every label appears once in v1/v2/v3 prompts; few-shot examples come only from `train_pool.jsonl` (ids listed).
 - Dev run directories exist for v0–v3 with n=400 each and `metrics.json`; same provider/actual model/settings.
 - Exactly one test run exists for the selected variant with n=1,000 and `--allow-test`.
-- Report has every required section and matches `metrics.json`; `.venv/bin/python -m pytest -q` passes; `git status` is clean after the final commit.
+- Report has every required section and matches `metrics.json`; `npm test` passes; `git status` is clean after the final commit.
 
 **Replan point:** If the pinned model is unavailable or changed, or v0 has more than 20% invalid outputs, stop and report before the full ladder.

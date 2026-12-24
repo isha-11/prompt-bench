@@ -6,20 +6,20 @@
 
 ## Do
 
-1. **Preflight and model check.** Run `.venv/bin/python -m evalkit preflight`; show real output. The actual model ID returned must equal `actual_model` in `config/model.json` and the pinned model ID in `reports/02-easy-agnews.md`. If it differs or preflight fails, stop and report; do not choose another model or edit config.
+1. **Preflight and model check.** Run `node bin/evalkit.js preflight`; show real output. The actual model ID returned must equal `actual_model` in `config/model.json` and the pinned model ID in `reports/02-easy-agnews.md`. If it differs or preflight fails, stop and report; do not choose another model or edit config.
 
 2. **Write four prompt variants** in `prompts/04-goemotions/` (`dataset: "goemotions"`, `output_schema: "multi"`). Use only the 28 canonical labels from `labels.json` (27 emotions + `neutral`); never include dev/test examples; definitions and few-shot examples may be grounded only in `labels.json` and `data/goemotions/train_pool.jsonl`:
    - `v0_single_label.json`: zero-shot; list all 28 labels; tell the model to choose exactly one best label and return `{"labels": ["<label>"]}`. This is the single-label baseline; it is scored with the same multi-label scorer on the same dev slice.
    - `v1_multi_basic.json`: zero-shot; list all 28 labels; tell the model to return every emotion that clearly applies (one or more); `neutral` only when no emotion applies and never with other labels; return `{"labels": [...]}`.
    - `v2_definitions.json`: v1 plus a one-line definition or contrastive distinction for every label, emphasizing overlapping pairs such as annoyance/anger, admiration/approval, sadness/disappointment, love/caring, excitement/joy, disapproval/disgust, confusion/curiosity, realization/surprise, remorse/embarrassment, grief/sadness, nervousness/fear. Ground definitions in the label names and `train_pool` examples only.
    - `v3_fewshot.json`: v2 plus few-shot examples from `train_pool.jsonl`: about 20–30 examples, at least one for every label that has a train example, including several with 2+ gold labels and several rare-label examples; assistant turns use the multi-label JSON schema. List used train ids in the report.
-   - Validate each with `.venv/bin/python -m evalkit validate-prompt`.
+   - Validate each with `node bin/evalkit.js validate-prompt`.
 
 3. **Run dev.** Run v0–v3 on `dev` (n=500) in order. Show real metrics summaries or a `compare` table with micro-F1, macro-F1, subset accuracy, per-label P/R, invalid rate, and mean gold vs predicted label counts. Use one run per variant; same provider, actual model, settings. Do not use test in this step.
 
 4. **Select on dev.** Pick the best variant by dev macro-F1; tie-break micro-F1; if still tied, prefer the simpler variant. Record the selection and reason.
 
-5. **Test once.** Run only the selected variant: `.venv/bin/python -m evalkit run --prompt prompts/04-goemotions/<selected>.json --split test --allow-test`. Do not tune or rerun variants on test after seeing results.
+5. **Test once.** Run only the selected variant: `node bin/evalkit.js run --prompt prompts/04-goemotions/<selected>.json --split test --allow-test`. Do not tune or rerun variants on test after seeing results.
 
 6. **Report.** Write `reports/04-hard-goemotions.md` with:
    - model/provider (requested + actual ID), decoding settings, date, prompt paths + hashes;
@@ -40,6 +40,6 @@
 - `validate-prompt` passes for all four files; few-shot examples come only from `train_pool.jsonl` (ids listed), with at least one example per covered label.
 - Dev run directories exist for v0–v3 with n=500 each and `metrics.json`; same provider/actual model/settings.
 - Exactly one test run exists for the selected variant with n=1,000 and `--allow-test`.
-- Report has every required section and matches `metrics.json`; `.venv/bin/python -m pytest -q` passes; `git status` is clean after the final commit.
+- Report has every required section and matches `metrics.json`; `npm test` passes; `git status` is clean after the final commit.
 
 **Replan point:** If the pinned model is unavailable or changed, or v0 has more than 20% invalid outputs, stop and report before the full ladder.
