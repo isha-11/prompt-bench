@@ -1,0 +1,400 @@
+{"id":"banking77-dev-0001","text":"My passcode doesn't work","label":"passcode_forgotten","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0002","text":"I was taking out funds and was unable to regain my card.","label":"card_swallowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0003","text":"Can I use the system Google Pay for top-ups?","label":"apple_pay_or_google_pay","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0004","text":"What is the maximum I can transfer before I incur fees?","label":"transfer_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0005","text":"how do i get a virtual card?","label":"getting_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0006","text":"I have not received the amount of cash i was supposed to.","label":"wrong_amount_of_cash_received","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0007","text":"I believe someone is using my card without my agreement!","label":"compromised_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0008","text":"I need my card quickly","label":"card_delivery_estimate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0009","text":"Can you tell me what the transfer policy is?","label":"top_up_by_bank_transfer_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0010","text":"I would like to receive a few more physical cards.","label":"getting_spare_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0011","text":"I should have received a refund however it is not showing on my statement","label":"refund_not_showing_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0012","text":"Can my friends send me money?","label":"receiving_money","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0013","text":"i tried to withdraw money from an atm and i was declined on front of my friends. Why did this happen?","label":"declined_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0014","text":"My transfer is pending.","label":"balance_not_updated_after_bank_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0015","text":"Can you tell me what currency I can have?","label":"fiat_currency_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0016","text":"When does the money get transferred to my account","label":"transfer_timing","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0017","text":"The app reverted my action when I topped up.","label":"top_up_reverted","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0018","text":"I am having difficulties to verify my identity.","label":"unable_to_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0019","text":"Why was my transfer charged fees?","label":"transfer_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0020","text":"Can I get a card outside the UK?","label":"country_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0021","text":"Is it possible to top up with cash? If so how do I do it?","label":"top_up_by_cash_or_cheque","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0022","text":"Is their a fee for top ups?","label":"top_up_by_card_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0023","text":"Help!  I can't find my card.","label":"lost_or_stolen_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0024","text":"I am not being recognized by the app.","label":"unable_to_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0025","text":"I need to make an immediate cancellation related to a transfer. This was a mistake. Please assist quickly so this does not actually go through.","label":"cancel_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0026","text":"How many disposable cards is the limit?","label":"disposable_card_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0027","text":"I am trying to exchange crypto and it's not working. Tell me how to fix this.","label":"beneficiary_not_allowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0028","text":"I want to use a European bank card for a top up. Must I pay?","label":"top_up_by_card_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0029","text":"I like Mastercard better.","label":"visa_or_mastercard","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0030","text":"how come my transfer didn't work","label":"failed_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0031","text":"I've tried numerous times to submit a transfer of funds. Why isn't it going through?","label":"beneficiary_not_allowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0032","text":"Where did your guys exchange rates come from?","label":"exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0033","text":"My transfer was declined","label":"declined_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0034","text":"This company isn't good, I would like to delete my account.","label":"terminate_account","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0035","text":"I am having problems transferring to a beneficiary.","label":"beneficiary_not_allowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0036","text":"I ordered something ages ago online but it's simply not arriving. I've got enough! Give me back my money, I'm not paying these people.","label":"request_refund","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0037","text":"Are you sure when the withdrawal will show?","label":"pending_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0038","text":"Which ATMs accept this placard ?","label":"atm_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0039","text":"Help me check where the funds came from.","label":"verify_source_of_funds","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0040","text":"From where can I withdraw?","label":"atm_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0041","text":"I would rather the Mastercard.","label":"visa_or_mastercard","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0042","text":"How do I order a virtual card?","label":"getting_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0043","text":"I can't transfer money from my account.","label":"declined_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0044","text":"How can I get paid in a different currency?","label":"receiving_money","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0045","text":"I'm not sure why my account has been refunded a payment for an item I've already received about 2 weeks ago. Can you please tell me what is going on?","label":"reverted_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0046","text":"how secure is a disposable virtual card","label":"get_disposable_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0047","text":"Cash I didn't get shows in my app.","label":"cash_withdrawal_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0048","text":"Will any business take this card?","label":"card_acceptance","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0049","text":"My phone was stolen, what do I do?","label":"lost_or_stolen_phone","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0050","text":"Freeze my account it's been hacked.","label":"compromised_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0051","text":"My disposable virtual card is not working","label":"virtual_card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0052","text":"I made a mistake with a transaction!","label":"cancel_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0053","text":"How can I resolve a problem where my card won't go through at all?","label":"card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0054","text":"Why was my Payment declined","label":"declined_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0055","text":"I have a transaction that shows several times","label":"transaction_charged_twice","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0056","text":"which kind of documentation do I need for identity check?","label":"verify_my_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0057","text":"there's a delay in my top-up","label":"pending_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0058","text":"When will the card arrive?","label":"card_delivery_estimate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0059","text":"where in the app can i find out about my new pin","label":"get_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0060","text":"How long does it take for an international transfer into my account?","label":"balance_not_updated_after_bank_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0061","text":"How do I freeze my account?","label":"compromised_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0062","text":"Can I exchange currencies with my account?","label":"exchange_via_app","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0063","text":"Why would my top up be cancelled?","label":"top_up_reverted","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0064","text":"It appears that I am being double charged for some items that I have purchased this past week.  Please review and correct.","label":"transaction_charged_twice","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0065","text":"My funding to my card didn't go through.","label":"top_up_failed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0066","text":"How can I top up my Google Pay?","label":"apple_pay_or_google_pay","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0067","text":"How do I check my security settings to allow contactless pay?","label":"contactless_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0068","text":"Can you explain where I can find the auto-top option?","label":"automatic_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0069","text":"Help me reset the passcode.","label":"passcode_forgotten","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0070","text":"Is there an age minimum?","label":"age_limit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0071","text":"Where do I order my card?","label":"order_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0072","text":"Can you unblock my pin after too many wrong pin attempts?","label":"pin_blocked","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0073","text":"Is it permissible to hold money in multiple currencies?","label":"fiat_currency_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0074","text":"What do I need to show who I am?","label":"verify_my_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0075","text":"I don't recall making that payment?","label":"card_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0076","text":"I have a 1 euro fee on my statement.","label":"extra_charge_on_statement","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0077","text":"Will you accept my other card from the U.S.?","label":"supported_cards_and_currencies","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0078","text":"Why is my ATM cash withdrawal showing up as a pending transaction?","label":"pending_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0079","text":"I have one of your cards already, how do I link it?","label":"card_linking","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0080","text":"My payment has been declined, I thought this issue was fixed!","label":"declined_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0081","text":"Has the check I deposited cleared to I can get the cash?","label":"balance_not_updated_after_cheque_or_cash_deposit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0082","text":"What are the steps to verify my identity?","label":"verify_my_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0083","text":"I'm just wondering when my card will get here.","label":"card_delivery_estimate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0084","text":"I will need to get a new card soon, how do I order?","label":"card_about_to_expire","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0085","text":"How can I tell where my funds came from?","label":"verify_source_of_funds","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0086","text":"the balance on my account didnt change when i transferred money","label":"balance_not_updated_after_bank_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0087","text":"My card payment didn't work, can you help?","label":"declined_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0088","text":"My card suddenly quit working.","label":"card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0089","text":"Is there a charge for topping up by transfer?","label":"top_up_by_bank_transfer_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0090","text":"I have to verify the source of my funds","label":"verify_source_of_funds","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0091","text":"Where can cards be delivered?","label":"order_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0092","text":"Can I change from one currency to another?","label":"exchange_via_app","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0093","text":"I don't recognise a card payment","label":"card_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0094","text":"Will it automatically top-up or do I need to do that manually if there isn't much cash left?","label":"automatic_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0095","text":"Why is your exchange rate for my card payment wrong","label":"card_payment_wrong_exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0096","text":"My card doesn't work.","label":"card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0097","text":"I would like to close my account.","label":"terminate_account","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0098","text":"Is it possible for me to get a virtual card?","label":"getting_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0099","text":"Can I use Apple Pay to top up?","label":"apple_pay_or_google_pay","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0100","text":"My card hasn't arrived yet.","label":"card_arrival","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0101","text":"When I got cash, I'm pretty sure there was a glitch that overcharged me.","label":"cash_withdrawal_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0102","text":"Why am I having trouble verifying my id?","label":"unable_to_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0103","text":"where is theft-top option?","label":"automatic_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0104","text":"Is it possible to also get a disposable virtual card?","label":"get_disposable_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0105","text":"I was supposed to get a purchase refunded but I don't see the money in my account","label":"refund_not_showing_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0106","text":"Do I have to pay any fees in order to receive money?","label":"top_up_by_bank_transfer_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0107","text":"What is the maximum number of transactions I can make with one card?","label":"disposable_card_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0108","text":"can google pay be used to make a top-up","label":"apple_pay_or_google_pay","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0109","text":"I need help with activating my card","label":"activate_my_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0110","text":"I saw a payment i did not do","label":"card_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0111","text":"what happens to the funds if a merchant refuses the payment","label":"reverted_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0112","text":"still waiting on that card","label":"card_arrival","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0113","text":"Can I top up by cheque?","label":"top_up_by_cash_or_cheque","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0114","text":"What currencies is an exchange rate calculated in?","label":"exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0115","text":"Why was my account deducted from a seller when I didn't approve of it?","label":"direct_debit_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0116","text":"What are the steps I follow to transfer money into my account?","label":"transfer_into_account","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0117","text":"What happens if my card is stuck in the ATM?","label":"card_swallowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0118","text":"Why did I not get a virtual card yet?","label":"getting_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0119","text":"How long does a transfer stay pending?","label":"pending_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0120","text":"I purchased an item and the exchange rate I was given was incorrect.","label":"card_payment_wrong_exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0121","text":"How long do card transactions take to clear?","label":"pending_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0122","text":"The stupid machine just swallowed my card!! I need a new one ASAP","label":"card_swallowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0123","text":"Why hasn't my card been delivered?","label":"card_arrival","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0124","text":"i know i entered the right info, but my top up isn't in my balance","label":"topping_up_by_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0125","text":"How do i transfer money using my credit card?","label":"topping_up_by_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0126","text":"My PIN is not working and I need assistance.","label":"pin_blocked","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0127","text":"I want to choose a different PIN.","label":"change_pin","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0128","text":"Is Visa or Mastercard available?","label":"visa_or_mastercard","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0129","text":"What does it mean by pending payment?","label":"pending_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0130","text":"What places can I use my card?","label":"card_acceptance","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0131","text":"Why is there an extra charge for money that was withdrawn?","label":"cash_withdrawal_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0132","text":"I transferred money but the recipient says it has not arrived. Why would this be?","label":"transfer_not_received_by_recipient","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0133","text":"Why isn't my top up showing on my wallet?","label":"topping_up_by_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0134","text":"What fees apply when using a card?","label":"card_payment_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0135","text":"What ATMs can I withdraw money from?","label":"atm_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0136","text":"Why does top-up need verifying?","label":"verify_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0137","text":"How do I unblock my PIN?","label":"pin_blocked","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0138","text":"Where on the website do I go to link my card?","label":"card_linking","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0139","text":"I see that I have been charged multiple times for the same transaction.","label":"transaction_charged_twice","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0140","text":"I need to activate my card can you do that now?","label":"activate_my_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0141","text":"The balance on my account wasn't updated after I made a depost.","label":"balance_not_updated_after_cheque_or_cash_deposit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0142","text":"What kind of currency can I hold money in?","label":"fiat_currency_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0143","text":"Can I verify my identity online?","label":"verify_my_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0144","text":"Where can I see the source of my money?","label":"verify_source_of_funds","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0145","text":"If I was mugged and lost everything, how do I access my account and app?","label":"lost_or_stolen_phone","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0146","text":"Can the card be mailed and used in Europe?","label":"country_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0147","text":"How do I get rid of my account ASAP?","label":"terminate_account","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0148","text":"What is the charge for a physical card?","label":"order_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0149","text":"I  do not see a top-up processed.","label":"pending_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0150","text":"I need to verify my identity, but how do I do that?","label":"verify_my_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0151","text":"Why can't I see a recent refund in my statement?","label":"refund_not_showing_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0152","text":"What do I need to do to activate my card?","label":"activate_my_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0153","text":"I'm pretty sure my top up failed. How do I fix this?","label":"top_up_failed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0154","text":"There is a withdrawal that isn't mind in the app.","label":"cash_withdrawal_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0155","text":"Can I request a physical card?","label":"order_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0156","text":"Can you give me information about verification code?","label":"verify_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0157","text":"Are there any extra hidden fees for exchanging currencies?","label":"exchange_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0158","text":"Do these virtual cards have any caps on using them?","label":"disposable_card_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0159","text":"How long until the money is in my account?","label":"transfer_timing","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0160","text":"Where is the money I topped off with?","label":"pending_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0161","text":"Is there a limit to top-ups?","label":"top_up_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0162","text":"I couldn't use my contactless this morning, it wasn't accepted.","label":"contactless_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0163","text":"Why is the exchange rate wrong when I purchase something abroad?","label":"card_payment_wrong_exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0164","text":"I have to have several disposable cards per day.","label":"disposable_card_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0165","text":"The ATM isn't giving out any money.","label":"declined_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0166","text":"I sent you a cheque couple days ago, nothing happened to my account yet! This is unacceptable, where is my money??","label":"balance_not_updated_after_cheque_or_cash_deposit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0167","text":"Where do I obtain my virtual card?","label":"getting_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0168","text":"Do you have a top-up limit?","label":"top_up_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0169","text":"How many days until the money will be in my account?","label":"transfer_timing","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0170","text":"Can I use cash to top up my account?","label":"top_up_by_cash_or_cheque","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0171","text":"I cannot locate the verification code for my top-up card. Please help me.","label":"verify_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0172","text":"Are there fees for top ups?","label":"top_up_by_card_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0173","text":"I am only 17. Can I make an account?","label":"age_limit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0174","text":"Can you unlock my pin? I think I entered the wrong pin too many times.","label":"pin_blocked","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0175","text":"what is the exchange rate?","label":"exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0176","text":"I need to change my PIN. Can I do that at a cash machine?","label":"change_pin","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0177","text":"Can you explain why there is a payment showing twice?","label":"transaction_charged_twice","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0178","text":"Is there any way to Auto top-up?","label":"automatic_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0179","text":"If I need more cards, are there any fees?","label":"getting_spare_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0180","text":"Will it cost more money if my currency needs to be exchanged?","label":"exchange_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0181","text":"Where can I change my personal information after I move?","label":"edit_personal_details","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0182","text":"I tried to make a transfer but it failed","label":"failed_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0183","text":"I would prefer a visa card","label":"visa_or_mastercard","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0184","text":"Hi, I was trying to use my card but it was declining by ATM. I have cross checked with two different ATMs but i was facing the same issue. Could you please check my account.","label":"declined_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0185","text":"I would like to add money to my account through my American Express.","label":"supported_cards_and_currencies","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0186","text":"I can't find the top-up verification code.","label":"verify_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0187","text":"Which ATM's will accept my card?","label":"atm_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0188","text":"I tried to take money from my card, but it didn't work. Later I saw that the transaction is still in progress. What's goign on?","label":"pending_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0189","text":"How do I transfer money to my account?","label":"transfer_into_account","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0190","text":"I have a pending payment from stuff I bought this morning.","label":"pending_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0191","text":"How much does it cost to get a new card?  Mine is almost expired.  How fast does it come?","label":"card_about_to_expire","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0192","text":"Why would there be a payment on my account I don't recognize?","label":"card_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0193","text":"Can I hold money in other currencies?","label":"fiat_currency_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0194","text":"I'd like to know why my top-up was canceled please.","label":"top_up_reverted","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0195","text":"How do I make contactless work","label":"contactless_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0196","text":"Where is my money? I transfered it and it isn't in my account.","label":"balance_not_updated_after_bank_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0197","text":"I want to reverse a purchase. Can I cancel it?","label":"request_refund","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0198","text":"How do I send my account money through transfer?","label":"transfer_into_account","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0199","text":"If I want to exchange currency, will there be extras?","label":"exchange_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0200","text":"I would like to cancel a payment. I purchased something several days ago and i still have not received it.","label":"request_refund","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0201","text":"What is the minimum age?","label":"age_limit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0202","text":"Why was I unable to do a transfer?","label":"declined_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0203","text":"show me how to top up with my card","label":"topping_up_by_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0204","text":"To add money to my account, what currencies can I use?","label":"supported_cards_and_currencies","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0205","text":"What is the fastest that I can make a transfer?","label":"transfer_timing","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0206","text":"Where can I find my PIN?","label":"get_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0207","text":"I can see an extra 1£ charge on my app. Why did you charge me extra?","label":"extra_charge_on_statement","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0208","text":"I would like to receive and use the card in Europe, is that possible?","label":"country_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0209","text":"I can't pull my card out of the ATM. Help me.","label":"card_swallowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0210","text":"I think my identity has been stolen, can you check on unauthorized charges?","label":"compromised_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0211","text":"The exchange rate given to me wasn't correct, after i purchased an item","label":"card_payment_wrong_exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0212","text":"I need to update my personal details","label":"edit_personal_details","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0213","text":"how old do i need to be to get an account for myself","label":"age_limit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0214","text":"My card is very close to expiring. When can I order a new one and how do I do so?","label":"card_about_to_expire","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0215","text":"The exchange rate would be?","label":"exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0216","text":"Why am I being charged a fee for transferring money?","label":"transfer_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0217","text":"I checked the app and saw an extra cash withdrawal that I didn't authorize","label":"cash_withdrawal_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0218","text":"I don't like that I have to fill out so much information about my identity.","label":"why_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0219","text":"Why am I required to verify my identity?","label":"why_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0220","text":"Topping up my card is not working because I believe the top up is pending","label":"pending_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0221","text":"My transfer hasn't gone through yet.","label":"pending_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0222","text":"The money would not transfer to a beneficiary.","label":"beneficiary_not_allowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0223","text":"Why do I have a pending cash withdrawal?","label":"pending_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0224","text":"I did not get my card yet, is it lost?","label":"card_arrival","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0225","text":"Is a SWIFT transfer okay?","label":"top_up_by_bank_transfer_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0226","text":"Tell me why my transfer failed!","label":"failed_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0227","text":"How long will it take for the card to arrive?","label":"card_delivery_estimate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0228","text":"Why has my card payment been cancelled?","label":"reverted_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0229","text":"My transaction needs to be canceled.","label":"cancel_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0230","text":"My transfer to beneficiary didn't go through","label":"beneficiary_not_allowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0231","text":"I bought something but now I would like a refund. How do I do that?","label":"request_refund","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0232","text":"I have paid by my card but payment is still its coming as pending. I think there is some issue please check and let me know when the status will complete.","label":"pending_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0233","text":"There is a suspicious direct debit payment.","label":"direct_debit_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0234","text":"Why hasn't my balance increased after depositing a check?","label":"balance_not_updated_after_cheque_or_cash_deposit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0235","text":"I need to know the cost and when I will receive a new card to replace an old one.","label":"card_about_to_expire","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0236","text":"Was charged an ATM fee despite it being a small withdrawal on the 1st day of the month. I thought I was allowed 200 per month?","label":"cash_withdrawal_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0237","text":"Where is the transfer I started?","label":"transfer_not_received_by_recipient","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0238","text":"I was charged a fee after using my card and I shouldn't have been.","label":"card_payment_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0239","text":"May I use my account now, even though the identity verification has not gone through yet?","label":"why_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0240","text":"Is it possible to get a card if I'm not in the UK?","label":"country_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0241","text":"Where can I use this card at an ATM?","label":"atm_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0242","text":"What if I need multiple disposable cards?","label":"disposable_card_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0243","text":"My card is just not working at this time.","label":"virtual_card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0244","text":"I payed with a card and was charged an extra fee","label":"card_payment_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0245","text":"I entered the wrong pin too many times and now I am blocked.  Help me unblock!","label":"pin_blocked","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0246","text":"What is the youngest age in order to have an account?","label":"age_limit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0247","text":"I transferred some money and it didint arrive","label":"transfer_not_received_by_recipient","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0248","text":"I tried to make a cash withdrawal and it was declined. Why did this happen?","label":"declined_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0249","text":"Why am I required to do an identity check?","label":"why_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0250","text":"The card I have doesn't work.","label":"card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0251","text":"unhappy with you, how to delete account","label":"terminate_account","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0252","text":"Can you please show me where I can find the location to link my card?","label":"card_linking","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0253","text":"My card is still pending, I've been waiting a while.","label":"pending_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0254","text":"I don't know where to look to find my PIN.","label":"get_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0255","text":"How can I make my contactless work for the metro?","label":"contactless_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0256","text":"My card won't work.","label":"card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0257","text":"When using a US card, what is the cost for a top up/off?","label":"top_up_by_card_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0258","text":"What is the process of card activation?","label":"activate_my_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0259","text":"Where do I go if I want to link my new card?","label":"card_linking","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0260","text":"If my transfer is from Europe how long will it take?","label":"transfer_timing","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0261","text":"Can I reactivate a card I thought I lost?","label":"card_linking","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0262","text":"What are the restrictions to top-offs?","label":"top_up_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0263","text":"My passcode doesn't seem to be working","label":"passcode_forgotten","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0264","text":"Why hasn't my transfer gone through yet?","label":"pending_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0265","text":"How do I pay by check?","label":"top_up_by_cash_or_cheque","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0266","text":"Somebody has stolen my card, I need help please.","label":"lost_or_stolen_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0267","text":"When I got cash, my exchange rate was wrong.","label":"wrong_exchange_rate_for_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0268","text":"What do I need to do to transfer my paycheck to my account?","label":"receiving_money","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0269","text":"I can't find my password","label":"passcode_forgotten","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0270","text":"Where is the card PIN?","label":"get_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0271","text":"When will my card be activated?","label":"activate_my_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0272","text":"If I am overseas, how do I change my pin?","label":"change_pin","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0273","text":"I don't want the transaction to go through now","label":"cancel_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0274","text":"If my phone is missing, can I block someone from using the app?","label":"lost_or_stolen_phone","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0275","text":"I need my card now!","label":"card_delivery_estimate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0276","text":"I need the right foreign money, at the right rate, at ATMs, when I go abroad.","label":"wrong_exchange_rate_for_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0277","text":"WHAT CAN I DO AFTER THE CARD MISSING","label":"activate_my_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0278","text":"I want to know how many different currencies my money can be in","label":"fiat_currency_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0279","text":"The transfer I did hasn't arrived","label":"transfer_not_received_by_recipient","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0280","text":"What do you charge for top ups?","label":"top_up_by_card_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0281","text":"how do i get a virtual card for one time use","label":"get_disposable_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0282","text":"I would like to use the bank transfer feature, but I can't find it. Can you please give me the details?","label":"transfer_into_account","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0283","text":"did not receive correct cash upon withdrawal","label":"wrong_amount_of_cash_received","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0284","text":"Does every place of business accept this card?","label":"card_acceptance","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0285","text":"does it cost to exchange currencies?","label":"exchange_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0286","text":"I requested a refund and it is missing.","label":"refund_not_showing_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0287","text":"Do you know where my card will be accepted?","label":"card_acceptance","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0288","text":"Where do I go to change GBP?","label":"exchange_via_app","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0289","text":"Why would I be charged more than once for the same transaction?","label":"transaction_charged_twice","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0290","text":"My card is gone I think it was stolen","label":"lost_or_stolen_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0291","text":"What is the fee to receive money?","label":"top_up_by_bank_transfer_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0292","text":"how come the verification with the top up","label":"verify_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0293","text":"Hello- It is urgent I get a refund on this product. The merchant has not been helpful, what can I do now to get this resolved ASAP?","label":"request_refund","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0294","text":"My card didn't work in one of the shops.","label":"declined_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0295","text":"How can my friend transfer money to me?","label":"receiving_money","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0296","text":"I am having trouble proving my identity.","label":"unable_to_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0297","text":"What is the top-ups limit?","label":"top_up_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0298","text":"I'm going to be away for awhile, can I have it add money automatically in certain intervals?","label":"automatic_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0299","text":"How many cards can I have for one account?","label":"getting_spare_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0300","text":"Why did I not get my cash back after I withdrew?","label":"wrong_amount_of_cash_received","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0301","text":"I have a disposable virtual card here, so would you tell me what to do with it?","label":"get_disposable_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0302","text":"My credit card was declined.","label":"declined_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0303","text":"Is it possible to top up with Apple Pay?","label":"apple_pay_or_google_pay","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0304","text":"How do I get the contactless feature to work for my card?","label":"contactless_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0305","text":"Is there a fee for exchanging cash?","label":"wrong_exchange_rate_for_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0306","text":"Why do you charge for payments? Why aren't your charges clearly laid out in the agreement?","label":"card_payment_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0307","text":"Can I use my American Express stored in Apple Pay to top up?","label":"apple_pay_or_google_pay","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0308","text":"What is the base of the exchange rates?","label":"exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0309","text":"My top-up showed as complete, but it's no longer there! What's going on here?","label":"top_up_reverted","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0310","text":"Is it possible to open an account for my children?","label":"age_limit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0311","text":"There is a direct debit that's not mine.","label":"direct_debit_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0312","text":"How do I update the PIN on my account?","label":"change_pin","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0313","text":"I think my top-up was cancelled.","label":"top_up_reverted","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0314","text":"What countries will my card be supported in?","label":"country_support","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0315","text":"card is lost, please help","label":"lost_or_stolen_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0316","text":"I followed the instructions to transfer money using my card, but then the money disappeared and I don't know what happened.","label":"topping_up_by_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0317","text":"I need to order a  new card, mine is about to expire and I need to know how much it will cost and how long until I receive it.","label":"card_about_to_expire","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0318","text":"Can I get my card expedited?","label":"card_delivery_estimate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0319","text":"It looks like I was charged a withdrawal fee for going to my ATM. Why is that because I haven't been charged previously for doing so?","label":"cash_withdrawal_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0320","text":"When will the transfer be completed?","label":"pending_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0321","text":"Are both Visa and Mastercard offered?","label":"visa_or_mastercard","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0322","text":"Someone is using my account to do online shopping! Please freeze it asap","label":"compromised_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0323","text":"What do I do to get a disposable virtual card?","label":"get_disposable_virtual_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0324","text":"What is the fee on my card payment?","label":"card_payment_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0325","text":"I need to verify my source of funds","label":"verify_source_of_funds","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0326","text":"I tried to transfer money and it did not work.","label":"failed_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0327","text":"I cannot use my disposable virtual card.","label":"virtual_card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0328","text":"My top up failed.","label":"top_up_failed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0329","text":"I was charged for a cash withdrawal.","label":"cash_withdrawal_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0330","text":"Where is my card accepted?","label":"card_acceptance","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0331","text":"Is there any place I cannot use my card?","label":"card_acceptance","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0332","text":"what is the top up limit","label":"top_up_limits","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0333","text":"Since my card is about to expire, I need a new one.","label":"card_about_to_expire","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0334","text":"I am a new customer, and I happened to look at my app and there is a charge I am not familiar with.  Could you tell me why the extra charge is there?","label":"extra_charge_on_statement","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0335","text":"How do I get my disposable virtual card to work?","label":"virtual_card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0336","text":"Why has my transfer failed?","label":"failed_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0337","text":"How do I change GBP to AUD?","label":"exchange_via_app","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0338","text":"Help me please!  My card was stolen!","label":"lost_or_stolen_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0339","text":"Why was a transfer to an account not allowed?","label":"beneficiary_not_allowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0340","text":"I have a strange payment in my statement","label":"card_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0341","text":"There is a cash withdrawal transaction that I am unsure of.","label":"cash_withdrawal_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0342","text":"I tried to make a transfer, but it was declined. Can you tell me why?","label":"declined_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0343","text":"My work sends me all over the world, can I get a discount for all the money I have to exchange?","label":"exchange_charge","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0344","text":"lost my phone, dont want others to use it.","label":"lost_or_stolen_phone","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0345","text":"How can I cancel a transfer?","label":"cancel_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0346","text":"Will declined funds I tried to withdraw be returned to me?","label":"wrong_amount_of_cash_received","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0347","text":"How can I change my Tholepin ?","label":"change_pin","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0348","text":"There is an unauthorized fee.","label":"card_payment_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0349","text":"Hi. I just withdrew cash from an ATM and received the wrong amount. However, my app shows the correct amount I withdrew. How do I get the rest of the cash?","label":"wrong_amount_of_cash_received","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0350","text":"I was mugged and everything taken.  What do I do to protect my account?","label":"lost_or_stolen_phone","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0351","text":"What is the purpose of the extra fee that is showing up on my statement?","label":"extra_charge_on_statement","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0352","text":"Hello, My money went through for my purchase but now I got contacted from the seller noting that they didn't receive it. Then the money was returned to my account and I'm not sure why this occurred. So if you can resolve this issue please.","label":"reverted_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0353","text":"I made an out of country transfer and it hasn't went through yet.","label":"balance_not_updated_after_bank_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0354","text":"The ATM did not allow me to withdraw","label":"declined_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0355","text":"I need help changing my last name on my account.","label":"edit_personal_details","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0356","text":"Cash deposit to my account but it has not appeared.","label":"balance_not_updated_after_cheque_or_cash_deposit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0357","text":"How do I change my information?","label":"edit_personal_details","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0358","text":"I sent my friend some money a few hours ago but she has not received it yet. She really needs it. How long does this take?","label":"transfer_not_received_by_recipient","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0359","text":"I think the atm ate my card.","label":"card_swallowed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0360","text":"Why doesn't it show that I did a balance transfer?","label":"balance_not_updated_after_bank_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0361","text":"Why was the exchange rate different when I withdrew my cash?","label":"wrong_exchange_rate_for_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0362","text":"Is there a way to reset my passcode?","label":"passcode_forgotten","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0363","text":"May I have a second card?","label":"getting_spare_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0364","text":"I didn't get cash from an ATM, but according to the app a transaction was made when i didn't make it.","label":"cash_withdrawal_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0365","text":"Why was a charged just for transferring?","label":"transfer_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0366","text":"What is the €1 fee for?","label":"extra_charge_on_statement","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0367","text":"i have not received my card","label":"card_arrival","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0368","text":"The app doesn't know it's me.","label":"unable_to_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0369","text":"How do I link this new card?","label":"card_linking","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0370","text":"It seems there is an incorrect listing of a direct debit payment on my app that I did not make","label":"direct_debit_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0371","text":"I need to edit the personal details section of my account","label":"edit_personal_details","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0372","text":"My payments from my virtual card keep getting rejected.","label":"virtual_card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0373","text":"the app reverted my payment","label":"reverted_card_payment","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0374","text":"I need to transfer funds into my account. How can I do this?","label":"transfer_into_account","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0375","text":"I am missing a refund.","label":"refund_not_showing_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0376","text":"I topped up but the app did not accept it.","label":"top_up_failed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0377","text":"Why hasn't my top-up been completed?","label":"pending_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0378","text":"Heyy I tried to top up with my card today but it failed! I just got the couple days before but it has worked last time. What's going on, can you double check please?","label":"top_up_failed","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0379","text":"How are currencies exchanged?","label":"exchange_via_app","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0380","text":"Do you have an auto top-up option?","label":"automatic_top_up","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0381","text":"Why was I charged a fee for a transfer?","label":"transfer_fee_charged","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0382","text":"Can I use this account to receive my salary?","label":"receiving_money","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0383","text":"And what about the Card's PIN?","label":"get_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0384","text":"I used an ATM in a foreign currency but the rate applied is wrong!","label":"wrong_exchange_rate_for_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0385","text":"Can I dispute a payment even if I notice it several weeks after it was made?","label":"direct_debit_payment_not_recognised","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0386","text":"My transfer is still pending and I know the account numbers are correct.  Please help.","label":"pending_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0387","text":"Can I use any currency to add money?","label":"supported_cards_and_currencies","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0388","text":"Will you accept my other card?","label":"supported_cards_and_currencies","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0389","text":"Can i make transactions before identity verification is complete?","label":"why_verify_identity","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0390","text":"I want to go back on what I did this morning","label":"cancel_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0391","text":"Why did my transfer decline","label":"declined_transfer","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0392","text":"Is cash good to top up with?","label":"top_up_by_cash_or_cheque","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0393","text":"May I have another card?","label":"getting_spare_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0394","text":"My actual card isn't working.","label":"card_not_working","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0395","text":"What locations can a card be delivered to?","label":"order_physical_card","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0396","text":"Does the card you sent have a way to track to it?","label":"card_arrival","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0397","text":"The rate of exchange for my card payment is incorrect","label":"card_payment_wrong_exchange_rate","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0398","text":"Hi,I tried to get some money out but the machine was not working .The transaction still seems in progress! Can you please check what's going on.I don't want to be charged for money that I did not received.","label":"pending_cash_withdrawal","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0399","text":"How can I get the cash deposit to show up on my account?","label":"balance_not_updated_after_cheque_or_cash_deposit","source":"PolyAI/banking77","source_split":"test"}
+{"id":"banking77-dev-0400","text":"I don't find your services useful anymore, how do I delete my account?","label":"terminate_account","source":"PolyAI/banking77","source_split":"test"}
