@@ -48,10 +48,10 @@ test('API key comes from env or .env and its absence names the variable, not a v
   fs.rmSync(paths.envPath);
 });
 
-test('request settings: temperature 0, max_tokens 256, provider RPM; overrides are recorded', () => {
+test('request settings: temperature 0, max_tokens 1024, provider RPM; overrides are recorded', () => {
   assert.deepEqual(resolveRequestSettings('nvidia', {}), {
     temperature: 0,
-    max_tokens: 256,
+    max_tokens: 1024,
     max_tokens_overridden: false,
     rpm: 35,
     rpm_overridden: false,
