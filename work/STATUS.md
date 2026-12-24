@@ -5,7 +5,7 @@
 | Slot | Work | Needs | State |
 |---|---|---|---|
 | 01 | Harness, data slices, offline tests | — | todo |
-| U1 | **User:** put API key in `.env`, then mark U1 done | 01 | todo |
+| U1 | **User:** put the provider key in `.env` on each live-builder machine (deepseek and grok), then mark U1 done | 01 | todo |
 | 02 | Easy: AG News prompt ladder + report | 01, U1 | todo |
 | 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | todo |
 | 04 | Hard: GoEmotions prompt ladder + report | 01, U1, 02 | todo |
@@ -15,7 +15,9 @@
 
 ## Handover notes
 
-Slot 01 is first. Follow `work/slots/01-harness-and-slices.md`. After slot 01 is merged, the user does U1 (create `.env`). Slot 02 starts with `preflight`, picks and pins the project model, and records its exact ID in `reports/02-easy-agnews.md`; later tiers must use the same model.
+Slot 01 is first. Follow `work/slots/01-harness-and-slices.md`. After slot 01 is merged, the user does U1: create `.env` with the provider key on each live-builder machine (deepseek and grok; not the claude reviewer). Slot 02 checks the key, picks the provider/model from the live `/models` list, writes `config/model.json` (provider, requested + actual model), runs preflight, and records the model in `reports/02-easy-agnews.md`. Later tiers pull that committed config and must get the same actual model ID.
+
+Separate harnesses per model, coordinated only through the private git remote: G = grok/opencode machine (builds 01 offline, 03, 04; needs the key before 03); D = deepseek/opencode machine (builds 02, 05; needs the key before 02); C = claude machine (reviews 01, 04 offline; no API key needed). Each has its own checkout, `.venv`, `.env`, `cache/` and agent session. Each slot is built, tested, and committed on one machine; a reviewer checks out the pushed `slot-NN` branch in its own checkout. Only the user merges to `main` and pushes `main`.
 
 ## Decisions and targets
 
@@ -29,9 +31,11 @@ Settled by the user. If one looks wrong, stop and say why. Report missed targets
 | Slices | Seed 42, shuffled, stratified: AG News dev 400 / test 1,000; BANKING77 dev 400 / test 1,000; GoEmotions dev 500 / test 1,000 | Enough per-label support; GoEmotions test is 1,000 for rare labels |
 | Train data | Official `train` split used only via `data/<name>/train_pool.jsonl` for few-shot examples | Few-shot examples must be real and separate from dev/test |
 | Holdout | Iterate on dev; select one variant on dev; score it once on test with `--allow-test`; never tune after seeing test | Prevent overfitting the prompt to the eval |
-| API | NVIDIA NIM primary; Gemini OpenAI-compatible free tier fallback (Gemma 4); provider-agnostic runner | Free, enough daily requests for 400–1,000-call runs; no card |
-| Model pin | Slot 02 picks the model from the live `/models` list, records requested + actual ID in `reports/02-easy-agnews.md`; later tiers must use the same actual model ID | Prompt comparisons are valid only on one model |
+| Coordination | Private git remote (`origin`) is the source of truth; `main` is integration; agents push only their `slot-NN` branch; user merges and pushes `main`; one slot at a time, each slot complete on one machine | Builds happen on separate machines for separate models |
+| Separate harnesses | One checkout per model, each with its own `.venv/`, `.env`, `cache/`, agent session; never a shared folder. Machine-local files are gitignored. Code, `data/`, prompts, `runs/`, reports, `config/model.json` are committed | Secrets and machine state must not travel; reviewers and later slots need the real outputs |
+| API | NVIDIA NIM primary; Gemini OpenAI-compatible free tier fallback (Gemma 4); provider-agnostic runner. `.env` holds API key(s) only | Free, enough daily requests for 400–1,000-call runs; no card |
+| Model pin | `config/model.json` (committed) stores provider, requested model, actual model; created in slot 02; later tiers pull it and must get the same actual model ID | Prompt comparisons are valid only on one model |
 | Decoding | Temperature 0, `max_tokens` 256 (env-overridable), same provider/model/settings across variants; record in `meta.json` | Reproducible comparisons |
 | Labels | Canonical labels in `labels.json`. BANKING77 normalizes only `Refund_not_showing_up` -> `refund_not_showing_up` and `reverted_card_payment?` -> `reverted_card_payment`. Parser matches labels case-insensitively and exactly; no fuzzy matching | Prompt output schema must match gold labels |
 | Metrics | Single-label: accuracy, macro-F1, per-label precision/recall/F1/support, confusion matrix, invalid rate. Multi-label: micro and macro precision/recall/F1, subset accuracy, per-label P/R/F1/support, mean predicted vs gold labels, invalid rate. 95% paired-bootstrap CI, 1,000 resamples, seed 42 | Precision/recall/accuracy with visible sampling noise |
-| Targets | No score targets. Process targets: every planned variant runs on full dev; the selected variant runs on test exactly once; data quality checks pass; test labels are never edited | This is a learning exercise; scores are unknown before running |
+| Targets | No score targets. Process targets: every planned variant runs on full dev; the selected variant runs on test exactly once; data quality checks pass; test labels are never edited; run outputs are committed | Learning exercise; results are unknown before running |
