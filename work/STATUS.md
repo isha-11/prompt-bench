@@ -4,7 +4,7 @@
 
 | Slot | Work | Needs | State |
 |---|---|---|---|
-| 01 | Harness, data slices, offline tests | — | doing |
+| 01 | Harness, data slices, offline tests | — | review |
 | U1 | **User:** put the provider key in `.env` on each live-builder machine (deepseek and grok), then mark U1 done | 01 | todo |
 | 02 | Easy: AG News prompt ladder + report | 01, U1 | todo |
 | 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | todo |
@@ -16,6 +16,8 @@
 ## Handover notes
 
 Slot 01 is first. Follow `work/slots/01-harness-and-slices.md`. After slot 01 is merged, the user does U1: create `.env` with the provider key on each live-builder machine (deepseek and grok; not the claude reviewer). Slot 02 checks the key, picks the provider/model from the live `/models` list, writes `config/model.json` (provider, requested + actual model), runs preflight, and records the model in `reports/02-easy-agnews.md`. Later tiers pull that committed config and must get the same actual model ID.
+
+Slot 01 is built on branch `slot-01` (grok machine) and waits for review. Slices are committed under `data/` (agnews 400/1,000, banking77 400/1,000, goemotions 500/1,000) and `npm test` (65 offline tests) and `npm run verify:slices` pass. Notes for later slots: GoEmotions `grief`, `relief`, `pride` and `nervousness` have only 2 gold rows in dev and 2-4 in test, so per-label scores for them are noisy; few-shot examples come only from `data/<name>/train_pool.jsonl`; `config/model.json` does not exist yet (slot 02 creates it, `run` needs a non-null `actual_model`); `--limit` debug runs go to `cache/debug-runs/`, not `runs/`.
 
 Separate harnesses per model, coordinated only through the private git remote: G = grok/opencode machine (builds 01 offline, 03, 04; needs the key before 03); D = deepseek/opencode machine (builds 02, 05; needs the key before 02); C = claude machine (reviews 01, 04 offline; no API key needed). Each has its own checkout, `node_modules/`, `.env`, `cache/` and agent session. Each slot is built, tested, and committed on one machine; a reviewer checks out the pushed `slot-NN` branch in its own checkout. Only the user merges to `main` and pushes `main`.
 
