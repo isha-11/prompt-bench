@@ -8,7 +8,7 @@
 
 1. **Preflight and model check.** Run `node bin/evalkit.js preflight`; show real output. The actual model ID returned must equal `actual_model` in `config/model.json` and the pinned model ID in `reports/02-easy-agnews.md`. If it differs or preflight fails, stop and report; do not choose another model or edit config.
 
-2. **Write four prompt variants** in `prompts/03-banking77/` (`dataset: "banking77"`, `output_schema: "single"`). Use only the 77 canonical labels from `labels.json`; never include dev/test examples; definitions and few-shot examples may be grounded only in `labels.json` and `data/banking77/train_pool.jsonl`:
+2. **Write four prompt variants** in `prompts/banking77/` (`dataset: "banking77"`, `output_schema: "single"`). Use only the 77 canonical labels from `labels.json`; never include dev/test examples; definitions and few-shot examples may be grounded only in `labels.json` and `data/banking77/train_pool.jsonl`:
    - `v0_baseline.json`: zero-shot; list all 77 intent labels; require JSON only: `{"label": "<intent>"}`.
    - `v1_definitions.json`: list each intent with a one-line definition/clarification (grounded in the intent name and up to 5 `train_pool` examples per intent); same output.
    - `v2_grouped.json`: v1 definitions organized into 8–12 coarse groups (define the groups yourself from intent meaning/train_pool; every label appears in exactly one group, no missing/duplicate). Tell the model to first find the group, then the intent within it, and return JSON `{"group": "<group>", "label": "<intent>"}`. The parser reads `label`; extra fields are ignored and stored if available.
@@ -19,7 +19,7 @@
 
 4. **Select on dev.** Pick the best among v0–v3 by dev macro-F1; tie-break accuracy; if still tied, prefer the simpler variant. Record the selection and reason.
 
-5. **Test once.** Run only the selected variant: `node bin/evalkit.js run --prompt prompts/03-banking77/<selected>.json --split test --allow-test`. Do not tune or rerun variants on test after seeing results.
+5. **Test once.** Run only the selected variant: `node bin/evalkit.js run --prompt prompts/banking77/<selected>.json --split test --allow-test`. Do not tune or rerun variants on test after seeing results.
 
 6. **Report.** Write `reports/03-medium-banking77.md` with:
    - model/provider (requested + actual ID), decoding settings, date, prompt paths + hashes;
