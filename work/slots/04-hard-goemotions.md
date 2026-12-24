@@ -8,7 +8,7 @@
 
 1. **Preflight and model check.** Run `node bin/evalkit.js preflight`; show real output. The actual model ID returned must equal `actual_model` in `config/model.json` and the pinned model ID in `reports/02-easy-agnews.md`. If it differs or preflight fails, stop and report; do not choose another model or edit config.
 
-2. **Write four prompt variants** in `prompts/04-goemotions/` (`dataset: "goemotions"`, `output_schema: "multi"`). Use only the 28 canonical labels from `labels.json` (27 emotions + `neutral`); never include dev/test examples; definitions and few-shot examples may be grounded only in `labels.json` and `data/goemotions/train_pool.jsonl`:
+2. **Write four prompt variants** in `prompts/goemotions/` (`dataset: "goemotions"`, `output_schema: "multi"`). Use only the 28 canonical labels from `labels.json` (27 emotions + `neutral`); never include dev/test examples; definitions and few-shot examples may be grounded only in `labels.json` and `data/goemotions/train_pool.jsonl`:
    - `v0_single_label.json`: zero-shot; list all 28 labels; tell the model to choose exactly one best label and return `{"labels": ["<label>"]}`. This is the single-label baseline; it is scored with the same multi-label scorer on the same dev slice.
    - `v1_multi_basic.json`: zero-shot; list all 28 labels; tell the model to return every emotion that clearly applies (one or more); `neutral` only when no emotion applies and never with other labels; return `{"labels": [...]}`.
    - `v2_definitions.json`: v1 plus a one-line definition or contrastive distinction for every label, emphasizing overlapping pairs such as annoyance/anger, admiration/approval, sadness/disappointment, love/caring, excitement/joy, disapproval/disgust, confusion/curiosity, realization/surprise, remorse/embarrassment, grief/sadness, nervousness/fear. Ground definitions in the label names and `train_pool` examples only.
@@ -19,7 +19,7 @@
 
 4. **Select on dev.** Pick the best variant by dev macro-F1; tie-break micro-F1; if still tied, prefer the simpler variant. Record the selection and reason.
 
-5. **Test once.** Run only the selected variant: `node bin/evalkit.js run --prompt prompts/04-goemotions/<selected>.json --split test --allow-test`. Do not tune or rerun variants on test after seeing results.
+5. **Test once.** Run only the selected variant: `node bin/evalkit.js run --prompt prompts/goemotions/<selected>.json --split test --allow-test`. Do not tune or rerun variants on test after seeing results.
 
 6. **Report.** Write `reports/04-hard-goemotions.md` with:
    - model/provider (requested + actual ID), decoding settings, date, prompt paths + hashes;
