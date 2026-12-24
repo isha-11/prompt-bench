@@ -42,7 +42,7 @@ const quiet = () => {};
 test('mocked end-to-end: run -> score -> compare -> errors', async () => {
   const { root, paths } = project;
   const baseClient = fakeClient(baselineResponder);
-  const r1 = await runCommand({ promptPath: path.join(root, 'prompts/easy/baseline.json'), split: 'dev', paths, env: {}, makeClient: injected(baseClient), log: quiet });
+  const r1 = await runCommand({ promptPath: path.join(root, 'prompts/agnews/baseline.json'), split: 'dev', paths, env: {}, makeClient: injected(baseClient), log: quiet });
   assert.equal(r1.outDir, path.join(root, 'runs', 'agnews', 'dev', 'baseline'));
   assert.equal(baseClient.calls.length, 6);
   assert.equal(baseClient.calls[0].temperature, 0);
@@ -53,7 +53,7 @@ test('mocked end-to-end: run -> score -> compare -> errors', async () => {
   assert.equal(meta.provider, 'nvidia');
   assert.equal(meta.requested_model, 'vendor/model-a');
   assert.deepEqual(meta.actual_model_ids_returned, ['vendor/model-a']);
-  assert.equal(meta.prompt_path, 'prompts/easy/baseline.json');
+  assert.equal(meta.prompt_path, 'prompts/agnews/baseline.json');
   assert.match(meta.prompt_sha256, /^[0-9a-f]{64}$/);
   assert.equal(meta.n, 6);
   assert.equal(meta.live_calls, 6);
@@ -77,14 +77,14 @@ test('mocked end-to-end: run -> score -> compare -> errors', async () => {
   const again = fakeClient(() => {
     throw new Error('should be served from cache');
   });
-  const r1b = await runCommand({ promptPath: path.join(root, 'prompts/easy/baseline.json'), split: 'dev', paths, env: {}, makeClient: injected(again), log: quiet });
+  const r1b = await runCommand({ promptPath: path.join(root, 'prompts/agnews/baseline.json'), split: 'dev', paths, env: {}, makeClient: injected(again), log: quiet });
   assert.equal(again.calls.length, 0);
   assert.equal(r1b.meta.cache_hits, 6);
   assert.equal(r1b.meta.live_calls, 0);
   assert.deepEqual(readJson(path.join(r1.outDir, 'metrics.json')).accuracy, metrics.accuracy);
 
   const fewClient = fakeClient(perfectResponder);
-  const r2 = await runCommand({ promptPath: path.join(root, 'prompts/easy/fewshot.json'), split: 'dev', paths, env: {}, makeClient: injected(fewClient), log: quiet });
+  const r2 = await runCommand({ promptPath: path.join(root, 'prompts/agnews/fewshot.json'), split: 'dev', paths, env: {}, makeClient: injected(fewClient), log: quiet });
   assert.equal(fewClient.calls[0].messages.length, 4);
   assert.equal(r2.metrics.accuracy, 1);
 
@@ -116,7 +116,7 @@ test('mocked end-to-end: run -> score -> compare -> errors', async () => {
 test('multi-label run end-to-end', async () => {
   const { root, paths } = project;
   const client = fakeClient((messages) => (lastUser(messages).includes('furious') ? '{"labels": ["anger"]}' : '{"labels": ["joy"]}'));
-  const r = await runCommand({ promptPath: path.join(root, 'prompts/hard/baseline.json'), split: 'dev', paths, env: {}, makeClient: injected(client), log: quiet });
+  const r = await runCommand({ promptPath: path.join(root, 'prompts/goemotions/baseline.json'), split: 'dev', paths, env: {}, makeClient: injected(client), log: quiet });
   assert.equal(r.metrics.schema, 'multi');
   assert.equal(r.metrics.n, 4);
   assert.ok(r.metrics.micro_f1 > 0 && r.metrics.micro_f1 < 1);
@@ -128,11 +128,11 @@ test('--split test requires --allow-test and never calls the client', async () =
   const { root, paths } = project;
   const client = fakeClient(perfectResponder);
   await assert.rejects(
-    runCommand({ promptPath: path.join(root, 'prompts/easy/fewshot.json'), split: 'test', paths, env: {}, makeClient: injected(client), log: quiet }),
+    runCommand({ promptPath: path.join(root, 'prompts/agnews/fewshot.json'), split: 'test', paths, env: {}, makeClient: injected(client), log: quiet }),
     /requires --allow-test/,
   );
   assert.equal(client.calls.length, 0);
-  const r = await runCommand({ promptPath: path.join(root, 'prompts/easy/fewshot.json'), split: 'test', allowTest: true, paths, env: {}, makeClient: injected(client), log: quiet });
+  const r = await runCommand({ promptPath: path.join(root, 'prompts/agnews/fewshot.json'), split: 'test', allowTest: true, paths, env: {}, makeClient: injected(client), log: quiet });
   assert.equal(r.outDir, path.join(root, 'runs', 'agnews', 'test', 'fewshot'));
   assert.throws(() => compareRuns({ runDirs: [r.outDir], paths }), /dev runs/);
 });
@@ -140,7 +140,7 @@ test('--split test requires --allow-test and never calls the client', async () =
 test('--limit writes a debug run outside runs/', async () => {
   const { root, paths } = project;
   const client = fakeClient(perfectResponder);
-  const r = await runCommand({ promptPath: path.join(root, 'prompts/easy/baseline.json'), split: 'dev', limit: 2, paths, env: {}, makeClient: injected(client), log: quiet });
+  const r = await runCommand({ promptPath: path.join(root, 'prompts/agnews/baseline.json'), split: 'dev', limit: 2, paths, env: {}, makeClient: injected(client), log: quiet });
   assert.equal(r.meta.n, 2);
   assert.ok(r.outDir.startsWith(path.join(root, 'cache', 'debug-runs')));
 });
@@ -148,9 +148,9 @@ test('--limit writes a debug run outside runs/', async () => {
 test('run stops when a response model differs from config actual_model', async () => {
   const { root, paths } = project;
   const client = fakeClient(perfectResponder, { model: (n) => (n === 3 ? 'vendor/other' : 'vendor/model-a') });
-  writeJson(path.join(root, 'prompts', 'easy', 'mismatch.json'), { ...readJson(path.join(root, 'prompts/easy/baseline.json')), name: 'mismatch', system: 'different system' });
+  writeJson(path.join(root, 'prompts', 'agnews', 'mismatch.json'), { ...readJson(path.join(root, 'prompts/agnews/baseline.json')), name: 'mismatch', system: 'different system' });
   await assert.rejects(
-    runCommand({ promptPath: path.join(root, 'prompts/easy/mismatch.json'), split: 'dev', paths, env: {}, makeClient: injected(client), log: quiet }),
+    runCommand({ promptPath: path.join(root, 'prompts/agnews/mismatch.json'), split: 'dev', paths, env: {}, makeClient: injected(client), log: quiet }),
     /differs from config\/model\.json actual_model/,
   );
   assert.equal(fs.existsSync(path.join(root, 'runs', 'agnews', 'dev', 'mismatch')), false);
@@ -160,7 +160,7 @@ test('run fails clearly without config/model.json or with null actual_model', as
   const noConfig = makeProject({ config: null });
   try {
     await assert.rejects(
-      runCommand({ promptPath: path.join(noConfig.root, 'prompts/easy/baseline.json'), split: 'dev', paths: noConfig.paths, env: {}, makeClient: injected(fakeClient(perfectResponder)), log: quiet }),
+      runCommand({ promptPath: path.join(noConfig.root, 'prompts/agnews/baseline.json'), split: 'dev', paths: noConfig.paths, env: {}, makeClient: injected(fakeClient(perfectResponder)), log: quiet }),
       /config\/model\.json not found/,
     );
   } finally {
@@ -169,7 +169,7 @@ test('run fails clearly without config/model.json or with null actual_model', as
   const nullActual = makeProject({ config: { provider: 'nvidia', requested_model: 'vendor/model-a', actual_model: null } });
   try {
     await assert.rejects(
-      runCommand({ promptPath: path.join(nullActual.root, 'prompts/easy/baseline.json'), split: 'dev', paths: nullActual.paths, env: {}, makeClient: injected(fakeClient(perfectResponder)), log: quiet }),
+      runCommand({ promptPath: path.join(nullActual.root, 'prompts/agnews/baseline.json'), split: 'dev', paths: nullActual.paths, env: {}, makeClient: injected(fakeClient(perfectResponder)), log: quiet }),
       /"actual_model" is null/,
     );
   } finally {

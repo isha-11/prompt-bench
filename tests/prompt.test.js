@@ -77,8 +77,8 @@ test('loadPrompt reports invalid JSON', () => {
 test('validate-prompt CLI exits 0 for valid and 1 for invalid prompts', async () => {
   const out = [];
   const log = (s) => out.push(s);
-  assert.equal(await main(['validate-prompt', path.join(root, 'prompts', 'easy', 'baseline.json')], { paths, log }), 0);
-  const badFile = path.join(root, 'prompts', 'easy', 'bad.json');
+  assert.equal(await main(['validate-prompt', path.join(root, 'prompts', 'agnews', 'baseline.json')], { paths, log }), 0);
+  const badFile = path.join(root, 'prompts', 'agnews', 'bad.json');
   writeJson(badFile, { ...base, user: 'missing placeholder', extra: true });
   assert.equal(await main(['validate-prompt', badFile], { paths, log }), 1);
   assert.match(out.join('\n'), /OK .*baseline\.json/);

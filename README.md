@@ -19,12 +19,12 @@ A learning project for evaluating prompts and improving them with planned levers
 node bin/evalkit.js --help
 node bin/evalkit.js models --provider nvidia|gemini
 node bin/evalkit.js preflight
-node bin/evalkit.js run --prompt prompts/easy/baseline.json --split dev
+node bin/evalkit.js run --prompt prompts/agnews/baseline.json --split dev
 node bin/evalkit.js run --prompt <selected variant> --split test --allow-test
 node bin/evalkit.js score --run runs/agnews/dev/baseline
 node bin/evalkit.js compare --runs runs/agnews/dev/baseline runs/agnews/dev/few_shot
 node bin/evalkit.js errors --run runs/agnews/dev/baseline --limit 20
-node bin/evalkit.js validate-prompt prompts/easy/baseline.json
+node bin/evalkit.js validate-prompt prompts/agnews/baseline.json
 npm test
 npm run verify:slices
 npm run build:slices        # rebuild data/ from Hugging Face (network)
@@ -38,12 +38,12 @@ evalkit/                  harness modules (parser, prompt, client, cache, metric
 scripts/                  build-slices.js (network), verify-slices.js (offline)
 data/<name>/              dev.jsonl, test.jsonl, train_pool.jsonl, labels.json, slices_meta.json
 data/DATASETS.md          provenance, labels, leak results
-prompts/<tier>/*.json     prompt variants
+prompts/<dataset>/*.json  prompt variants (prompts/agnews/, prompts/banking77/, prompts/goemotions/)
 config/model.json         pinned provider and model (created in slot 02)
 runs/<dataset>/<split>/<variant>/   predictions.jsonl, metrics.json, meta.json (committed)
 reports/                  written reports (committed)
 cache/                    machine-local response cache (gitignored)
-test/                     offline node:test suite
+tests/                    offline node:test suite (tests/*.test.js; shared fixtures in tests/helpers/)
 docs/harness.md           reference
 work/                     rules, status, slot instructions
 ```
@@ -80,9 +80,9 @@ Re-running a command on the same machine resumes from `cache/`. Another machine 
 
 ## Adding a prompt variant
 
-1. Copy an existing file in `prompts/<tier>/` and change `name` (it becomes the run folder name) and the text you are testing. One planned lever per variant.
+1. Copy an existing file in `prompts/<dataset>/` and change `name` (it becomes the run folder name) and the text you are testing. One planned lever per variant.
 2. Keep `dataset` and `output_schema` matching the dataset (`single` returns `{"label": ...}`, `multi` returns `{"labels": [...]}`). Keep `{text}` in `user` exactly once. Few-shot examples must come from `data/<name>/train_pool.jsonl` and use canonical labels.
-3. `node bin/evalkit.js validate-prompt prompts/<tier>/<name>.json`
-4. `node bin/evalkit.js run --prompt prompts/<tier>/<name>.json --split dev`
+3. `node bin/evalkit.js validate-prompt prompts/<dataset>/<name>.json`
+4. `node bin/evalkit.js run --prompt prompts/<dataset>/<name>.json --split dev`
 5. `node bin/evalkit.js compare --runs <baseline run> <new run>` and read the CIs before calling anything a win.
 6. Select one variant on dev, then score it once on test with `--allow-test`. Never tune after seeing test.
