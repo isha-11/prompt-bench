@@ -1,12 +1,12 @@
 # Status
 
-**Current slot: 02**
+**Current slot: 03**
 
 | Slot | Work | Needs | State |
 |---|---|---|---|
 | 01 | Harness, data slices, offline tests | — | done |
 | U1 | **User:** put the provider key in `.env` on each live-builder machine (deepseek and grok), then mark U1 done | 01 | done |
-| 02 | Easy: AG News prompt ladder + report | 01, U1 | review |
+| 02 | Easy: AG News prompt ladder + report | 01, U1 | done |
 | 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | todo |
 | 04 | Hard: GoEmotions prompt ladder + report | 01, U1, 02 | todo |
 | 05 | Final summary + quality checklist | 02, 03, 04 | todo |
@@ -23,7 +23,7 @@ Slot 02 (deepseek) pinned model: provider `nvidia`, requested = actual `nvidia/n
 
 Slot 02 protocol fix: the pinned model is a reasoning model that spends completion tokens on `reasoning_content`; at the old `max_tokens` 256 default, empty/truncated `length` responses caused dev pilot invalid counts of 3/400 (v0), 27/400 (v1) and 35/400 (v2), every invalid row with `finish_reason: "length"`. Debug probe `EVAL_MAX_TOKENS=1024 node bin/evalkit.js run --prompt prompts/agnews/v2_fewshot.json --split dev --limit 20` gave 20/20 `finish_reason: "stop"`, 0 invalid (no 2048 retry needed). `DEFAULT_MAX_TOKENS` was raised to 1024 in `evalkit/config.js` (and docs/tests); the old 256-token dev runs were discarded and v0–v3 are rerun with the 1024 default. Final report numbers use 1024 (`meta.json` `max_tokens: 1024`).
 
-Slot 02 result (ready for review): dev v0–v3 each n=400 at `max_tokens: 1024` (v0 acc 85.25%/macro-F1 85.20%, v1 85.50%/85.33%, v2 87.00%/87.06%, v3 85.25%/85.23%; v2 live 380/cache 20 from the 1024 probe, others 400/0); selected `v2_fewshot` on dev macro-F1; single test run n=1,000: acc 80.9%, macro-F1 80.5% (95% CI 78.1–82.8%), invalid 2/1,000 (`length`). Full report: `reports/02-easy-agnews.md`. Later tiers pull `config/model.json` and must use actual model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` and `max_tokens: 1024`; rare `length` invalid outputs can still occur.
+Slot 02 result (reviewed clean and merged to `main`): dev v0–v3 each n=400 at `max_tokens: 1024` (v0 acc 85.25%/macro-F1 85.20%, v1 85.50%/85.33%, v2 87.00%/87.06%, v3 85.25%/85.23%; v2 live 380/cache 20 from the 1024 probe, others 400/0); selected `v2_fewshot` on dev macro-F1; single test run n=1,000: acc 80.9%, macro-F1 80.5% (95% CI 78.1–82.8%), invalid 2/1,000 (`length`). Full report: `reports/02-easy-agnews.md`. Later tiers pull `config/model.json` and must use actual model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` and `max_tokens: 1024`; rare `length` invalid outputs can still occur.
 
 Slot 01 is done and merged to `main` (built on the grok machine, reviewed by claude). Slices are committed under `data/` (agnews 400/1,000, banking77 400/1,000, goemotions 500/1,000) and `npm test` (73 offline tests) and `npm run verify:slices` pass. Notes for later slots: GoEmotions `grief`, `relief`, `pride` and `nervousness` have only 2 gold rows in dev and 2-4 in test, so per-label scores for them are noisy; few-shot examples come only from `data/<name>/train_pool.jsonl`; `config/model.json` is now created in slot 02 (committed), and `run` needs a non-null `actual_model`; `--limit` debug runs go to `cache/debug-runs/`, not `runs/`.
 
