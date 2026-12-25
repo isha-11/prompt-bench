@@ -6,6 +6,32 @@ A learning project for evaluating prompts and improving them with planned levers
 - Dataset provenance, label notes and leak checks: [`data/DATASETS.md`](data/DATASETS.md).
 - Work plan: `work/` (rules, status, one file per slot).
 
+## Terms in simple language
+
+The repository description in plain terms:
+
+> Node.js prompt evaluation harness on AG News, BANKING77, and GoEmotions: accuracy, per-label precision/recall/F1, macro/micro-F1, subset accuracy, invalid rates, paired bootstrap 95% CIs, response caching, dev selection, and one held-out test run per tier.
+
+- **Node.js prompt evaluation harness:** The tool is written in Node.js. It runs prompt variants against a model and scores the outputs. "Harness" means the surrounding runner, parser, cache, and scoring code, not the model itself.
+- **AG News, BANKING77, GoEmotions:** The three real labeled datasets.
+  - **AG News:** News headline classification into 4 topics.
+  - **BANKING77:** Customer messages classified into 77 banking intents.
+  - **GoEmotions:** Text classified into 28 emotion labels, including multiple labels per example.
+- **Tier:** One dataset in the project. Each tier has its own prompt variants, dev selection, and single test run.
+- **Accuracy:** For single-label tasks, the fraction of examples where the predicted label exactly matches the gold label. Invalid outputs count as wrong.
+- **Per-label precision/recall/F1:** Metrics for each individual label.
+  - **Precision:** Of examples predicted as label X, how many were actually X.
+  - **Recall:** Of examples that are actually X, how many were predicted as X.
+  - **F1:** Harmonic mean of precision and recall.
+- **Macro-F1:** The unweighted average of per-label F1 scores. Each label matters equally, even rare ones. For GoEmotions, labels with zero gold support in the split are not included in the average.
+- **Micro-F1:** F1 computed from pooled counts across labels: total true positives, false positives, and false negatives. It weights frequent labels more heavily.
+- **Subset accuracy:** For multi-label GoEmotions, the fraction of examples where the predicted label set exactly equals the gold label set. Partly right counts as wrong here.
+- **Invalid rates:** The fraction of model outputs that fail strict parsing or use a label that is not in the canonical list. Invalid outputs are reported and scored as wrong for single-label tasks, or as an empty label set for multi-label tasks.
+- **Paired bootstrap 95% CIs:** Uncertainty ranges for each metric and for the difference between two prompt variants. The same examples are resampled for both runs ("paired"), which reduces comparison noise from differences in example difficulty. A 95% confidence interval comes from a method that covers the true value in about 95% of repeated samples.
+- **Response caching:** Successful model responses are saved locally, keyed by the request settings and prompt. Rerunning on the same machine reuses cached replies instead of making new API calls.
+- **Dev selection:** Prompt variants are compared on the development slice, and the best variant is selected there. The test slice is not used to pick the winner.
+- **One held-out test run per tier:** After selecting a variant on dev, that single selected variant is scored on the held-out test slice exactly once. You do not tune on test or run several variants on test.
+
 ## Setup
 
 - Node.js **20 or newer** (developed on Node 26).
