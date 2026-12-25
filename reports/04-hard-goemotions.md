@@ -17,7 +17,27 @@
 
 ## Prompts
 
-All four use `dataset: "goemotions"`, `output_schema: "multi"`, the 28 canonical labels from `labels.json`, and no dev/test text. Every system prompt and the shared user template say to output raw JSON only, with no markdown or code fences (the slot 03 handover note). Definitions are grounded only in the label names and `train_pool.jsonl` examples.
+All four use `dataset: "goemotions"`, `output_schema: "multi"`, the 28 canonical labels from `labels.json`, and no dev/test text. Every system prompt and the shared user template say to output raw JSON only, with no markdown or code fences (the slot 03 handover note).
+
+**Definitions are not fully grounded in `train_pool.jsonl`.** The slot requires v2/v3 definitions to be grounded only in the label names and `train_pool.jsonl`. The definition text follows the label names, but each line also carries example cue phrases in parentheses, and 24 of those 62 phrases do not appear in any `train_pool` row with that label (word-boundary, case-insensitive match). Two are descriptions rather than phrases (anger "swearing in fury", caring "comfort"); the other 22 are cue phrases written from general knowledge:
+
+| Label | Cue phrases with no `train_pool` row of that label |
+|---|---|
+| admiration | "well done" |
+| annoyance | "ugh", "so annoying" |
+| approval | "good point", "that works" |
+| disappointment | "let down", "too bad it was not better" |
+| disapproval | "that's not right", "bad idea" |
+| excitement | "can't wait" |
+| joy | "so good" |
+| love | "<3" |
+| optimism | "it will get better" |
+| realization | "oh I see", "I thought ... but" |
+| relief | "glad it's over", "phew", "at least nothing bad happened" |
+| remorse | "my bad" |
+| surprise | "no way", "I can't believe", "shocked" |
+
+The other 38 phrases each occur in at least one `train_pool` row with that label. v3 uses the same system prompt as v2, so it carries the same phrases. This is a breach of the slot's grounding rule, not dev/test leakage: no dev or test text was used to write the prompts. The prompts and runs were kept as they are, because editing the prompts after the test run would be tuning after seeing test. Read the v2 and v3 results as "definitions plus general-knowledge cue phrases", not as definitions grounded in training data only.
 
 | Variant | Path | Lever | `prompt_sha256` |
 |---|---|---|---|
@@ -218,12 +238,13 @@ Several of these are arguable rather than clear model errors: "Also one of my fa
 ## Which levers helped on dev
 
 - **Multi-label output (v0 -> v1): mixed, not a clear win.** Allowing several labels raised macro-F1 by +3.9 [-0.6, 9.1] (recall on smaller labels went up) but lowered micro-F1 by -1.9 [-4.7, 1.1] and subset accuracy from 38.0 to 25.6. The model over-predicted (1.66 labels per row vs 1.16 gold), mostly `disapproval` (91 predictions for 23 gold), `annoyance`, `approval` and `caring`.
-- **Definitions (v1 -> v2): helped.** Micro-F1 +4.5 [2.1, 7.0], the only step-to-step change whose CI excludes zero. Precision rose (micro P 34.9 -> 41.1), predicted labels per row fell from 1.66 to 1.44, and `neutral` recall rose from 30.7 to 41.0. The macro-F1 step (+2.2 [-2.6, 6.5]) is inside the noise. Against v0, v2 is the only variant whose macro-F1 CI excludes zero (+6.0 [0.2, 11.0]).
+- **Definitions (v1 -> v2): helped.** The lever is definitions plus cue phrases, 22 of which are not grounded in `train_pool` (see Prompts). Micro-F1 +4.5 [2.1, 7.0], the only step-to-step change whose CI excludes zero. Precision rose (micro P 34.9 -> 41.1), predicted labels per row fell from 1.66 to 1.44, and `neutral` recall rose from 30.7 to 41.0. The macro-F1 step (+2.2 [-2.6, 6.5]) is inside the noise. Against v0, v2 is the only variant whose macro-F1 CI excludes zero (+6.0 [0.2, 11.0]).
 - **Few-shot (v2 -> v3): did not help.** Micro-F1 -0.2 [-2.9, 2.4] and macro-F1 -1.5 [-4.4, 1.5], both inside the noise. The examples made the model more conservative (1.25 labels per row; subset accuracy 31.4 -> 34.0; `disapproval` predictions 79 -> 56), but recall fell (macro R 54.1 -> 48.7), and `length` truncations rose from 4 to 13 of 500, each counted as an empty prediction. It did not fix the main error, `neutral` recall (41.0 -> 40.4).
 
 ## Caveats
 
 - **Public benchmark.** GoEmotions is public; the model's pretraining exposure cannot be verified, so absolute scores may be inflated. The signal is the within-tier comparison of variants on the same slice and model.
+- **Definition grounding.** 24 of the 62 parenthetical cue phrases in the v2/v3 definitions are not found in a `train_pool` row with that label, against the slot rule (see Prompts). Prompts and runs were left unchanged to avoid tuning after test.
 - **Single run.** One run per variant at temperature 0; no repeat runs, so run-to-run variance of the API is not measured.
 - **Slice source.** Dev and test are stratified random slices of the official GoEmotions test split (`data/DATASETS.md`), not production traffic.
 - **Confidence intervals.** Dev CIs are wide (±3.5–4 points for micro-F1, wider for macro-F1). Most step-to-step deltas are inside the noise; only v1 -> v2 micro-F1 and v0 -> v2 macro-F1 exclude zero.
