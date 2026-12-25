@@ -1,0 +1,9844 @@
+{
+  "schema": "multi",
+  "n": 1000,
+  "micro_precision": 0.3978201634877384,
+  "micro_recall": 0.5060658578856152,
+  "micro_f1": 0.44546147978642253,
+  "macro_precision": 0.40019420421985735,
+  "macro_recall": 0.5459760549291408,
+  "macro_f1": 0.430238054694507,
+  "subset_accuracy": 0.311,
+  "mean_gold_labels": 1.154,
+  "mean_pred_labels": 1.468,
+  "macro_label_count": 28,
+  "invalid_count": 7,
+  "invalid_rate": 0.007,
+  "ci95": {
+    "method": "paired percentile bootstrap over examples",
+    "resamples": 1000,
+    "seed": 42,
+    "micro_f1": {
+      "low": 0.42145015105740186,
+      "high": 0.47072072072072074
+    },
+    "macro_f1": {
+      "low": 0.3728844600337129,
+      "high": 0.45561986060191123
+    }
+  },
+  "per_label": {
+    "admiration": {
+      "precision": 0.5348837209302325,
+      "recall": 0.75,
+      "f1": 0.6244343891402714,
+      "support": 92,
+      "predicted": 129
+    },
+    "amusement": {
+      "precision": 0.5217391304347826,
+      "recall": 0.9411764705882353,
+      "f1": 0.6713286713286714,
+      "support": 51,
+      "predicted": 92
+    },
+    "anger": {
+      "precision": 0.32,
+      "recall": 0.45714285714285713,
+      "f1": 0.37647058823529417,
+      "support": 35,
+      "predicted": 50
+    },
+    "annoyance": {
+      "precision": 0.2403846153846154,
+      "recall": 0.390625,
+      "f1": 0.2976190476190476,
+      "support": 64,
+      "predicted": 104
+    },
+    "approval": {
+      "precision": 0.3291139240506329,
+      "recall": 0.40625,
+      "f1": 0.36363636363636365,
+      "support": 64,
+      "predicted": 79
+    },
+    "caring": {
+      "precision": 0.2608695652173913,
+      "recall": 0.48,
+      "f1": 0.33802816901408445,
+      "support": 25,
+      "predicted": 46
+    },
+    "confusion": {
+      "precision": 0.3157894736842105,
+      "recall": 0.21428571428571427,
+      "f1": 0.2553191489361702,
+      "support": 28,
+      "predicted": 19
+    },
+    "curiosity": {
+      "precision": 0.36363636363636365,
+      "recall": 0.24489795918367346,
+      "f1": 0.29268292682926833,
+      "support": 49,
+      "predicted": 33
+    },
+    "desire": {
+      "precision": 0.18604651162790697,
+      "recall": 0.5333333333333333,
+      "f1": 0.27586206896551724,
+      "support": 15,
+      "predicted": 43
+    },
+    "disappointment": {
+      "precision": 0.13953488372093023,
+      "recall": 0.23076923076923078,
+      "f1": 0.1739130434782609,
+      "support": 26,
+      "predicted": 43
+    },
+    "disapproval": {
+      "precision": 0.17222222222222222,
+      "recall": 0.6739130434782609,
+      "f1": 0.27433628318584075,
+      "support": 46,
+      "predicted": 180
+    },
+    "disgust": {
+      "precision": 0.2702702702702703,
+      "recall": 0.45454545454545453,
+      "f1": 0.33898305084745767,
+      "support": 22,
+      "predicted": 37
+    },
+    "embarrassment": {
+      "precision": 0.16666666666666666,
+      "recall": 0.14285714285714285,
+      "f1": 0.15384615384615383,
+      "support": 7,
+      "predicted": 6
+    },
+    "excitement": {
+      "precision": 0.18333333333333332,
+      "recall": 0.6111111111111112,
+      "f1": 0.282051282051282,
+      "support": 18,
+      "predicted": 60
+    },
+    "fear": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "support": 15,
+      "predicted": 15
+    },
+    "gratitude": {
+      "precision": 0.9666666666666667,
+      "recall": 0.8787878787878788,
+      "f1": 0.9206349206349207,
+      "support": 66,
+      "predicted": 60
+    },
+    "grief": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "support": 2,
+      "predicted": 2
+    },
+    "joy": {
+      "precision": 0.35294117647058826,
+      "recall": 0.6206896551724138,
+      "f1": 0.45000000000000007,
+      "support": 29,
+      "predicted": 51
+    },
+    "love": {
+      "precision": 0.6923076923076923,
+      "recall": 0.6136363636363636,
+      "f1": 0.6506024096385543,
+      "support": 44,
+      "predicted": 39
+    },
+    "nervousness": {
+      "precision": 0.08333333333333333,
+      "recall": 0.25,
+      "f1": 0.125,
+      "support": 4,
+      "predicted": 12
+    },
+    "optimism": {
+      "precision": 0.40540540540540543,
+      "recall": 0.45454545454545453,
+      "f1": 0.42857142857142855,
+      "support": 33,
+      "predicted": 37
+    },
+    "pride": {
+      "precision": 0.15384615384615385,
+      "recall": 0.6666666666666666,
+      "f1": 0.25,
+      "support": 3,
+      "predicted": 13
+    },
+    "realization": {
+      "precision": 0.6363636363636364,
+      "recall": 0.28,
+      "f1": 0.3888888888888889,
+      "support": 25,
+      "predicted": 11
+    },
+    "relief": {
+      "precision": 0.3333333333333333,
+      "recall": 1,
+      "f1": 0.5,
+      "support": 2,
+      "predicted": 6
+    },
+    "remorse": {
+      "precision": 0.5454545454545454,
+      "recall": 0.6,
+      "f1": 0.5714285714285713,
+      "support": 10,
+      "predicted": 11
+    },
+    "sadness": {
+      "precision": 0.4523809523809524,
+      "recall": 0.7307692307692307,
+      "f1": 0.5588235294117647,
+      "support": 26,
+      "predicted": 42
+    },
+    "surprise": {
+      "precision": 0.2361111111111111,
+      "recall": 0.6296296296296297,
+      "f1": 0.3434343434343435,
+      "support": 27,
+      "predicted": 72
+    },
+    "neutral": {
+      "precision": 0.6761363636363636,
+      "recall": 0.36503067484662577,
+      "f1": 0.47410358565737054,
+      "support": 326,
+      "predicted": 176
+    }
+  },
+  "per_example": [
+    {
+      "id": "goemotions-test-0001",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "anger",
+        "desire",
+        "disapproval",
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0002",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0003",
+      "gold": [
+        "desire",
+        "surprise"
+      ],
+      "pred": [
+        "desire",
+        "excitement",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0004",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0005",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0006",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "nervousness",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0007",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0008",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0009",
+      "gold": [
+        "caring",
+        "excitement"
+      ],
+      "pred": [
+        "caring",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0010",
+      "gold": [
+        "anger",
+        "neutral"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0011",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "admiration",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0012",
+      "gold": [
+        "amusement",
+        "surprise"
+      ],
+      "pred": [
+        "amusement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0013",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "disapproval",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0014",
+      "gold": [
+        "disapproval",
+        "sadness"
+      ],
+      "pred": [
+        "disapproval",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0015",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0016",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0017",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval",
+        "desire",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0018",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0019",
+      "gold": [
+        "annoyance",
+        "confusion",
+        "neutral"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0020",
+      "gold": [
+        "annoyance",
+        "disappointment"
+      ],
+      "pred": [
+        "approval",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0021",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0022",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0023",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0024",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0025",
+      "gold": [
+        "admiration",
+        "approval"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0026",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0027",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0028",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "annoyance",
+        "approval",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0029",
+      "gold": [
+        "annoyance",
+        "disapproval"
+      ],
+      "pred": [
+        "anger",
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0030",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0031",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0032",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "desire",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0033",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0034",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0035",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0036",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0037",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0038",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0039",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "realization",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0040",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0041",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0042",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0043",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0044",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval",
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0045",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0046",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0047",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0048",
+      "gold": [
+        "fear",
+        "neutral"
+      ],
+      "pred": [
+        "amusement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0049",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "caring",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0050",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0051",
+      "gold": [
+        "admiration",
+        "curiosity",
+        "gratitude"
+      ],
+      "pred": [
+        "admiration",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0052",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0053",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0054",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0055",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "admiration",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0056",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0057",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0058",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0059",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "amusement",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0060",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0061",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0062",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "admiration",
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0063",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0064",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "admiration",
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0065",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0066",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "excitement",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0067",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0068",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0069",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0070",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0071",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "anger",
+        "approval",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0072",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0073",
+      "gold": [
+        "annoyance",
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0074",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0075",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0076",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0077",
+      "gold": [
+        "admiration",
+        "caring"
+      ],
+      "pred": [
+        "admiration",
+        "caring",
+        "joy",
+        "relief"
+      ]
+    },
+    {
+      "id": "goemotions-test-0078",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "annoyance",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0079",
+      "gold": [
+        "curiosity",
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0080",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0081",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "anger",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0082",
+      "gold": [
+        "amusement",
+        "approval"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0083",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0084",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0085",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement",
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0086",
+      "gold": [
+        "remorse"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0087",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0088",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0089",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0090",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0091",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0092",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "curiosity",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0093",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "admiration",
+        "disapproval",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0094",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "admiration",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0095",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0096",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0097",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0098",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0099",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0100",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0101",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "caring",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0102",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0103",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0104",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0105",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0106",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "approval",
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0107",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0108",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0109",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0110",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "admiration",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0111",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "desire",
+        "excitement",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0112",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0113",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0114",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0115",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0116",
+      "gold": [
+        "excitement",
+        "joy"
+      ],
+      "pred": [
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0117",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0118",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0119",
+      "gold": [
+        "approval",
+        "curiosity"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0120",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0121",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0122",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0123",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0124",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0125",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0126",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0127",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0128",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0129",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0130",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0131",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0132",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0133",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0134",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0135",
+      "gold": [
+        "remorse"
+      ],
+      "pred": [
+        "caring",
+        "optimism",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0136",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0137",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0138",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0139",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0140",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0141",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0142",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0143",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0144",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "anger",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0145",
+      "gold": [
+        "disappointment",
+        "gratitude"
+      ],
+      "pred": [
+        "disappointment",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0146",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0147",
+      "gold": [
+        "annoyance",
+        "neutral"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0148",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "amusement",
+        "caring",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0149",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0150",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0151",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "approval",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0152",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0153",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0154",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0155",
+      "gold": [
+        "confusion",
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0156",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0157",
+      "gold": [
+        "surprise"
+      ],
+      "pred": null
+    },
+    {
+      "id": "goemotions-test-0158",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0159",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "desire",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0160",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0161",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0162",
+      "gold": [
+        "annoyance",
+        "disappointment"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0163",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0164",
+      "gold": [
+        "neutral"
+      ],
+      "pred": null
+    },
+    {
+      "id": "goemotions-test-0165",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0166",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "disapproval",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0167",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0168",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0169",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0170",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0171",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0172",
+      "gold": [
+        "desire",
+        "optimism"
+      ],
+      "pred": [
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0173",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0174",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0175",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0176",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0177",
+      "gold": [
+        "admiration",
+        "gratitude"
+      ],
+      "pred": [
+        "approval",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0178",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "disgust",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0179",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0180",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0181",
+      "gold": [
+        "optimism",
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0182",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0183",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger",
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0184",
+      "gold": [
+        "remorse"
+      ],
+      "pred": [
+        "caring",
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0185",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0186",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0187",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "desire",
+        "fear",
+        "nervousness",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0188",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "curiosity",
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0189",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0190",
+      "gold": [
+        "amusement",
+        "confusion"
+      ],
+      "pred": [
+        "amusement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0191",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0192",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration",
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0193",
+      "gold": [
+        "anger",
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0194",
+      "gold": [
+        "amusement",
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "amusement",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0195",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0196",
+      "gold": [
+        "optimism",
+        "remorse"
+      ],
+      "pred": [
+        "caring",
+        "optimism",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0197",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "curiosity",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0198",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "nervousness",
+        "pride",
+        "realization"
+      ]
+    },
+    {
+      "id": "goemotions-test-0199",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0200",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0201",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0202",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0203",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0204",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0205",
+      "gold": [
+        "admiration",
+        "amusement",
+        "optimism"
+      ],
+      "pred": [
+        "amusement",
+        "approval",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0206",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0207",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0208",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0209",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "amusement",
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0210",
+      "gold": [
+        "curiosity",
+        "disgust"
+      ],
+      "pred": [
+        "amusement",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0211",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0212",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0213",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0214",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0215",
+      "gold": [
+        "gratitude",
+        "optimism"
+      ],
+      "pred": [
+        "approval",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0216",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0217",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0218",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0219",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "approval",
+        "excitement",
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0220",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger",
+        "disapproval",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0221",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0222",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "desire",
+        "gratitude",
+        "realization"
+      ]
+    },
+    {
+      "id": "goemotions-test-0223",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0224",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0225",
+      "gold": [
+        "annoyance",
+        "disgust"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0226",
+      "gold": [
+        "admiration",
+        "approval"
+      ],
+      "pred": [
+        "admiration",
+        "caring",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0227",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0228",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0229",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0230",
+      "gold": [
+        "curiosity",
+        "surprise"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0231",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "approval",
+        "caring",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0232",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "disapproval",
+        "disgust",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0233",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0234",
+      "gold": [
+        "sadness",
+        "surprise"
+      ],
+      "pred": [
+        "sadness",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0235",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0236",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0237",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0238",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "disgust",
+        "excitement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0239",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0240",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement",
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0241",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0242",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0243",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration",
+        "annoyance",
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0244",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0245",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0246",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0247",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0248",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0249",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0250",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0251",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0252",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "approval",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0253",
+      "gold": [
+        "gratitude",
+        "surprise"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0254",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0255",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "realization",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0256",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0257",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0258",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "disapproval",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0259",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0260",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0261",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0262",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0263",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0264",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0265",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0266",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0267",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0268",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "disappointment",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0269",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0270",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0271",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0272",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0273",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "pride",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0274",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0275",
+      "gold": [
+        "admiration",
+        "amusement"
+      ],
+      "pred": [
+        "admiration",
+        "amusement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0276",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0277",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0278",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "amusement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0279",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0280",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0281",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0282",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0283",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0284",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "approval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0285",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0286",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0287",
+      "gold": [
+        "annoyance",
+        "disappointment"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0288",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0289",
+      "gold": [
+        "annoyance",
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0290",
+      "gold": [
+        "approval",
+        "joy"
+      ],
+      "pred": [
+        "caring",
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0291",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0292",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0293",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0294",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0295",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "anger",
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0296",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0297",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0298",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0299",
+      "gold": [
+        "amusement",
+        "love"
+      ],
+      "pred": [
+        "amusement",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0300",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0301",
+      "gold": [
+        "admiration",
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0302",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0303",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0304",
+      "gold": [
+        "anger",
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0305",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0306",
+      "gold": [
+        "embarrassment"
+      ],
+      "pred": [
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0307",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0308",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0309",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0310",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0311",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0312",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0313",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0314",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0315",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0316",
+      "gold": [
+        "approval",
+        "optimism"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0317",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0318",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0319",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0320",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0321",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0322",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "annoyance",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0323",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0324",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0325",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "curiosity",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0326",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0327",
+      "gold": [
+        "remorse"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0328",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0329",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0330",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "disappointment",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0331",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0332",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0333",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0334",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0335",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0336",
+      "gold": [
+        "optimism",
+        "realization"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0337",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0338",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0339",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0340",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0341",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "caring",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0342",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0343",
+      "gold": [
+        "embarrassment"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0344",
+      "gold": [
+        "annoyance",
+        "sadness"
+      ],
+      "pred": [
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0345",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0346",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0347",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "amusement",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0348",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0349",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0350",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0351",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0352",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0353",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0354",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "desire",
+        "optimism",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0355",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0356",
+      "gold": [
+        "curiosity",
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0357",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0358",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0359",
+      "gold": [
+        "pride"
+      ],
+      "pred": [
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0360",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "approval",
+        "disapproval",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0361",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0362",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0363",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0364",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "amusement",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0365",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0366",
+      "gold": [
+        "amusement",
+        "approval"
+      ],
+      "pred": [
+        "amusement",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0367",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0368",
+      "gold": [
+        "amusement",
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0369",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0370",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0371",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0372",
+      "gold": [
+        "admiration",
+        "optimism"
+      ],
+      "pred": [
+        "admiration",
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0373",
+      "gold": [
+        "annoyance",
+        "sadness",
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0374",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0375",
+      "gold": [
+        "joy",
+        "love"
+      ],
+      "pred": [
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0376",
+      "gold": [
+        "admiration",
+        "approval"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "relief"
+      ]
+    },
+    {
+      "id": "goemotions-test-0377",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0378",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0379",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0380",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0381",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0382",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0383",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "nervousness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0384",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0385",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0386",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0387",
+      "gold": [
+        "admiration",
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0388",
+      "gold": [
+        "sadness",
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0389",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0390",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0391",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0392",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "admiration",
+        "caring",
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0393",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0394",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0395",
+      "gold": [
+        "remorse"
+      ],
+      "pred": [
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0396",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "desire",
+        "disappointment",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0397",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger",
+        "approval",
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0398",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "nervousness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0399",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0400",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0401",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0402",
+      "gold": [
+        "admiration",
+        "pride"
+      ],
+      "pred": [
+        "admiration",
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0403",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0404",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0405",
+      "gold": [
+        "curiosity",
+        "disappointment"
+      ],
+      "pred": [
+        "caring",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0406",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0407",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0408",
+      "gold": [
+        "approval",
+        "realization",
+        "surprise"
+      ],
+      "pred": [
+        "realization"
+      ]
+    },
+    {
+      "id": "goemotions-test-0409",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0410",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0411",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "admiration",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0412",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0413",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0414",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0415",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0416",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0417",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0418",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0419",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0420",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0421",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0422",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0423",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0424",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0425",
+      "gold": [
+        "curiosity",
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0426",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "caring",
+        "desire",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0427",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0428",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0429",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "relief"
+      ]
+    },
+    {
+      "id": "goemotions-test-0430",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "desire",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0431",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0432",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0433",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0434",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0435",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0436",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0437",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0438",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0439",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0440",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "nervousness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0441",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0442",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0443",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0444",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "annoyance",
+        "approval",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0445",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0446",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0447",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0448",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0449",
+      "gold": [
+        "anger",
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0450",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0451",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0452",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0453",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0454",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0455",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "anger",
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0456",
+      "gold": [
+        "approval",
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0457",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "admiration",
+        "excitement",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0458",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0459",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "desire",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0460",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0461",
+      "gold": [
+        "excitement",
+        "optimism"
+      ],
+      "pred": [
+        "admiration",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0462",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0463",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "admiration",
+        "realization",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0464",
+      "gold": [
+        "approval",
+        "optimism"
+      ],
+      "pred": [
+        "admiration",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0465",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0466",
+      "gold": [
+        "embarrassment",
+        "optimism"
+      ],
+      "pred": [
+        "embarrassment",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0467",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0468",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0469",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0470",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0471",
+      "gold": [
+        "amusement",
+        "joy"
+      ],
+      "pred": [
+        "amusement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0472",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0473",
+      "gold": [
+        "embarrassment"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0474",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0475",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0476",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0477",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0478",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0479",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0480",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "curiosity",
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0481",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger",
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0482",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0483",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0484",
+      "gold": [
+        "admiration",
+        "joy"
+      ],
+      "pred": [
+        "admiration",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0485",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "embarrassment",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0486",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0487",
+      "gold": [
+        "amusement",
+        "optimism",
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0488",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0489",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0490",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0491",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0492",
+      "gold": [
+        "gratitude",
+        "joy"
+      ],
+      "pred": [
+        "excitement",
+        "gratitude",
+        "joy",
+        "pride",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0493",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0494",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0495",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0496",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0497",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0498",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0499",
+      "gold": [
+        "admiration",
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0500",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0501",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0502",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0503",
+      "gold": [
+        "admiration",
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0504",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0505",
+      "gold": [
+        "anger",
+        "annoyance"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0506",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "realization",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0507",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0508",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0509",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0510",
+      "gold": [
+        "fear",
+        "nervousness"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0511",
+      "gold": [
+        "gratitude",
+        "love"
+      ],
+      "pred": [
+        "gratitude",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0512",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0513",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0514",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "disappointment",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0515",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0516",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0517",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0518",
+      "gold": [
+        "excitement",
+        "joy"
+      ],
+      "pred": [
+        "admiration",
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0519",
+      "gold": [
+        "annoyance",
+        "gratitude"
+      ],
+      "pred": [
+        "annoyance",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0520",
+      "gold": [
+        "pride"
+      ],
+      "pred": [
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0521",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0522",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "approval",
+        "caring",
+        "disapproval",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0523",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0524",
+      "gold": [
+        "anger",
+        "sadness"
+      ],
+      "pred": [
+        "anger",
+        "remorse",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0525",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0526",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0527",
+      "gold": [
+        "neutral"
+      ],
+      "pred": null
+    },
+    {
+      "id": "goemotions-test-0528",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0529",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0530",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0531",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "desire",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0532",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0533",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "approval",
+        "excitement",
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0534",
+      "gold": [
+        "confusion",
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0535",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0536",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0537",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0538",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0539",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude",
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0540",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0541",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0542",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0543",
+      "gold": [
+        "remorse"
+      ],
+      "pred": [
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0544",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0545",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "desire",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0546",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0547",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0548",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "admiration",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0549",
+      "gold": [
+        "anger",
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0550",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0551",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0552",
+      "gold": [
+        "annoyance",
+        "optimism"
+      ],
+      "pred": [
+        "amusement",
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0553",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0554",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0555",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0556",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "excitement",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0557",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0558",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0559",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0560",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0561",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0562",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0563",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0564",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "realization"
+      ]
+    },
+    {
+      "id": "goemotions-test-0565",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0566",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0567",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0568",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "anger",
+        "approval",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0569",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0570",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0571",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0572",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0573",
+      "gold": [
+        "neutral"
+      ],
+      "pred": null
+    },
+    {
+      "id": "goemotions-test-0574",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0575",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0576",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0577",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0578",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0579",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0580",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0581",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0582",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0583",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0584",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0585",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "embarrassment",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0586",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "caring",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0587",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "caring",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0588",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "amusement",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0589",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "annoyance",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0590",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0591",
+      "gold": [
+        "disgust",
+        "surprise"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0592",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "desire",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0593",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0594",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0595",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0596",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0597",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0598",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0599",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0600",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0601",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0602",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "desire",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0603",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0604",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0605",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0606",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0607",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0608",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0609",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval",
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0610",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0611",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0612",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0613",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "realization"
+      ]
+    },
+    {
+      "id": "goemotions-test-0614",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0615",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "confusion",
+        "nervousness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0616",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0617",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0618",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0619",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0620",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0621",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0622",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0623",
+      "gold": [
+        "admiration",
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0624",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0625",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0626",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0627",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger",
+        "annoyance",
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0628",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0629",
+      "gold": [
+        "annoyance",
+        "curiosity"
+      ],
+      "pred": [
+        "desire",
+        "excitement",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0630",
+      "gold": [
+        "annoyance",
+        "caring"
+      ],
+      "pred": [
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0631",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "amusement",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0632",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0633",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0634",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0635",
+      "gold": [
+        "annoyance",
+        "curiosity"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0636",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0637",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0638",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0639",
+      "gold": [
+        "approval",
+        "optimism"
+      ],
+      "pred": [
+        "approval",
+        "caring",
+        "gratitude",
+        "joy",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0640",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0641",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0642",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0643",
+      "gold": [
+        "nervousness"
+      ],
+      "pred": [
+        "confusion",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0644",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "annoyance",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0645",
+      "gold": [
+        "disappointment",
+        "gratitude"
+      ],
+      "pred": [
+        "disappointment",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0646",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0647",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0648",
+      "gold": [
+        "admiration",
+        "approval"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0649",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0650",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0651",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0652",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0653",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance",
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0654",
+      "gold": [
+        "anger",
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0655",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0656",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0657",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "anger",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0658",
+      "gold": [
+        "annoyance",
+        "confusion"
+      ],
+      "pred": [
+        "anger",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0659",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disappointment",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0660",
+      "gold": [
+        "annoyance",
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0661",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0662",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0663",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0664",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0665",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0666",
+      "gold": [
+        "curiosity",
+        "desire"
+      ],
+      "pred": [
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0667",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0668",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0669",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0670",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0671",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0672",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0673",
+      "gold": [
+        "anger",
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0674",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0675",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0676",
+      "gold": [
+        "anger",
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0677",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0678",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0679",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0680",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0681",
+      "gold": [
+        "sadness",
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0682",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0683",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "caring",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0684",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0685",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0686",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0687",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0688",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0689",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0690",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0691",
+      "gold": [
+        "admiration",
+        "anger"
+      ],
+      "pred": [
+        "admiration",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0692",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0693",
+      "gold": [
+        "confusion",
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0694",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "admiration",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0695",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0696",
+      "gold": [
+        "grief"
+      ],
+      "pred": [
+        "grief"
+      ]
+    },
+    {
+      "id": "goemotions-test-0697",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0698",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0699",
+      "gold": [
+        "excitement",
+        "gratitude"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0700",
+      "gold": [
+        "joy",
+        "love"
+      ],
+      "pred": [
+        "desire",
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0701",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0702",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0703",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0704",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0705",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0706",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0707",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0708",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "disappointment",
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0709",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "admiration",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0710",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0711",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0712",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "excitement",
+        "joy",
+        "optimism",
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0713",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0714",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0715",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "desire",
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0716",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0717",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0718",
+      "gold": [
+        "annoyance",
+        "neutral"
+      ],
+      "pred": [
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0719",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0720",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0721",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0722",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0723",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "nervousness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0724",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0725",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0726",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0727",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0728",
+      "gold": [
+        "neutral"
+      ],
+      "pred": null
+    },
+    {
+      "id": "goemotions-test-0729",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0730",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0731",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0732",
+      "gold": [
+        "admiration",
+        "joy"
+      ],
+      "pred": [
+        "admiration",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0733",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0734",
+      "gold": [
+        "excitement",
+        "joy"
+      ],
+      "pred": [
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0735",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "admiration",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0736",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0737",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0738",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0739",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "excitement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0740",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "desire",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0741",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0742",
+      "gold": [
+        "anger",
+        "love"
+      ],
+      "pred": [
+        "anger",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0743",
+      "gold": [
+        "caring",
+        "love",
+        "optimism"
+      ],
+      "pred": [
+        "caring",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0744",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "admiration",
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0745",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0746",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "admiration",
+        "excitement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0747",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0748",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0749",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0750",
+      "gold": [
+        "caring",
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0751",
+      "gold": [
+        "confusion",
+        "disgust",
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0752",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0753",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "disapproval",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0754",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0755",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0756",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0757",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "desire",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0758",
+      "gold": [
+        "relief"
+      ],
+      "pred": [
+        "relief"
+      ]
+    },
+    {
+      "id": "goemotions-test-0759",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0760",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "admiration",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0761",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude",
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0762",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "disappointment",
+        "optimism",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0763",
+      "gold": [
+        "admiration",
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0764",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0765",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0766",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0767",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0768",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0769",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0770",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0771",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0772",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0773",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0774",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0775",
+      "gold": [
+        "disappointment",
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0776",
+      "gold": [
+        "amusement",
+        "approval"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0777",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0778",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0779",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0780",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0781",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": null
+    },
+    {
+      "id": "goemotions-test-0782",
+      "gold": [
+        "admiration",
+        "approval"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0783",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "caring",
+        "disapproval",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0784",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0785",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0786",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0787",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0788",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0789",
+      "gold": [
+        "disappointment",
+        "embarrassment"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0790",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0791",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0792",
+      "gold": [
+        "disappointment",
+        "neutral"
+      ],
+      "pred": [
+        "disappointment",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0793",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0794",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0795",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0796",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "confusion",
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0797",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0798",
+      "gold": [
+        "curiosity",
+        "surprise"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0799",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0800",
+      "gold": [
+        "amusement",
+        "annoyance"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0801",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "curiosity",
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0802",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0803",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0804",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0805",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0806",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0807",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0808",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0809",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0810",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0811",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0812",
+      "gold": [
+        "embarrassment"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0813",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0814",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0815",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0816",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "disapproval",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0817",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "desire",
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0818",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0819",
+      "gold": [
+        "admiration",
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "desire",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0820",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0821",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0822",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0823",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration",
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0824",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0825",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0826",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "nervousness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0827",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0828",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0829",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0830",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "realization"
+      ]
+    },
+    {
+      "id": "goemotions-test-0831",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0832",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0833",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0834",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0835",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "admiration",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0836",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0837",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0838",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0839",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0840",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0841",
+      "gold": [
+        "disappointment",
+        "sadness"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0842",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0843",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0844",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0845",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "nervousness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0846",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0847",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0848",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0849",
+      "gold": [
+        "admiration",
+        "excitement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0850",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0851",
+      "gold": [
+        "annoyance",
+        "disapproval"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0852",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement",
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0853",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0854",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "confusion",
+        "desire",
+        "fear",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0855",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0856",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0857",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0858",
+      "gold": [
+        "caring",
+        "gratitude"
+      ],
+      "pred": [
+        "approval",
+        "gratitude",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0859",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0860",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0861",
+      "gold": [
+        "grief",
+        "sadness",
+        "surprise"
+      ],
+      "pred": [
+        "grief",
+        "sadness",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0862",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0863",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0864",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0865",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0866",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0867",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval",
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0868",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0869",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0870",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval",
+        "curiosity",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0871",
+      "gold": [
+        "admiration",
+        "caring",
+        "optimism"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0872",
+      "gold": [
+        "gratitude",
+        "sadness"
+      ],
+      "pred": [
+        "gratitude",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0873",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0874",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0875",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "fear",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0876",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0877",
+      "gold": [
+        "anger"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0878",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "desire",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0879",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0880",
+      "gold": [
+        "admiration",
+        "gratitude"
+      ],
+      "pred": [
+        "admiration",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0881",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0882",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0883",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0884",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0885",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "realization"
+      ]
+    },
+    {
+      "id": "goemotions-test-0886",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0887",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0888",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0889",
+      "gold": [
+        "admiration",
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0890",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement",
+        "approval",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0891",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval",
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0892",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0893",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0894",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0895",
+      "gold": [
+        "curiosity",
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0896",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0897",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0898",
+      "gold": [
+        "optimism"
+      ],
+      "pred": [
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0899",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0900",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0901",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0902",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0903",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "disappointment",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0904",
+      "gold": [
+        "confusion"
+      ],
+      "pred": [
+        "curiosity",
+        "desire",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0905",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "confusion"
+      ]
+    },
+    {
+      "id": "goemotions-test-0906",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0907",
+      "gold": [
+        "admiration",
+        "gratitude"
+      ],
+      "pred": [
+        "disappointment",
+        "gratitude",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0908",
+      "gold": [
+        "amusement",
+        "fear"
+      ],
+      "pred": [
+        "amusement",
+        "fear"
+      ]
+    },
+    {
+      "id": "goemotions-test-0909",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love",
+        "pride"
+      ]
+    },
+    {
+      "id": "goemotions-test-0910",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0911",
+      "gold": [
+        "curiosity",
+        "neutral"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0912",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0913",
+      "gold": [
+        "disapproval"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0914",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "nervousness",
+        "relief"
+      ]
+    },
+    {
+      "id": "goemotions-test-0915",
+      "gold": [
+        "excitement"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0916",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0917",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0918",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0919",
+      "gold": [
+        "admiration",
+        "gratitude",
+        "nervousness"
+      ],
+      "pred": [
+        "gratitude",
+        "nervousness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0920",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0921",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0922",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0923",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration",
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0924",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0925",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "desire",
+        "excitement",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0926",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0927",
+      "gold": [
+        "curiosity",
+        "embarrassment"
+      ],
+      "pred": [
+        "annoyance",
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0928",
+      "gold": [
+        "approval",
+        "disapproval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0929",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "excitement",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0930",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "admiration",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0931",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0932",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0933",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0934",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0935",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0936",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0937",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "amusement",
+        "curiosity",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0938",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "curiosity"
+      ]
+    },
+    {
+      "id": "goemotions-test-0939",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "admiration",
+        "amusement",
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0940",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "optimism"
+      ]
+    },
+    {
+      "id": "goemotions-test-0941",
+      "gold": [
+        "annoyance"
+      ],
+      "pred": [
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0942",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "admiration",
+        "approval",
+        "caring",
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0943",
+      "gold": [
+        "admiration",
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0944",
+      "gold": [
+        "approval",
+        "neutral"
+      ],
+      "pred": [
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0945",
+      "gold": [
+        "relief"
+      ],
+      "pred": [
+        "relief"
+      ]
+    },
+    {
+      "id": "goemotions-test-0946",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0947",
+      "gold": [
+        "admiration",
+        "approval"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0948",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0949",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0950",
+      "gold": [
+        "curiosity"
+      ],
+      "pred": [
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0951",
+      "gold": [
+        "confusion",
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0952",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0953",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0954",
+      "gold": [
+        "caring"
+      ],
+      "pred": [
+        "caring"
+      ]
+    },
+    {
+      "id": "goemotions-test-0955",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "amusement",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0956",
+      "gold": [
+        "love"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0957",
+      "gold": [
+        "approval",
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0958",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0959",
+      "gold": [
+        "love"
+      ],
+      "pred": null
+    },
+    {
+      "id": "goemotions-test-0960",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0961",
+      "gold": [
+        "fear",
+        "sadness"
+      ],
+      "pred": [
+        "caring",
+        "fear",
+        "sadness",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0962",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0963",
+      "gold": [
+        "disgust"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0964",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0965",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0966",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0967",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "disappointment"
+      ]
+    },
+    {
+      "id": "goemotions-test-0968",
+      "gold": [
+        "annoyance",
+        "neutral"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0969",
+      "gold": [
+        "disgust",
+        "love"
+      ],
+      "pred": [
+        "amusement",
+        "gratitude",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0970",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0971",
+      "gold": [
+        "nervousness"
+      ],
+      "pred": [
+        "annoyance"
+      ]
+    },
+    {
+      "id": "goemotions-test-0972",
+      "gold": [
+        "realization"
+      ],
+      "pred": [
+        "excitement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0973",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "admiration",
+        "curiosity",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0974",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0975",
+      "gold": [
+        "desire"
+      ],
+      "pred": [
+        "anger"
+      ]
+    },
+    {
+      "id": "goemotions-test-0976",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0977",
+      "gold": [
+        "amusement"
+      ],
+      "pred": [
+        "amusement"
+      ]
+    },
+    {
+      "id": "goemotions-test-0978",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0979",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "sadness"
+      ]
+    },
+    {
+      "id": "goemotions-test-0980",
+      "gold": [
+        "sadness"
+      ],
+      "pred": [
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0981",
+      "gold": [
+        "approval"
+      ],
+      "pred": [
+        "approval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0982",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0983",
+      "gold": [
+        "gratitude"
+      ],
+      "pred": [
+        "gratitude"
+      ]
+    },
+    {
+      "id": "goemotions-test-0984",
+      "gold": [
+        "remorse"
+      ],
+      "pred": [
+        "embarrassment",
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0985",
+      "gold": [
+        "remorse"
+      ],
+      "pred": [
+        "embarrassment",
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0986",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "joy"
+      ]
+    },
+    {
+      "id": "goemotions-test-0987",
+      "gold": [
+        "remorse"
+      ],
+      "pred": [
+        "embarrassment",
+        "optimism",
+        "remorse"
+      ]
+    },
+    {
+      "id": "goemotions-test-0988",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "love"
+      ]
+    },
+    {
+      "id": "goemotions-test-0989",
+      "gold": [
+        "approval",
+        "disapproval"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0990",
+      "gold": [
+        "confusion",
+        "neutral"
+      ],
+      "pred": [
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-0991",
+      "gold": [
+        "disappointment"
+      ],
+      "pred": [
+        "neutral"
+      ]
+    },
+    {
+      "id": "goemotions-test-0992",
+      "gold": [
+        "joy"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0993",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "admiration"
+      ]
+    },
+    {
+      "id": "goemotions-test-0994",
+      "gold": [
+        "fear"
+      ],
+      "pred": [
+        "fear",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0995",
+      "gold": [
+        "anger",
+        "disgust"
+      ],
+      "pred": [
+        "anger",
+        "disapproval",
+        "disgust"
+      ]
+    },
+    {
+      "id": "goemotions-test-0996",
+      "gold": [
+        "desire",
+        "neutral"
+      ],
+      "pred": [
+        "confusion",
+        "disapproval",
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0997",
+      "gold": [
+        "neutral"
+      ],
+      "pred": [
+        "desire"
+      ]
+    },
+    {
+      "id": "goemotions-test-0998",
+      "gold": [
+        "surprise"
+      ],
+      "pred": [
+        "surprise"
+      ]
+    },
+    {
+      "id": "goemotions-test-0999",
+      "gold": [
+        "annoyance",
+        "love"
+      ],
+      "pred": [
+        "annoyance",
+        "disapproval"
+      ]
+    },
+    {
+      "id": "goemotions-test-1000",
+      "gold": [
+        "admiration"
+      ],
+      "pred": [
+        "admiration",
+        "approval"
+      ]
+    }
+  ]
+}

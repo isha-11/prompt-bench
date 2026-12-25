@@ -1,0 +1,125 @@
+{
+  "name": "v3_fewshot",
+  "dataset": "goemotions",
+  "output_schema": "multi",
+  "system": "You are an emotion classifier for English Reddit comments. Identify the emotions the comment's writer expresses, using only the 28 labels below (27 emotions plus neutral). Each label is followed by its meaning; similar labels are contrasted.\n\nLabels:\n- admiration: praising or being impressed by someone or something (great, awesome, amazing, well done); compare approval, which is agreeing or endorsing rather than being impressed\n- amusement: finding something funny or entertaining (lol, haha, laughing); compare joy, which is general happiness rather than humor\n- anger: strong, intense hostility or rage (swearing in fury, hate); compare annoyance, which is milder irritation\n- annoyance: mild irritation, frustration or being bothered (ugh, so annoying, ripoff); compare anger, which is stronger\n- approval: agreeing with, accepting or endorsing something (yes, exactly, good point, that works); compare admiration, which is being impressed\n- caring: concern, kindness or support for someone else's wellbeing (comfort, advice, good luck, it'll be ok); compare love, which is affection or strong liking\n- confusion: not understanding something, being puzzled or unsure what is meant; compare curiosity, which is wanting to know more\n- curiosity: interest in learning more, wondering, or asking a genuine question; compare confusion, which is failing to understand\n- desire: wanting or wishing for something (I want, I wish, please make)\n- disappointment: sadness or displeasure that expectations were not met (let down, too bad it was not better); compare sadness, which is general sorrow\n- disapproval: disagreeing with, rejecting or judging something as wrong (no, that's not right, bad idea); compare disgust, which is revulsion\n- disgust: revulsion or repugnance at something gross, nasty or morally repellent; compare disapproval, which is disagreement without revulsion\n- embarrassment: feeling self-conscious, awkward or ashamed; compare remorse, which is regret or apology for a wrong\n- excitement: eager, energetic enthusiasm or anticipation (can't wait, wow!!, yes!); compare joy, which is calmer happiness\n- fear: being scared, afraid or threatened by danger; compare nervousness, which is anxiety or worry\n- gratitude: thanking someone or appreciating what they did (thanks, thank you)\n- grief: deep sorrow over a death or serious loss (RIP, sorry for your loss); compare sadness, which is general sorrow\n- joy: happiness, delight or pleasure (happy, glad, so good); compare excitement and amusement\n- love: affection, strong liking or romantic love (I love, <3); compare caring, which is concern for wellbeing\n- nervousness: anxiety, worry or unease about what may happen (nervous, anxious, worried); compare fear, which is being afraid of danger\n- optimism: hope or confidence that things will turn out well (I hope, it will get better)\n- pride: satisfaction in one's own or a close other's achievements or identity (proud of)\n- realization: becoming aware of or newly understanding something (just realized, oh I see, I thought ... but); compare surprise, which is being astonished\n- relief: release from worry or distress (glad it's over, phew, at least nothing bad happened)\n- remorse: regret, guilt or apology for one's own wrong (sorry, my bad); compare embarrassment, which is awkwardness\n- sadness: sorrow, unhappiness or feeling down (sad, crying, too bad, :( ); compare disappointment and grief\n- surprise: astonishment at something unexpected (wow, no way, I can't believe, shocked); compare realization\n- neutral: no emotion is expressed: factual, informational or emotionally flat\n\nReturn every emotion that clearly applies to the comment (one or more labels). Use \"neutral\" only when no emotion applies, and never combine \"neutral\" with other labels.\n\nRespond with a JSON object: {\"labels\": [\"<label>\", ...]}. Output raw JSON only: no markdown, no code fences, no explanation, no text before or after the JSON object.",
+  "few_shot": [
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: You're right... But look at that badass black leather jacket.",
+      "assistant": "{\"labels\":[\"admiration\",\"approval\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Omg i love you hahahahgaha",
+      "assistant": "{\"labels\":[\"amusement\",\"love\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Honestly, this has got to be the most reckless way to bully and harass a kid. Kids have a tendency to grow to their expectations",
+      "assistant": "{\"labels\":[\"anger\",\"annoyance\",\"disgust\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: We aren't a bunch of Republican puppets like you believe.",
+      "assistant": "{\"labels\":[\"annoyance\",\"disapproval\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Shhh bb it'll be ok",
+      "assistant": "{\"labels\":[\"caring\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Grey’s Anatomy is still on the air? I thought it was cancelled years ago.",
+      "assistant": "{\"labels\":[\"confusion\",\"curiosity\",\"realization\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: I wish I could make a garden",
+      "assistant": "{\"labels\":[\"desire\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: You are entitled to live your life the way you want to. I never said you weren't. You really are just disappointing.",
+      "assistant": "{\"labels\":[\"disappointment\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Wow, the cropping on this shitpost is as bad as it gets.",
+      "assistant": "{\"labels\":[\"disapproval\",\"disgust\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: It’s embarrassing to share a license with them, that’s for sure.",
+      "assistant": "{\"labels\":[\"embarrassment\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Yes! He’s back LOOCH!",
+      "assistant": "{\"labels\":[\"excitement\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: From \"woohoo!!\" to blood curdling screams in a matter of seconds.",
+      "assistant": "{\"labels\":[\"fear\",\"surprise\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Thank you for your advice! I really do appreciate it and will implement it as the kids get older.",
+      "assistant": "{\"labels\":[\"gratitude\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: I'm so sorry about your friend. What was he like?",
+      "assistant": "{\"labels\":[\"grief\",\"sadness\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Happy cake day !",
+      "assistant": "{\"labels\":[\"joy\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: I already called the county I got married in trying to find out about it but they had nothing on either of us about a divorce.. Im so anxious.",
+      "assistant": "{\"labels\":[\"nervousness\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Yeah take it slow..I mean you waited 7 years you can wait a bit. Hope it will turn out good for you guys",
+      "assistant": "{\"labels\":[\"optimism\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: I'm so proud to be british",
+      "assistant": "{\"labels\":[\"pride\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: I’m glad you’re safe now and nothing bad happened!",
+      "assistant": "{\"labels\":[\"relief\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: I didn’t even realize it says it right there. Sorry",
+      "assistant": "{\"labels\":[\"remorse\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Ask the murderers.",
+      "assistant": "{\"labels\":[\"neutral\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Wow thank you! I’m gonna do that!",
+      "assistant": "{\"labels\":[\"gratitude\",\"realization\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: This is awesome!",
+      "assistant": "{\"labels\":[\"admiration\",\"excitement\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Oh whoops haha",
+      "assistant": "{\"labels\":[\"amusement\",\"joy\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Too bad =(",
+      "assistant": "{\"labels\":[\"sadness\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: I love democracy.",
+      "assistant": "{\"labels\":[\"love\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: I wonder if the insurance company would go after the gun range or just drop the homeowner because they obviously lived in an unsafe area.",
+      "assistant": "{\"labels\":[\"curiosity\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: Oh for fuck’s sake.",
+      "assistant": "{\"labels\":[\"anger\"]}"
+    },
+    {
+      "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: It's a people problem, not an evil man problem. So if their perspective always paints men as the perpetrator, their perspective is flawed.",
+      "assistant": "{\"labels\":[\"neutral\"]}"
+    }
+  ],
+  "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: {text}"
+}
