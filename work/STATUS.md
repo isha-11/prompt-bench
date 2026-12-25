@@ -7,7 +7,7 @@
 | 01 | Harness, data slices, offline tests | — | done |
 | U1 | **User:** put the provider key in `.env` on each live-builder machine (deepseek and grok), then mark U1 done | 01 | done |
 | 02 | Easy: AG News prompt ladder + report | 01, U1 | done |
-| 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | todo |
+| 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | review |
 | 04 | Hard: GoEmotions prompt ladder + report | 01, U1, 02 | todo |
 | 05 | Final summary + quality checklist | 02, 03, 04 | todo |
 
@@ -26,6 +26,8 @@ Slot 02 protocol fix: the pinned model is a reasoning model that spends completi
 Slot 02 result (reviewed clean and merged to `main`): dev v0–v3 each n=400 at `max_tokens: 1024` (v0 acc 85.25%/macro-F1 85.20%, v1 85.50%/85.33%, v2 87.00%/87.06%, v3 85.25%/85.23%; v2 live 380/cache 20 from the 1024 probe, others 400/0); selected `v2_fewshot` on dev macro-F1; single test run n=1,000: acc 80.9%, macro-F1 80.5% (95% CI 78.1–82.8%), invalid 2/1,000 (`length`). Full report: `reports/02-easy-agnews.md`. Later tiers pull `config/model.json` and must use actual model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; rare `length` invalid outputs can still occur.
 
 After slot 02 merge: added committed `config/decoding.json` with per-dataset `max_tokens` (`agnews` 1024 to match slot 02 runs, `banking77` 4096, `goemotions` 4096). `run` reads the value for the prompt's dataset; `preflight` uses the `agnews` value; each run records the value in `meta.json`; `compare` refuses mixed values. All variants and the test run in a tier must use the same value. Slots 03 and 04 must not edit `config/model.json` or `config/decoding.json`; their runs should record `max_tokens: 4096`.
+
+Slot 03 (grok, branch `slot-03`, ready for review): preflight PASS with actual model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` (= `config/model.json`); `npm test` 75/75; `config/` unchanged from `main`. Prompts `prompts/banking77/v0_baseline`, `v1_definitions`, `v2_grouped` (9 groups), `v3_fewshot` (base v2 because v2 beat v1 on dev macro-F1; 12 `train_pool` shots, ids in the report) all validate. Dev n=400, every run `max_tokens: 4096` (not overridden): v0 acc 74.0 / macro-F1 72.5 (invalid 8), v1 80.5 / 79.7 (8), v2 81.3 / 81.0 (2), v3 82.0 / 82.4 (7). Only definitions (v0 -> v1) is a clear gain; v1 -> v2 and v2 -> v3 deltas have CIs spanning zero. Selected `v3_fewshot` on dev macro-F1; single test run n=1,000: acc 80.8% [78.4, 83.2], macro-F1 80.8% [77.9, 82.6], invalid 11 (1.1%). Invalid causes: `finish_reason: "length"` with empty content even at 4096, and (v3 only) valid JSON followed by a stray code fence, which the strict parser rejects. Full report: `reports/03-medium-banking77.md`.
 
 Slot 01 is done and merged to `main` (built on the grok machine, reviewed by claude). Slices are committed under `data/` (agnews 400/1,000, banking77 400/1,000, goemotions 500/1,000) and `npm test` (73 offline tests) and `npm run verify:slices` pass. Notes for later slots: GoEmotions `grief`, `relief`, `pride` and `nervousness` have only 2 gold rows in dev and 2-4 in test, so per-label scores for them are noisy; few-shot examples come only from `data/<name>/train_pool.jsonl`; `config/model.json` is now created in slot 02 (committed), and `run` needs a non-null `actual_model`; `--limit` debug runs go to `cache/debug-runs/`, not `runs/`.
 
