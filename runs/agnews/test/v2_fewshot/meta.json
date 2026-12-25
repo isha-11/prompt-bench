@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-25T01:27:35.814Z",
+  "provider": "nvidia",
+  "base_url": "https://integrate.api.nvidia.com/v1",
+  "requested_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "actual_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "actual_model_ids_returned": [
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+  ],
+  "prompt_name": "v2_fewshot",
+  "prompt_path": "prompts/agnews/v2_fewshot.json",
+  "prompt_sha256": "48b4a05f6c715eee266b905f67ba1546f862a88b3f4bed2685bd7989a107c7c3",
+  "dataset": "agnews",
+  "task": "single",
+  "split": "test",
+  "n": 1000,
+  "limit": null,
+  "params": {
+    "temperature": 0,
+    "max_tokens": 1024,
+    "max_tokens_overridden": false,
+    "concurrency": 2,
+    "rpm": 35,
+    "rpm_overridden": false,
+    "timeout_ms": 60000,
+    "max_retries": 5
+  },
+  "live_calls": 1000,
+  "cache_hits": 0,
+  "retries": 8,
+  "invalid_count": 2
+}
