@@ -1,6 +1,6 @@
 # Slot 02: Easy — AG News prompt ladder
 
-**Goal:** Four pre-planned AG News prompt variants evaluated on the 400-example dev slice, the best dev variant scored once on the 1,000-example test slice, and `reports/02-easy-agnews.md`. Also pins the AG News model in `config/model.json`.
+**Goal:** Four pre-planned AG News prompt variants evaluated on the 400-example dev slice, the best dev variant scored once on the 1,000-example test slice, and `reports/02-easy-agnews.md`. Also pins the project model in `config/model.json`.
 **Read:** `work/RULES.md`, `work/STATUS.md`, `README.md`, `docs/harness.md`, `data/DATASETS.md`, `data/agnews/labels.json`, `work/slots/02-easy-agnews.md`.
 **Needs:** Slot 01 done, U1 done, and this slot running on the assigned builder machine in its own checkout, with `.env` holding its provider key. If missing, stop. Do not edit `.env` in this slot.
 
@@ -13,7 +13,7 @@
      * If provider is `gemini`, prefer a `gemma-4` model (larger variant first); use a Flash-Lite model only if no Gemma 4 is listed.
    - Write `config/model.json`: `{"provider": "<provider>", "requested_model": "<chosen id>", "actual_model": null}`. Run `node bin/evalkit.js preflight`; show real output (actual model ID returned, 5 raw + parsed outputs, PASS/FAIL).
    - If preflight fails because the model is unusable or unavailable, or no actual model ID is returned, try the next candidate from the same preference order, update `requested_model`, and run preflight again. Record every attempt. If no candidate passes, stop and report. Do not switch provider or edit `.env`.
-   - When preflight passes, set `actual_model` in `config/model.json` to the model ID returned by the API. That is the **pinned model** for the AG News tier; later tiers may pin a different model on `main` before they start, but never change it within a tier. Record requested + actual ID in the report and in `work/STATUS.md` handover notes. Other machines get it by pulling `main`; never edit it there.
+   - When preflight passes, set `actual_model` in `config/model.json` to the model ID returned by the API. That is the **pinned model** for the whole project. Record requested + actual ID in the report and in `work/STATUS.md` handover notes. Other machines get it by pulling `main`; never edit it there.
 
 2. **Write four prompt variants** in `prompts/agnews/` (JSON prompt schema from `docs/harness.md`; `dataset: "agnews"`, `output_schema: "single"`). Use only canonical labels from `labels.json`; never include dev/test examples; few-shot examples come only from `data/agnews/train_pool.jsonl`:
    - `v0_baseline.json`: zero-shot; list the 4 labels; require JSON only: `{"label": "<label>"}`.

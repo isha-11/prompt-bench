@@ -6,10 +6,10 @@
 
 ## Do
 
-1. **No API calls, no reruns.** Pull every number from the tier reports and their `metrics.json`/`meta.json` files. If a number is missing, read the run files; do not call models or change prompts/data/tests. Tiers may use different pinned models: take each tier's requested + actual model from its report/`meta.json`, not from the current `config/model.json` (which only holds the active tier's pin).
+1. **No API calls, no reruns.** Pull every number from the tier reports and their `metrics.json`/`meta.json` files. If a number is missing, read the run files; do not call models or change prompts/data/tests.
 
 2. **Write `reports/00-summary.md`** containing:
-   - One table across tiers: tier, dataset, labels, dev/test n, model pinned for that tier (requested/actual), baseline → selected variant, dev primary metrics (accuracy or micro-F1, macro-F1) with 95% CIs for baseline and selected, test primary metrics for selected, invalid rate, live calls vs cache hits.
+   - One table across tiers: tier, dataset, labels, dev/test n, pinned model, baseline → selected variant, dev primary metrics (accuracy or micro-F1, macro-F1) with 95% CIs for baseline and selected, test primary metrics for selected, invalid rate, live calls vs cache hits.
    - For each tier: which prompt lever moved the dev metric and which did not (baseline vs definitions vs few-shot vs grouping/reasoning/multi-label as applicable), plus one or two concrete error patterns observed.
    - **Eval-dataset quality checklist** (state the status honestly for each):
      * Task match: prompt output schema matches `labels.json`; parser is exact + case-insensitive, invalid rate reported.
