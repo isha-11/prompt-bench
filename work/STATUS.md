@@ -9,7 +9,7 @@
 | 02 | Easy: AG News prompt ladder + report | 01, U1 | done |
 | 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | done |
 | 04 | Hard: GoEmotions prompt ladder + report | 01, U1, 02 | review |
-| 05 | Final summary + quality checklist | 02, 03, 04 | doing |
+| 05 | Final summary + quality checklist | 02, 03, 04 | review |
 
 `todo`, `doing`, `review`, `done`. Only the user sets `done` and moves the current slot on.
 
@@ -33,7 +33,7 @@ Slot 04 (GoEmotions) notes: keep the current model pin and `goemotions` `max_tok
 
 Slot 04 result (ready for review by claude, offline): built on grok, branch `slot-04`, provider `nvidia`, requested = actual `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; preflight PASS, `npm test` 75/75, `verify:slices` PASS, all four prompts validate, `config/` unchanged from `main`. Dev n=500, every run `max_tokens: 4096` (not overridden): v0 micro-F1 42.9 / macro-F1 37.2 / subset 38.0 (invalid 1), v1 41.0 / 41.0 / 25.6 (1), v2 45.6 / 43.2 / 31.4 (4), v3 45.4 / 41.7 / 34.0 (13). Every invalid is an empty `length` answer; no code-fence or label parse failures. Only definitions (v1 -> v2 micro-F1 +4.5 [2.1, 7.0]) is a clear step gain; few-shot did not help. Selected `v2_definitions` on dev macro-F1; single test run n=1,000: micro-F1 44.5 [42.1, 47.1], macro-F1 43.0 [37.3, 45.6], subset 31.1, invalid 7 (0.7%, all `length`). Main errors: under-predicting `neutral` and over-predicting `disapproval`. Full report: `reports/04-hard-goemotions.md`. Review finding, corrected in the report: 24 of 62 parenthetical cue phrases in the v2/v3 definitions (for example "well done", "my bad") have no `train_pool` row with that label, against the slot's grounding rule; not dev/test leakage; prompts and runs kept unchanged to avoid tuning after test.
 
-Slot 05 (final summary): taken over by grok at the user's request (planned for deepseek). Branch `slot-05` is cut from `slot-04` (including the review fix), because slot 04 is not yet merged to `main`; merge `slot-04` first. Offline only: no API calls, no new `runs/`.
+Slot 05 (final summary): taken over by grok at the user's request (planned for deepseek). Branch `slot-05` is cut from `slot-04` (including the review fix), because slot 04 is not yet merged to `main`; merge `slot-04` first. Offline only: no API calls, no new `runs/`. Result (ready for review): `reports/00-summary.md` with the cross-tier table, per-tier levers and error patterns, quality checklist, next levers and API usage (8,180 live calls and 20 cache hits in the 15 committed runs, plus 1,200 calls in the removed slot 02 pilot runs; no interrupted or resumed runs). Every quoted metric was checked against `metrics.json`/`meta.json` with an offline script; `runs/` unchanged from `slot-04`; `npm test` 75/75.
 
 Slot 01 is done and merged to `main` (built on the grok machine, reviewed by claude). Slices are committed under `data/` (agnews 400/1,000, banking77 400/1,000, goemotions 500/1,000) and `npm test` (73 offline tests) and `npm run verify:slices` pass. Notes for later slots: GoEmotions `grief`, `relief`, `pride` and `nervousness` have only 2 gold rows in dev and 2-4 in test, so per-label scores for them are noisy; few-shot examples come only from `data/<name>/train_pool.jsonl`; `config/model.json` is now created in slot 02 (committed), and `run` needs a non-null `actual_model`; `--limit` debug runs go to `cache/debug-runs/`, not `runs/`.
 
