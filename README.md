@@ -40,6 +40,7 @@ data/<name>/              dev.jsonl, test.jsonl, train_pool.jsonl, labels.json, 
 data/DATASETS.md          provenance, labels, leak results
 prompts/<dataset>/*.json  prompt variants (prompts/agnews/, prompts/banking77/, prompts/goemotions/)
 config/model.json         pinned provider and model (created in slot 02)
+config/decoding.json      per-dataset max_tokens ceilings
 runs/<dataset>/<split>/<variant>/   predictions.jsonl, metrics.json, meta.json (committed)
 reports/                  written reports (committed)
 cache/                    machine-local response cache (gitignored)
@@ -55,18 +56,22 @@ work/                     rules, status, slot instructions
 - `NVIDIA_API_KEY`
 - `GEMINI_API_KEY`
 
-Optional debugging overrides: `EVAL_MAX_TOKENS`, `EVAL_RPM` (both are recorded in `meta.json`). Provider and model are never set by environment variables; they come from `config/model.json`.
+Optional debugging overrides: `EVAL_MAX_TOKENS`, `EVAL_RPM` (both are recorded in `meta.json`). Provider and model are never set by environment variables; they come from `config/model.json`. `max_tokens` comes from `config/decoding.json`.
 
 ## Model pin
 
 `config/model.json` holds `provider`, `requested_model` and `actual_model`. Prompt comparisons are valid only on one model, so every tier uses the same actual model ID, and `run` stops if a response reports a different one.
+
+## Decoding
+
+`config/decoding.json` sets a `max_tokens` ceiling per dataset: `agnews` 1024, `banking77` 4096, `goemotions` 4096. Temperature is fixed at 0. Every variant and the test run within a tier use the same settings; different tiers may use different ceilings. `max_tokens` covers hidden reasoning plus visible output for the pinned reasoning model, and unused headroom costs nothing. `preflight` uses the `agnews` entry because its probes are AG News examples. Each run records its actual settings in `meta.json`; `compare` refuses runs with different `max_tokens`.
 
 ## Separate-harness setup
 
 Each model (for example grok, deepseek, claude) has its **own private clone** of this repo, on its own machine or in its own separate folder, with its own agent session. Never share a working folder between models.
 
 - **Per clone and machine-local, never committed:** `node_modules/`, `.env` (live-builder machines only; the reviewer does not need one), `cache/`, agent config and sessions.
-- **Committed and shared through git:** code, tests, `package.json`, `package-lock.json`, `data/`, `prompts/`, `runs/`, `reports/`, `config/model.json`, `work/`.
+- **Committed and shared through git:** code, tests, `package.json`, `package-lock.json`, `data/`, `prompts/`, `runs/`, `reports/`, `config/model.json`, `config/decoding.json`, `work/`.
 - The private git remote (`origin`) is the only shared state. Keep the repo private; never make it public.
 
 ## Sync workflow

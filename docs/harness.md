@@ -30,6 +30,19 @@ No other keys are allowed. Messages are built as: system, each few-shot user + a
 - `preflight` needs a non-null `requested_model`. `run` needs a non-null `actual_model`. `models` needs no config; it takes `--provider`.
 - **Model-pin rule:** prompt comparisons are valid only on one model. If any response's `model` differs from `actual_model`, `run` stops with an error and writes nothing. Never switch provider or model silently.
 
+## Decoding: `config/decoding.json`
+
+```json
+{ "max_tokens": { "agnews": 1024, "banking77": 4096, "goemotions": 4096 } }
+```
+
+- Committed. One positive integer `max_tokens` ceiling per dataset; all three dataset keys are required.
+- `temperature` is fixed at 0 in the harness.
+- Every variant and the test run within a tier use the same value, which is recorded in each run's `meta.json`. `compare` refuses runs whose `max_tokens` differ. Different tiers may use different ceilings.
+- `preflight` makes AG News dev calls, so it uses the `agnews` value.
+- `max_tokens` covers hidden reasoning plus visible output for the pinned reasoning model. It is a ceiling, not a reservation: responses that stop earlier are unaffected. `agnews` stays at 1024 to match its completed slot 02 runs; `banking77` and `goemotions` use 4096 for more reasoning headroom.
+- `EVAL_MAX_TOKENS` is a debugging override only; it is recorded in `meta.json` with `max_tokens_overridden: true`.
+
 ## Environment variables
 
 `.env` in the project root is machine-local, gitignored, and holds API keys only. Real environment variables win over `.env`. Never print, commit or copy keys.
@@ -38,13 +51,13 @@ No other keys are allowed. Messages are built as: system, each few-shot user + a
 |---|---|
 | `NVIDIA_API_KEY` | Key for NVIDIA NIM (`https://integrate.api.nvidia.com/v1`). |
 | `GEMINI_API_KEY` | Key for the Gemini OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai`). |
-| `EVAL_MAX_TOKENS` | Debugging only. Overrides `max_tokens` (default 1024). Recorded in `meta.json`. |
+| `EVAL_MAX_TOKENS` | Debugging only. Overrides the dataset's `max_tokens` from `config/decoding.json`. Recorded in `meta.json`. |
 | `EVAL_RPM` | Optional. Overrides the requests-per-minute limit. Recorded in `meta.json`. |
 
 ## Requests, retries, rate limit, cache
 
 - Endpoints: `POST /chat/completions` and `GET /models`, over plain `fetch` (no vendor SDK).
-- Decoding: `temperature` 0, `max_tokens` 1024. Same settings for every variant in a tier. Recorded in `meta.json` under `params`.
+- Decoding: `temperature` 0; `max_tokens` from `config/decoding.json` for the prompt's dataset. Same settings for every variant and the test run in a tier. Recorded in `meta.json` under `params`.
 - Concurrency 2. One shared rate limiter spaces request starts at least `60000 / rpm` ms apart: 35 RPM for nvidia, 25 RPM for gemini. Timeout 60 s per request.
 - On 429, 5xx, a network error, or an HTTP 200 whose body is an error or has no usable `choices[0].message`: up to 5 retries with exponential backoff (1 s, 2 s, 4 s, ... capped at 60 s), waiting at least `Retry-After` when sent. After the last retry the run stops and reports the error, and no outputs are written. Other 4xx errors are not retried. A well-formed reply whose `content` is `null` counts as an empty model answer (scored invalid).
 - **Cache** (`cache/`, gitignored, machine-local): successful responses stored by `sha256` of the stable JSON of (base URL, requested model, messages, `temperature`, `max_tokens`). Only responses whose `model` equals `config/model.json` `actual_model` are stored; failures, malformed bodies and wrong-model responses are never cached. A stored entry with a different model is ignored and re-requested, so a bad response never blocks a rerun and `cache/` never needs deleting.
@@ -55,7 +68,7 @@ No other keys are allowed. Messages are built as: system, each few-shot user + a
 | Command | What it does |
 |---|---|
 | `models --provider nvidia\|gemini` | Lists model IDs from `/models`. Needs that provider's key. |
-| `preflight` | Reads `config/model.json`; makes 5 live AG News dev calls (not cached); prints the model ID, raw output and parsed output for each, then `PASS` or `FAIL`. Fails if any response lacks a model ID, the IDs disagree, or an output does not parse. Never edits config. |
+| `preflight` | Reads `config/model.json` and the `agnews` entry of `config/decoding.json`; makes 5 live AG News dev calls (not cached); prints the model ID, raw output and parsed output for each, then `PASS` or `FAIL`. Fails if any response lacks a model ID, the IDs disagree, or an output does not parse. Never edits config. |
 | `run --prompt <path> --split dev\|test [--allow-test] [--limit N]` | Runs one variant. `--split test` needs `--allow-test`. `--limit` is for debugging and writes under `cache/debug-runs/`, not `runs/`. |
 | `score --run <dir>` | Offline: re-parses each stored raw output with the current parser and recomputes `metrics.json`. If the invalid count changes, `meta.json` `invalid_count` is updated and `rescored_at` added. |
 | `compare --runs <dir>...` | Dev table; deltas against the first run, each with a paired-bootstrap 95% CI. Refuses runs whose dataset, split, provider, requested model, actual model, `temperature` or `max_tokens` differ, and refuses test runs (there is no override). |

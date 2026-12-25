@@ -51,7 +51,7 @@
      * NVIDIA NIM: base URL `https://integrate.api.nvidia.com/v1`, key env `NVIDIA_API_KEY`.
      * Gemini OpenAI-compatible: base URL `https://generativelanguage.googleapis.com/v1beta/openai`, key env `GEMINI_API_KEY`.
      * Endpoints: `/chat/completions` and `/models`.
-     * Decoding: temperature `0`, `max_tokens` `256` (optional `EVAL_MAX_TOKENS` override for debugging only; record actual values). Same settings for every variant within a tier. Record request params.
+     * Decoding: temperature `0`, `max_tokens` (initial 256; now per-dataset from `config/decoding.json`, added after slot 02; optional `EVAL_MAX_TOKENS` override for debugging only; record actual values). Same settings for every variant within a tier. Record request params.
      * Requests: concurrency `2` by default, shared rate limiter at `35` RPM for nvidia / `25` RPM for gemini (optional `EVAL_RPM` override; record if used), timeout 60 s. On 429/5xx, retry up to 5 times with exponential backoff and honor `Retry-After`. Never silently switch provider or model. On final failure, stop and report the error.
    - **Parser:** strip surrounding whitespace and one optional ```json ... ``` or ``` ... ``` fence, parse exactly one JSON object. Single: require `label` string. Multi: require `labels` list of strings. Map each label to canonical by stripping whitespace/quotes then case-insensitive exact match; dedupe multi-label repeats. Unknown labels, missing/wrong-typed fields, non-JSON, or an empty label list make the prediction `invalid`; keep the raw output. No fuzzy matching. Multi-label order is ignored.
    - **Cache and runs:**

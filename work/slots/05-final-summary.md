@@ -1,7 +1,7 @@
 # Slot 05: Final summary and quality checklist
 
 **Goal:** `reports/00-summary.md` that ties the three tiers together and records what was learned and the quality limits of the benchmark.
-**Read:** `work/RULES.md`, `work/STATUS.md`, `docs/harness.md`, `data/DATASETS.md`, `config/model.json`, `reports/02-easy-agnews.md`, `reports/03-medium-banking77.md`, `reports/04-hard-goemotions.md`, and the `metrics.json`/`meta.json` files those reports link to. Read `work/slots/05-final-summary.md` only from the slot files.
+**Read:** `work/RULES.md`, `work/STATUS.md`, `docs/harness.md`, `data/DATASETS.md`, `config/model.json`, `config/decoding.json`, `reports/02-easy-agnews.md`, `reports/03-medium-banking77.md`, `reports/04-hard-goemotions.md`, and the `metrics.json`/`meta.json` files those reports link to. Read `work/slots/05-final-summary.md` only from the slot files.
 **Needs:** Slots 02, 03, and 04 done. If missing, stop. No `.env` or API key is needed; run offline in your own checkout.
 
 ## Do

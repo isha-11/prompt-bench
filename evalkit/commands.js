@@ -5,7 +5,7 @@ import { loadLabels, buildLabelIndex } from './labels.js';
 import { loadPrompt, buildMessages } from './prompt.js';
 import { parseOutput } from './parser.js';
 import { computeMetrics, primaryMetricNames, pairedDeltaCI } from './metrics.js';
-import { loadModelConfig, getApiKey, resolveRequestSettings } from './config.js';
+import { loadModelConfig, loadDecodingConfig, getApiKey, resolveRequestSettings } from './config.js';
 import { getProvider } from './providers.js';
 import { createHttpClient } from './client.js';
 import { runEval, loadSplit } from './runner.js';
@@ -148,10 +148,11 @@ export function formatErrors({ meta, total, errorCount, errors }) {
   return lines.join('\n');
 }
 
-function liveClient(providerName, paths, env) {
+function liveClient(providerName, paths, env, dataset = null) {
   const provider = getProvider(providerName);
   const apiKey = getApiKey(providerName, { envPath: paths.envPath, env });
-  const settings = resolveRequestSettings(providerName, env);
+  const decoding = dataset ? loadDecodingConfig(paths.decodingPath) : null;
+  const settings = resolveRequestSettings(providerName, env, decoding ? { maxTokens: decoding.max_tokens[dataset] } : {});
   const client = createHttpClient({
     baseUrl: provider.baseUrl,
     apiKey,
@@ -179,7 +180,7 @@ const PREFLIGHT_PROMPT = {
 /** Five live AG News dev calls (no cache). PASS needs every call to return the same model ID and a valid parse. */
 export async function preflightCommand({ paths, env = process.env, makeClient = liveClient, log = console.log }) {
   const config = loadModelConfig(paths.configPath, ['requested_model']);
-  const { provider, settings, client } = makeClient(config.provider, paths, env);
+  const { provider, settings, client } = makeClient(config.provider, paths, env, 'agnews');
   const labelsInfo = loadLabels(paths.dataDir, 'agnews');
   const rows = loadSplit(paths.dataDir, 'agnews', 'dev').slice(0, 5);
   log(`provider ${provider.name} (${provider.baseUrl})  requested_model ${config.requested_model}  temperature ${settings.temperature}  max_tokens ${settings.max_tokens}`);
@@ -217,6 +218,8 @@ export async function preflightCommand({ paths, env = process.env, makeClient = 
 export async function runCommand({ promptPath, split, allowTest, limit, paths, env = process.env, makeClient = liveClient, log = console.log }) {
   if (split === 'test' && !allowTest) throw new Error('--split test requires --allow-test (score the selected variant on test exactly once)');
   const config = loadModelConfig(paths.configPath, ['requested_model', 'actual_model']);
-  const { provider, settings, client } = makeClient(config.provider, paths, env);
+  const { prompt, errors } = loadPrompt(promptPath, paths.dataDir);
+  if (errors.length) throw new Error(`invalid prompt ${promptPath}:\n  - ${errors.join('\n  - ')}`);
+  const { provider, settings, client } = makeClient(config.provider, paths, env, prompt.dataset);
   return runEval({ promptPath, split, allowTest, limit, paths, config, client, provider, settings, log });
 }

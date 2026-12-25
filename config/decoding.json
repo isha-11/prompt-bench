@@ -1,0 +1,7 @@
+{
+  "max_tokens": {
+    "agnews": 1024,
+    "banking77": 4096,
+    "goemotions": 4096
+  }
+}

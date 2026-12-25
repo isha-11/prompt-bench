@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeJson } from '../evalkit/io.js';
-import { loadModelConfig, getApiKey, resolveRequestSettings } from '../evalkit/config.js';
+import { loadModelConfig, loadDecodingConfig, getApiKey, resolveRequestSettings } from '../evalkit/config.js';
 import { makeProject, removeProject } from './helpers/fixtures.js';
 
 const { root, paths } = makeProject();
@@ -40,6 +40,28 @@ test('bad provider, missing fields and wrong types are rejected', () => {
   assert.throws(() => loadModelConfig(file), /not valid JSON/);
 });
 
+test('reads per-dataset max_tokens from config/decoding.json', () => {
+  assert.deepEqual(loadDecodingConfig(paths.decodingPath), {
+    max_tokens: { agnews: 1024, banking77: 4096, goemotions: 4096 },
+  });
+});
+
+test('missing, invalid or incomplete decoding config fails clearly', () => {
+  const dir = path.join(root, 'config');
+  assert.throws(() => loadDecodingConfig(path.join(dir, 'absent-decoding.json')), /config\/decoding\.json not found/);
+  const file = path.join(dir, 'bad-decoding.json');
+  fs.writeFileSync(file, '{oops');
+  assert.throws(() => loadDecodingConfig(file), /not valid JSON/);
+  writeJson(file, { max_tokens: [] });
+  assert.throws(() => loadDecodingConfig(file), /"max_tokens" must be an object/);
+  writeJson(file, { max_tokens: { agnews: 1024, banking77: 4096 } });
+  assert.throws(() => loadDecodingConfig(file), /max_tokens for "goemotions" must be a positive integer/);
+  writeJson(file, { max_tokens: { agnews: 0, banking77: 4096, goemotions: 4096 } });
+  assert.throws(() => loadDecodingConfig(file), /max_tokens for "agnews" must be a positive integer/);
+  writeJson(file, { max_tokens: { agnews: 1024, banking77: 4096, goemotions: 4096, other: 1 } });
+  assert.throws(() => loadDecodingConfig(file), /unknown dataset "other"/);
+});
+
 test('API key comes from env or .env and its absence names the variable, not a value', () => {
   assert.throws(() => getApiKey('nvidia', { envPath: paths.envPath, env: {} }), /NVIDIA_API_KEY is not set/);
   fs.writeFileSync(paths.envPath, 'GEMINI_API_KEY=from-file\n');
@@ -60,6 +82,8 @@ test('request settings: temperature 0, max_tokens 1024, provider RPM; overrides 
     max_retries: 5,
   });
   assert.equal(resolveRequestSettings('gemini', {}).rpm, 25);
+  assert.equal(resolveRequestSettings('nvidia', {}, { maxTokens: 4096 }).max_tokens, 4096);
+  assert.equal(resolveRequestSettings('nvidia', { EVAL_MAX_TOKENS: '64' }, { maxTokens: 4096 }).max_tokens, 64);
   const o = resolveRequestSettings('nvidia', { EVAL_MAX_TOKENS: '64', EVAL_RPM: '10' });
   assert.equal(o.max_tokens, 64);
   assert.equal(o.max_tokens_overridden, true);
