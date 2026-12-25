@@ -1,8 +1,8 @@
 # Slot 04: Hard — GoEmotions prompt ladder
 
 **Goal:** Four pre-planned GoEmotions prompt variants evaluated on the 500-example dev slice, the best dev variant scored once on the 1,000-example test slice, and `reports/04-hard-goemotions.md`.
-**Read:** `work/RULES.md`, `work/STATUS.md`, `README.md`, `docs/harness.md`, `data/DATASETS.md`, `data/goemotions/labels.json`, `config/model.json`, `reports/02-easy-agnews.md` (pinned model ID only), `work/slots/04-hard-goemotions.md`.
-**Needs:** Slots 01 and 02 done, U1 done, and this slot running on the assigned builder machine in its own checkout, with `.env` holding the key for the provider in `config/model.json`. If missing, stop. Do not edit `.env` or `config/model.json` in this slot.
+**Read:** `work/RULES.md`, `work/STATUS.md`, `README.md`, `docs/harness.md`, `data/DATASETS.md`, `data/goemotions/labels.json`, `config/model.json`, `config/decoding.json`, `reports/02-easy-agnews.md` (pinned model ID only), `work/slots/04-hard-goemotions.md`.
+**Needs:** Slots 01 and 02 done, U1 done, and this slot running on the assigned builder machine in its own checkout, with `.env` holding the key for the provider in `config/model.json`. If missing, stop. Do not edit `.env`, `config/model.json`, or `config/decoding.json` in this slot.
 
 ## Do
 
@@ -36,7 +36,7 @@
 
 ## Check
 
-- `config/model.json` is unchanged from `main`; preflight's actual model ID equals its `actual_model`.
+- `config/model.json` and `config/decoding.json` are unchanged from `main`; preflight's actual model ID equals its `actual_model`; all four dev runs and the test run use `max_tokens: 4096` from `config/decoding.json` (recorded in `meta.json`).
 - `validate-prompt` passes for all four files; few-shot examples come only from `train_pool.jsonl` (ids listed), with at least one example per covered label.
 - Dev run directories exist for v0–v3 with n=500 each and `metrics.json`; same provider/actual model/settings.
 - Exactly one test run exists for the selected variant with n=1,000 and `--allow-test`.

@@ -27,7 +27,7 @@ Commands:
   validate-prompt <path>               Validate a prompt file; exits non-zero on failure
   help                                 Show this help
 
-Model, provider and decoding come from config/model.json and fixed defaults; .env holds API keys only.`;
+Model and provider come from config/model.json; max_tokens per dataset comes from config/decoding.json (temperature is fixed at 0); .env holds API keys only.`;
 
 const MULTI = new Set(['runs']);
 const FLAGS = new Set(['allow-test', 'help']);

@@ -24,7 +24,10 @@ export const EMO_ROWS = [
 ];
 
 /** Temporary project root with tiny agnews (single) and goemotions (multi) datasets and prompts. */
-export function makeProject({ config = { provider: 'nvidia', requested_model: 'vendor/model-a', actual_model: 'vendor/model-a' } } = {}) {
+export function makeProject({
+  config = { provider: 'nvidia', requested_model: 'vendor/model-a', actual_model: 'vendor/model-a' },
+  decoding = { max_tokens: { agnews: 1024, banking77: 4096, goemotions: 4096 } },
+} = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evalkit-test-'));
   const data = path.join(root, 'data');
   writeJson(path.join(data, 'agnews', 'labels.json'), { dataset: 'agnews', task: 'single', labels: AG_LABELS, label_notes: '' });
@@ -40,6 +43,7 @@ export function makeProject({ config = { provider: 'nvidia', requested_model: 'v
     );
   }
   if (config) writeJson(path.join(root, 'config', 'model.json'), config);
+  if (decoding) writeJson(path.join(root, 'config', 'decoding.json'), decoding);
   writeJson(path.join(root, 'prompts', 'agnews', 'baseline.json'), {
     name: 'baseline',
     dataset: 'agnews',

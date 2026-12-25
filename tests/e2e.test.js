@@ -5,7 +5,7 @@ import path from 'node:path';
 import { readJson, readJsonl, writeJson } from '../evalkit/io.js';
 import { runCommand, preflightCommand, compareRuns, listErrors, scoreRun } from '../evalkit/commands.js';
 import { createHttpClient } from '../evalkit/client.js';
-import { resolveRequestSettings } from '../evalkit/config.js';
+import { resolveRequestSettings, loadDecodingConfig } from '../evalkit/config.js';
 import { getProvider } from '../evalkit/providers.js';
 import { main, HELP } from '../evalkit/cli.js';
 import { makeProject, removeProject, fakeClient, lastUser, blockNetwork, AG_ROWS } from './helpers/fixtures.js';
@@ -34,8 +34,13 @@ function baselineResponder(messages) {
 }
 const perfectResponder = (messages) => `{"reasoning": "ok", "label": "${gold.get(articleText(messages))}"}`;
 
+function settingsFor(providerName, paths, env = {}, dataset = null) {
+  const maxTokens = dataset ? loadDecodingConfig(paths.decodingPath).max_tokens[dataset] : undefined;
+  return resolveRequestSettings(providerName, env, maxTokens ? { maxTokens } : {});
+}
+
 function injected(client) {
-  return (providerName) => ({ provider: getProvider(providerName), settings: resolveRequestSettings(providerName, {}), client });
+  return (providerName, paths, env, dataset) => ({ provider: getProvider(providerName), settings: settingsFor(providerName, paths, env, dataset), client });
 }
 
 const quiet = () => {};
@@ -118,6 +123,8 @@ test('multi-label run end-to-end', async () => {
   const { root, paths } = project;
   const client = fakeClient((messages) => (lastUser(messages).includes('furious') ? '{"labels": ["anger"]}' : '{"labels": ["joy"]}'));
   const r = await runCommand({ promptPath: path.join(root, 'prompts/goemotions/baseline.json'), split: 'dev', paths, env: {}, makeClient: injected(client), log: quiet });
+  assert.equal(client.calls[0].max_tokens, 4096);
+  assert.equal(readJson(path.join(r.outDir, 'meta.json')).params.max_tokens, 4096);
   assert.equal(r.metrics.schema, 'multi');
   assert.equal(r.metrics.n, 4);
   assert.ok(r.metrics.micro_f1 > 0 && r.metrics.micro_f1 < 1);
@@ -166,9 +173,9 @@ test('run stops when a response model differs from config actual_model', async (
 });
 
 function httpInjected(fetchImpl) {
-  return (providerName) => {
+  return (providerName, paths, env, dataset) => {
     const provider = getProvider(providerName);
-    const settings = resolveRequestSettings(providerName, {});
+    const settings = settingsFor(providerName, paths, env, dataset);
     return { provider, settings, client: createHttpClient({ baseUrl: provider.baseUrl, apiKey: 'test', rpm: 60_000, fetchImpl, sleep: async () => {} }) };
   };
 }
@@ -259,6 +266,15 @@ test('run fails clearly without config/model.json or with null actual_model', as
     );
   } finally {
     removeProject(nullActual.root);
+  }
+  const noDecoding = makeProject({ decoding: null });
+  try {
+    await assert.rejects(
+      runCommand({ promptPath: path.join(noDecoding.root, 'prompts/agnews/baseline.json'), split: 'dev', paths: noDecoding.paths, env: {}, makeClient: injected(fakeClient(perfectResponder)), log: quiet }),
+      /config\/decoding\.json not found/,
+    );
+  } finally {
+    removeProject(noDecoding.root);
   }
 });
 
