@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-25T04:30:41.524Z",
+  "provider": "nvidia",
+  "base_url": "https://integrate.api.nvidia.com/v1",
+  "requested_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "actual_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "actual_model_ids_returned": [
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+  ],
+  "prompt_name": "v1_multi_basic",
+  "prompt_path": "prompts/goemotions/v1_multi_basic.json",
+  "prompt_sha256": "66c8fcca0e36313734c4ad10ba056870224f14e247fc73fb2555e8f517344b04",
+  "dataset": "goemotions",
+  "task": "multi",
+  "split": "dev",
+  "n": 500,
+  "limit": null,
+  "params": {
+    "temperature": 0,
+    "max_tokens": 4096,
+    "max_tokens_overridden": false,
+    "concurrency": 2,
+    "rpm": 35,
+    "rpm_overridden": false,
+    "timeout_ms": 60000,
+    "max_retries": 5
+  },
+  "live_calls": 500,
+  "cache_hits": 0,
+  "retries": 6,
+  "invalid_count": 1
+}
