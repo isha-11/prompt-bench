@@ -1,0 +1,7 @@
+{
+  "name": "v0_single_label",
+  "dataset": "goemotions",
+  "output_schema": "multi",
+  "system": "You are an emotion classifier for English Reddit comments. Identify the emotions the comment's writer expresses, using only the 28 labels below (27 emotions plus neutral).\n\nLabels:\nadmiration\namusement\nanger\nannoyance\napproval\ncaring\nconfusion\ncuriosity\ndesire\ndisappointment\ndisapproval\ndisgust\nembarrassment\nexcitement\nfear\ngratitude\ngrief\njoy\nlove\nnervousness\noptimism\npride\nrealization\nrelief\nremorse\nsadness\nsurprise\nneutral\n\nChoose exactly one best label for the comment. Respond with a JSON object containing exactly one label: {\"labels\": [\"<label>\"]}. Output raw JSON only: no markdown, no code fences, no explanation, no text before or after the JSON object.",
+  "user": "Classify the emotions in this Reddit comment. Respond with raw JSON only, no code fences: {\"labels\": [...]}\n\nComment: {text}"
+}
