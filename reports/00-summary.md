@@ -34,8 +34,8 @@ Dev invalid rates for the baseline and selected variants: AG News 0 (0.0%) and 1
 ### AG News (easy, 4 labels)
 
 - **Definitions (v0 -> v1): no effect.** Macro-F1 +0.1 [-2.6, 2.9].
-- **Few-shot, 8 examples (v1 -> v2): best point estimate, not significant.** v2 vs v0 macro-F1 +1.9 [-0.3, 4.0].
-- **Reasoning field (v2 -> v3): no help.** v3 macro-F1 85.2, the same as v0.
+- **Few-shot, 8 examples (v1 -> v2): best point estimate, within noise.** Macro-F1 +1.7 [-0.5, 4.0], accuracy +1.5 [-0.7, 3.7].
+- **Reasoning field (v2 -> v3): made it worse.** Macro-F1 -1.8 [-3.6, -0.2], accuracy -1.7 [-3.7, -0.2]. Both CIs exclude zero, though only narrowly. v3 falls back to v0's level (macro-F1 85.2), and `v2_fewshot` stays the selected variant.
 - **Error patterns.** Sci/Tech read as Business when the story is about a tech company's money or deals (dev 24, test 70 rows; for example "Nortel lowers expectations"). Business read as World for strikes and government policy (dev 10, test 32 rows).
 
 ### BANKING77 (medium, 77 labels)
@@ -49,14 +49,14 @@ Dev invalid rates for the baseline and selected variants: AG News 0 (0.0%) and 1
 
 - **Multi-label output (v0 -> v1): mixed.** Macro-F1 +3.9 [-0.6, 9.1] but micro-F1 -1.9 [-4.7, 1.1] and subset accuracy 38.0 -> 25.6. The model over-predicted (1.66 labels per row against 1.16 gold).
 - **Definitions (v1 -> v2): helped on micro-F1.** Micro-F1 +4.5 [2.1, 7.0]; macro-F1 +2.2 [-2.6, 6.5] (within noise). Labels per row fell from 1.66 to 1.44. 24 of the 62 example cue phrases in these definitions are not found in a `train_pool` row with that label (for example "well done", "my bad"), against the slot rule. The lever is therefore "definitions plus some general-knowledge cue phrases". This was found in review and is recorded in the tier report. The prompts were not changed, because the test run had already been scored.
-- **Few-shot, 29 examples (v2 -> v3): no help.** Micro-F1 -0.2 [-2.9, 2.4], macro-F1 -1.5 [-4.4, 1.5]. It made the model more conservative (1.25 labels per row) and raised `length` truncations from 4 to 13 of 500.
+- **Few-shot, 29 examples (v2 -> v3): no help.** Micro-F1 -0.2 [-2.9, 2.4], macro-F1 -1.5 [-4.4, 1.5]. It made the model more conservative (1.25 labels per row) and raised `length` truncations from 4 to 13 of 500. These truncations were already present in v0, v1 and v2 (1, 1 and 4 rows), so few-shot made an existing failure more frequent rather than adding a new one.
 - **Error patterns.** The model reads emotion into comments raters marked `neutral` (test: 207 of 326 `neutral` rows missed). It also over-predicts `disapproval` (180 predictions against 46 gold on test).
 
 ### Across tiers
 
 - Definitions helped where labels are many and fine-grained (BANKING77 clearly; GoEmotions on micro-F1). They did nothing on AG News, whose four labels are self-explanatory.
-- Few-shot examples never produced a step gain whose CI excludes zero, in any tier. In two tiers they introduced a new invalid-output mode: stray code fences in BANKING77 and more `length` truncations in GoEmotions.
-- Asking for reasoning (AG News v3) gave nothing on a reasoning model that already thinks before answering.
+- Few-shot examples never produced a step gain whose CI excludes zero, in any tier. They also raised invalid outputs in two tiers: in BANKING77 they introduced a new mode (stray code fences, none in v0 to v2), and in GoEmotions they made existing `length` truncations more frequent (4 to 13 of 500).
+- Asking for reasoning (AG News v3) lowered dev scores against the few-shot prompt it was added to (macro-F1 -1.8 [-3.6, -0.2]) on a reasoning model that already thinks before answering.
 - The pinned model is a reasoning model. Every tier has some empty answers cut off at `max_tokens` (`finish_reason: "length"`), and these are scored invalid.
 
 ## Eval-dataset quality checklist
@@ -92,9 +92,11 @@ Test slices stay untouched. Any new idea is iterated and selected on dev only. A
 | GoEmotions | 4 dev + 1 test | 3,000 | 0 |
 | **Total** | **15** | **8,180** | **20** |
 
+Live calls count each row once. Retried requests (HTTP 429, 5xx, network errors or unusable replies, up to 5 per row; `docs/harness.md`) are recorded separately in each `meta.json` as `retries` and are not included above: AG News 31, BANKING77 12, GoEmotions 19, 62 in total.
+
 Calls not in the committed runs:
 
-- Three 256-token AG News pilot dev runs (v0-v2, 400 live calls each, 1,200 total). Their invalid rates (3, 27 and 35 of 400) led to the `max_tokens` fix; they were committed and then removed before the reruns, and remain in git history.
+- Three 256-token AG News pilot dev runs (v0-v2, 400 live calls each, 1,200 total). Their invalid rates (3, 27 and 35 of 400) led to the `max_tokens` fix; they were committed and then removed before the reruns, and remain in git history (removed in commit `e3aeb8a`). `reports/02-easy-agnews.md` says "four" pilot runs were removed, but it lists invalid counts for only three, and git history has only three; the summary uses three.
 - One 20-call AG News debug probe at `max_tokens` 1024. Its responses are the 20 cache hits in `runs/agnews/dev/v2_fewshot`.
 - Preflight runs (5 uncached calls each) in every live slot, plus short reachability probes of other models during slot 02 model selection. These were not logged in run files, so their exact count is unknown.
 
