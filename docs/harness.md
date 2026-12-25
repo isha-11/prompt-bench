@@ -19,7 +19,7 @@ No other keys are allowed. Messages are built as: system, each few-shot user + a
 
 `node bin/evalkit.js validate-prompt <path>` checks all of the above and exits non-zero on failure.
 
-## Model pin: `config/model.json`
+## Model pin per tier: `config/model.json`
 
 ```json
 { "provider": "nvidia", "requested_model": "vendor/model", "actual_model": "vendor/model" }
@@ -28,7 +28,8 @@ No other keys are allowed. Messages are built as: system, each few-shot user + a
 - Committed; created in slot 02. It is the only place provider and model are chosen. There are no provider or model environment overrides.
 - `provider` is `nvidia` or `gemini`. `requested_model` is what is sent in requests. `actual_model` is the `model` ID the API returns.
 - `preflight` needs a non-null `requested_model`. `run` needs a non-null `actual_model`. `models` needs no config; it takes `--provider`.
-- **Model-pin rule:** prompt comparisons are valid only on one model. If any response's `model` differs from `actual_model`, `run` stops with an error and writes nothing. Never switch provider or model silently.
+- **Model-pin rule (within a tier):** prompt comparisons are valid only on one model. `main` sets `config/model.json` before a tier starts and it stays unchanged for all variants and the single test run in that tier. If any response's `model` differs from `actual_model`, `run` stops with an error and writes nothing. Never switch provider or model silently or mid-tier.
+- **Different tiers may use different models.** Each run's `meta.json` and each tier report record the model used, so cross-tier comparisons also differ in model. AG News (slot 02) was scored on the reasoning model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; BANKING77 and GoEmotions pin the non-reasoning model `poolside/laguna-xs-2.1`, because the reasoning model hit `finish_reason: "length"` even at `max_tokens: 4096`.
 
 ## Decoding: `config/decoding.json`
 
@@ -40,7 +41,7 @@ No other keys are allowed. Messages are built as: system, each few-shot user + a
 - `temperature` is fixed at 0 in the harness.
 - Every variant and the test run within a tier use the same value, which is recorded in each run's `meta.json`. `compare` refuses runs whose `max_tokens` differ. Different tiers may use different ceilings.
 - `preflight` makes AG News dev calls, so it uses the `agnews` value.
-- `max_tokens` covers hidden reasoning plus visible output for the pinned reasoning model. It is a ceiling, not a reservation: responses that stop earlier are unaffected. `agnews` stays at 1024 to match its completed slot 02 runs; `banking77` and `goemotions` use 4096 for more reasoning headroom.
+- `max_tokens` covers hidden reasoning plus visible output for reasoning models (the slot 02 AG News model), and visible output only for non-reasoning models. It is a ceiling, not a reservation: responses that stop earlier are unaffected. `agnews` stays at 1024 to match its completed slot 02 runs; `banking77` and `goemotions` use 4096.
 - `EVAL_MAX_TOKENS` is a debugging override only; it is recorded in `meta.json` with `max_tokens_overridden: true`.
 
 ## Environment variables
