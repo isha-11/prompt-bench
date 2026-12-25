@@ -222,7 +222,7 @@ Real rows from `runs/goemotions/test/v2_definitions/predictions.jsonl`.
 |---|---|---|---|
 | `goemotions-test-0007` | Also one of my favorite parts of this story. | neutral | admiration |
 | `goemotions-test-0034` | Probably [NAME] tbh. I feel like what [NAME] did in the long run was a bit scummier, not by much tho. | neutral | disapproval |
-| `goemotions-test-0043` | Have you pulled an updated Batch Guidance sheet? If your tossing a lot of coffee out, it sounds like you might be brewing too much | neutral | caring |
+| `goemotions-test-0043` | Have you pulled an updated Batch Guidance sheet? If your tossing a lot of coffee out, it sounds like you might be brewing too much. | neutral | caring |
 | `goemotions-test-0025` | Nice, I saw them during the Demo and was pretty impressed | admiration, approval | admiration |
 | `goemotions-test-0003` | Not yet! But I waiting for a miracle any year now!! | desire, surprise | desire, excitement, optimism |
 | `goemotions-test-0009` | Here, kiddo. Happy cake day. You need it more than I do. | caring, excitement | caring, joy |
@@ -237,7 +237,7 @@ Several of these are arguable rather than clear model errors: "Also one of my fa
 
 ## Which levers helped on dev
 
-- **Multi-label output (v0 -> v1): mixed, not a clear win.** Allowing several labels raised macro-F1 by +3.9 [-0.6, 9.1] (recall on smaller labels went up) but lowered micro-F1 by -1.9 [-4.7, 1.1] and subset accuracy from 38.0 to 25.6. The model over-predicted (1.66 labels per row vs 1.16 gold), mostly `disapproval` (91 predictions for 23 gold), `annoyance`, `approval` and `caring`.
+- **Multi-label output (v0 -> v1): mixed, not a clear win.** Allowing several labels raised macro-F1 by +3.9 [-0.6, 9.1] (recall on smaller labels went up) but lowered micro-F1 by -1.9 [-4.7, 1.1] and subset accuracy from 38.0 to 25.6. The model over-predicted (1.66 labels per row vs 1.16 gold), mostly `disapproval` (91 predictions for 23 gold, 76 of them wrong), then by wrong predictions `annoyance` (44), `approval` (37), `surprise` (34), `amusement` (33) and `excitement` (33).
 - **Definitions (v1 -> v2): helped.** The lever is definitions plus cue phrases, 22 of which are not grounded in `train_pool` (see Prompts). Micro-F1 +4.5 [2.1, 7.0], the only step-to-step change whose CI excludes zero. Precision rose (micro P 34.9 -> 41.1), predicted labels per row fell from 1.66 to 1.44, and `neutral` recall rose from 30.7 to 41.0. The macro-F1 step (+2.2 [-2.6, 6.5]) is inside the noise. Against v0, v2 is the only variant whose macro-F1 CI excludes zero (+6.0 [0.2, 11.0]).
 - **Few-shot (v2 -> v3): did not help.** Micro-F1 -0.2 [-2.9, 2.4] and macro-F1 -1.5 [-4.4, 1.5], both inside the noise. The examples made the model more conservative (1.25 labels per row; subset accuracy 31.4 -> 34.0; `disapproval` predictions 79 -> 56), but recall fell (macro R 54.1 -> 48.7), and `length` truncations rose from 4 to 13 of 500, each counted as an empty prediction. It did not fix the main error, `neutral` recall (41.0 -> 40.4).
 
@@ -245,6 +245,7 @@ Several of these are arguable rather than clear model errors: "Also one of my fa
 
 - **Public benchmark.** GoEmotions is public; the model's pretraining exposure cannot be verified, so absolute scores may be inflated. The signal is the within-tier comparison of variants on the same slice and model.
 - **Definition grounding.** 24 of the 62 parenthetical cue phrases in the v2/v3 definitions are not found in a `train_pool` row with that label, against the slot rule (see Prompts). Prompts and runs were left unchanged to avoid tuning after test.
+- **v0 prompt wording.** The v0 system message asks for exactly one label, but its user message (shared with v1–v3) says "Classify the emotions" and shows `{"labels": [...]}`. The model followed the system message (1.00 predicted labels per row), so this had no visible effect; the prompt was left unchanged.
 - **Single run.** One run per variant at temperature 0; no repeat runs, so run-to-run variance of the API is not measured.
 - **Slice source.** Dev and test are stratified random slices of the official GoEmotions test split (`data/DATASETS.md`), not production traffic.
 - **Confidence intervals.** Dev CIs are wide (±3.5–4 points for micro-F1, wider for macro-F1). Most step-to-step deltas are inside the noise; only v1 -> v2 micro-F1 and v0 -> v2 macro-F1 exclude zero.
