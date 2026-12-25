@@ -1,0 +1,5100 @@
+{
+  "schema": "single",
+  "n": 1000,
+  "accuracy": 0.809,
+  "macro_precision": 0.8218964590757396,
+  "macro_recall": 0.8089999999999999,
+  "macro_f1": 0.8054249071878944,
+  "invalid_count": 2,
+  "invalid_rate": 0.002,
+  "ci95": {
+    "method": "paired percentile bootstrap over examples",
+    "resamples": 1000,
+    "seed": 42,
+    "accuracy": {
+      "low": 0.785,
+      "high": 0.833
+    },
+    "macro_f1": {
+      "low": 0.7812192300676142,
+      "high": 0.8282598934127663
+    }
+  },
+  "per_label": {
+    "World": {
+      "precision": 0.7533333333333333,
+      "recall": 0.904,
+      "f1": 0.8218181818181819,
+      "support": 250,
+      "predicted": 300
+    },
+    "Sports": {
+      "precision": 0.9598393574297188,
+      "recall": 0.956,
+      "f1": 0.9579158316633266,
+      "support": 250,
+      "predicted": 249
+    },
+    "Business": {
+      "precision": 0.7077464788732394,
+      "recall": 0.804,
+      "f1": 0.752808988764045,
+      "support": 250,
+      "predicted": 284
+    },
+    "Sci/Tech": {
+      "precision": 0.8666666666666667,
+      "recall": 0.572,
+      "f1": 0.689156626506024,
+      "support": 250,
+      "predicted": 165
+    }
+  },
+  "confusion_matrix": {
+    "rows_gold": [
+      "World",
+      "Sports",
+      "Business",
+      "Sci/Tech"
+    ],
+    "cols_pred": [
+      "World",
+      "Sports",
+      "Business",
+      "Sci/Tech",
+      "INVALID"
+    ],
+    "matrix": [
+      [
+        226,
+        8,
+        11,
+        5,
+        0
+      ],
+      [
+        7,
+        239,
+        2,
+        1,
+        1
+      ],
+      [
+        32,
+        1,
+        201,
+        16,
+        0
+      ],
+      [
+        35,
+        1,
+        70,
+        143,
+        1
+      ]
+    ]
+  },
+  "per_example": [
+    {
+      "id": "agnews-test-0001",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0002",
+      "gold": "World",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0003",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0004",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0005",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0006",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0007",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0008",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0009",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0010",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0011",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0012",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0013",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0014",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0015",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0016",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0017",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0018",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0019",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0020",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0021",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0022",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0023",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0024",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0025",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0026",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0027",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0028",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0029",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0030",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0031",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0032",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0033",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0034",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0035",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0036",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0037",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0038",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0039",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0040",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0041",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0042",
+      "gold": "World",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0043",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0044",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0045",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0046",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0047",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0048",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0049",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0050",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0051",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0052",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0053",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0054",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0055",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0056",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0057",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0058",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0059",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0060",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0061",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0062",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0063",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0064",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0065",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0066",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0067",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0068",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0069",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0070",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0071",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0072",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0073",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0074",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0075",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0076",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0077",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0078",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0079",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0080",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0081",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0082",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0083",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0084",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0085",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0086",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0087",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0088",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0089",
+      "gold": "World",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0090",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0091",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0092",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0093",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0094",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0095",
+      "gold": "World",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0096",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0097",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0098",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0099",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0100",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0101",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0102",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0103",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0104",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0105",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0106",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0107",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0108",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0109",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0110",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0111",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0112",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0113",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0114",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0115",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0116",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0117",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0118",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0119",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0120",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0121",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0122",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0123",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0124",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0125",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0126",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0127",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0128",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0129",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0130",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0131",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0132",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0133",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0134",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0135",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0136",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0137",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0138",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0139",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0140",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0141",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0142",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0143",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0144",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0145",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0146",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0147",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0148",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0149",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0150",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0151",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0152",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0153",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0154",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0155",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0156",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0157",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0158",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0159",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0160",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0161",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0162",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0163",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0164",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0165",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0166",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0167",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0168",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0169",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0170",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0171",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0172",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0173",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0174",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0175",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0176",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0177",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0178",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0179",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0180",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0181",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0182",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0183",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0184",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0185",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0186",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0187",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0188",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0189",
+      "gold": "World",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0190",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0191",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0192",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0193",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0194",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0195",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0196",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0197",
+      "gold": "World",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0198",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0199",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0200",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0201",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0202",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0203",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0204",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0205",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0206",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0207",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0208",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0209",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0210",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0211",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0212",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0213",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0214",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0215",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0216",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0217",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0218",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0219",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0220",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0221",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0222",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0223",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0224",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0225",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0226",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0227",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0228",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0229",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0230",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0231",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0232",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0233",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0234",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0235",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0236",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0237",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0238",
+      "gold": "Sports",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0239",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0240",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0241",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0242",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0243",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0244",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0245",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0246",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0247",
+      "gold": "Business",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0248",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0249",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0250",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0251",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0252",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0253",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0254",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0255",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0256",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0257",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0258",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0259",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0260",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0261",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0262",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0263",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0264",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0265",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0266",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0267",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0268",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0269",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0270",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0271",
+      "gold": "Sports",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0272",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0273",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0274",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0275",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0276",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0277",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0278",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0279",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0280",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0281",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0282",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0283",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0284",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0285",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0286",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0287",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0288",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0289",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0290",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0291",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0292",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0293",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0294",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0295",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0296",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0297",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0298",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0299",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0300",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0301",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0302",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0303",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0304",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0305",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0306",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0307",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0308",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0309",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0310",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0311",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0312",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0313",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0314",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0315",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0316",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0317",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0318",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0319",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0320",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0321",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0322",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0323",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0324",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0325",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0326",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0327",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0328",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0329",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0330",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0331",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0332",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0333",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0334",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0335",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0336",
+      "gold": "World",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0337",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0338",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0339",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0340",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0341",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0342",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0343",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0344",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0345",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0346",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0347",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0348",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0349",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0350",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0351",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0352",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0353",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0354",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0355",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0356",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0357",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0358",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0359",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0360",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0361",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0362",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0363",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0364",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0365",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0366",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0367",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0368",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0369",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0370",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0371",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0372",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0373",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0374",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0375",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0376",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0377",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0378",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0379",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0380",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0381",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0382",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0383",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0384",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0385",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0386",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0387",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0388",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0389",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0390",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0391",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0392",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0393",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0394",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0395",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0396",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0397",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0398",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0399",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0400",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0401",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0402",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0403",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0404",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0405",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0406",
+      "gold": "Sports",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0407",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0408",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0409",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0410",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0411",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0412",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0413",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0414",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0415",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0416",
+      "gold": "Sci/Tech",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0417",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0418",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0419",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0420",
+      "gold": "World",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0421",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0422",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0423",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0424",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0425",
+      "gold": "World",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0426",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0427",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0428",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0429",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0430",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0431",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0432",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0433",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0434",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0435",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0436",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0437",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0438",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0439",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0440",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0441",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0442",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0443",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0444",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0445",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0446",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0447",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0448",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0449",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0450",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0451",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0452",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0453",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0454",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0455",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0456",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0457",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0458",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0459",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0460",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0461",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0462",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0463",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0464",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0465",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0466",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0467",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0468",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0469",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0470",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0471",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0472",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0473",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0474",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0475",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0476",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0477",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0478",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0479",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0480",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0481",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0482",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0483",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0484",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0485",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0486",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0487",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0488",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0489",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0490",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0491",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0492",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0493",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0494",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0495",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0496",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0497",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0498",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0499",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0500",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0501",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0502",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0503",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0504",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0505",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0506",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0507",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0508",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0509",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0510",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0511",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0512",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0513",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0514",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0515",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0516",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0517",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0518",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0519",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0520",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0521",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0522",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0523",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0524",
+      "gold": "World",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0525",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0526",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0527",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0528",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0529",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0530",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0531",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0532",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0533",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0534",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0535",
+      "gold": "Sports",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0536",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0537",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0538",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0539",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0540",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0541",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0542",
+      "gold": "Sports",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0543",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0544",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0545",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0546",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0547",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0548",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0549",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0550",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0551",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0552",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0553",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0554",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0555",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0556",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0557",
+      "gold": "World",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0558",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0559",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0560",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0561",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0562",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0563",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0564",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0565",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0566",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0567",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0568",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0569",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0570",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0571",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0572",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0573",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0574",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0575",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0576",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0577",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0578",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0579",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0580",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0581",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0582",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0583",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0584",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0585",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0586",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0587",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0588",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0589",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0590",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0591",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0592",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0593",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0594",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0595",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0596",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0597",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0598",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0599",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0600",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0601",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0602",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0603",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0604",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0605",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0606",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0607",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0608",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0609",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0610",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0611",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0612",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0613",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0614",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0615",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0616",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0617",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0618",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0619",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0620",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0621",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0622",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0623",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0624",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0625",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0626",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0627",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0628",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0629",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0630",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0631",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0632",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0633",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0634",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0635",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0636",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0637",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0638",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0639",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0640",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0641",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0642",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0643",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0644",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0645",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0646",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0647",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0648",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0649",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0650",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0651",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0652",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0653",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0654",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0655",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0656",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0657",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0658",
+      "gold": "Sports",
+      "pred": null
+    },
+    {
+      "id": "agnews-test-0659",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0660",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0661",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0662",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0663",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0664",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0665",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0666",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0667",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0668",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0669",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0670",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0671",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0672",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0673",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0674",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0675",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0676",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0677",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0678",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0679",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0680",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0681",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0682",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0683",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0684",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0685",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0686",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0687",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0688",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0689",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0690",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0691",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0692",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0693",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0694",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0695",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0696",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0697",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0698",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0699",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0700",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0701",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0702",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0703",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0704",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0705",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0706",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0707",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0708",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0709",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0710",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0711",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0712",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0713",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0714",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0715",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0716",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0717",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0718",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0719",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0720",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0721",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0722",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0723",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0724",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0725",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0726",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0727",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0728",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0729",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0730",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0731",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0732",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0733",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0734",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0735",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0736",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0737",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0738",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0739",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0740",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0741",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0742",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0743",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0744",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0745",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0746",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0747",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0748",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0749",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0750",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0751",
+      "gold": "Sci/Tech",
+      "pred": null
+    },
+    {
+      "id": "agnews-test-0752",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0753",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0754",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0755",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0756",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0757",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0758",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0759",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0760",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0761",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0762",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0763",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0764",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0765",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0766",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0767",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0768",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0769",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0770",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0771",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0772",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0773",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0774",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0775",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0776",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0777",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0778",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0779",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0780",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0781",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0782",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0783",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0784",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0785",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0786",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0787",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0788",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0789",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0790",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0791",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0792",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0793",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0794",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0795",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0796",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0797",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0798",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0799",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0800",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0801",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0802",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0803",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0804",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0805",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0806",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0807",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0808",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0809",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0810",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0811",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0812",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0813",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0814",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0815",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0816",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0817",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0818",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0819",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0820",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0821",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0822",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0823",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0824",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0825",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0826",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0827",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0828",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0829",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0830",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0831",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0832",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0833",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0834",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0835",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0836",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0837",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0838",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0839",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0840",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0841",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0842",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0843",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0844",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0845",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0846",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0847",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0848",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0849",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0850",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0851",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0852",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0853",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0854",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0855",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0856",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0857",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0858",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0859",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0860",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0861",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0862",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0863",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0864",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0865",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0866",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0867",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0868",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0869",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0870",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0871",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0872",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0873",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0874",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0875",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0876",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0877",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0878",
+      "gold": "World",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0879",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0880",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0881",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0882",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0883",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0884",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0885",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0886",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0887",
+      "gold": "Sports",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0888",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0889",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0890",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0891",
+      "gold": "Business",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0892",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0893",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0894",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0895",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0896",
+      "gold": "World",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0897",
+      "gold": "Sports",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0898",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0899",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0900",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0901",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0902",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0903",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0904",
+      "gold": "Sports",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0905",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0906",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0907",
+      "gold": "Sports",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0908",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0909",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0910",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0911",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0912",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0913",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0914",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0915",
+      "gold": "Business",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0916",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0917",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0918",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0919",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0920",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0921",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0922",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0923",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0924",
+      "gold": "Sports",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0925",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0926",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0927",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0928",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0929",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0930",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0931",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0932",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0933",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0934",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0935",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0936",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0937",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0938",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0939",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0940",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0941",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0942",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0943",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0944",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0945",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0946",
+      "gold": "World",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0947",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0948",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0949",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0950",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0951",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0952",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0953",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0954",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0955",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0956",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0957",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0958",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0959",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0960",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0961",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0962",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0963",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0964",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0965",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0966",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0967",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0968",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0969",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0970",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0971",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0972",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0973",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0974",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0975",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0976",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0977",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0978",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0979",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0980",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0981",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0982",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0983",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0984",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0985",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0986",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0987",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0988",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-0989",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0990",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0991",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0992",
+      "gold": "Business",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0993",
+      "gold": "Sci/Tech",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0994",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0995",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0996",
+      "gold": "Sci/Tech",
+      "pred": "Business"
+    },
+    {
+      "id": "agnews-test-0997",
+      "gold": "Sports",
+      "pred": "Sports"
+    },
+    {
+      "id": "agnews-test-0998",
+      "gold": "World",
+      "pred": "World"
+    },
+    {
+      "id": "agnews-test-0999",
+      "gold": "Sci/Tech",
+      "pred": "Sci/Tech"
+    },
+    {
+      "id": "agnews-test-1000",
+      "gold": "Sports",
+      "pred": "Sports"
+    }
+  ]
+}
