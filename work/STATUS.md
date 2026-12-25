@@ -7,7 +7,7 @@
 | 01 | Harness, data slices, offline tests | — | done |
 | U1 | **User:** put the provider key in `.env` on each live-builder machine (deepseek and grok), then mark U1 done | 01 | done |
 | 02 | Easy: AG News prompt ladder + report | 01, U1 | done |
-| 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | todo |
+| 03 | Medium: BANKING77 prompt ladder + report | 01, U1, 02 | doing |
 | 04 | Hard: GoEmotions prompt ladder + report | 01, U1, 02 | todo |
 | 05 | Final summary + quality checklist | 02, 03, 04 | todo |
 
