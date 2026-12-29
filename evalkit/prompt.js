@@ -1,6 +1,7 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import { loadLabels } from './labels.js';
-import { sha256 } from './io.js';
+import { readJsonl, sha256 } from './io.js';
 
 const ALLOWED_KEYS = new Set(['name', 'dataset', 'output_schema', 'system', 'few_shot', 'user']);
 const REQUIRED_KEYS = ['name', 'dataset', 'output_schema', 'system', 'user'];
@@ -85,16 +86,36 @@ export function validatePromptObject(prompt, dataDir) {
   return errors;
 }
 
+const POOL_REF_RE = /\{train_pool:(([a-z0-9]+)-train-\d+)\}/g;
+
+/** Replace {train_pool:<id>} references with the row's text (JSON-escaped), so hashes match the full prompt. */
+function expandPoolRefs(fileText, dataDir) {
+  const pools = new Map();
+  const errors = new Set();
+  const text = fileText.replace(POOL_REF_RE, (ref, id, dataset) => {
+    if (!pools.has(dataset)) {
+      const file = path.join(dataDir, dataset, 'train_pool.jsonl');
+      pools.set(dataset, fs.existsSync(file) ? new Map(readJsonl(file).map((r) => [r.id, r.text])) : null);
+    }
+    const pool = pools.get(dataset);
+    if (pool === null) errors.add(`${dataset} text is not downloaded; run: npm run build:slices -- ${dataset}`);
+    else if (!pool.has(id)) errors.add(`few-shot reference ${id} is not in the train pool`);
+    else return JSON.stringify(pool.get(id)).slice(1, -1);
+    return ref;
+  });
+  return { text, errors: [...errors] };
+}
+
 export function loadPrompt(file, dataDir) {
   if (!fs.existsSync(file)) throw new Error(`prompt file not found: ${file}`);
-  const text = fs.readFileSync(file, 'utf8');
+  const { text, errors: refErrors } = expandPoolRefs(fs.readFileSync(file, 'utf8'), dataDir);
   let prompt;
   try {
     prompt = JSON.parse(text);
   } catch (err) {
     return { prompt: null, hash: sha256(text), errors: [`invalid JSON: ${err.message}`] };
   }
-  return { prompt, hash: sha256(text), errors: validatePromptObject(prompt, dataDir) };
+  return { prompt, hash: sha256(text), errors: [...refErrors, ...validatePromptObject(prompt, dataDir)] };
 }
 
 export function buildMessages(prompt, text) {

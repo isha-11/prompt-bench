@@ -1,13 +1,20 @@
 #!/usr/bin/env node
 // Offline verification of the committed slices in data/. Exits non-zero on any failure.
+import fs from 'node:fs';
 import path from 'node:path';
-import { PROJECT_ROOT, DATASETS } from '../evalkit/paths.js';
+import { PROJECT_ROOT, DATASETS, TEXT_NOT_COMMITTED } from '../evalkit/paths.js';
 import { verifyDataset } from '../evalkit/slices.js';
 
 const dataDir = path.join(PROJECT_ROOT, 'data');
 let failed = 0;
+let skipped = 0;
 
 for (const name of DATASETS) {
+  if (TEXT_NOT_COMMITTED.has(name) && !['dev', 'test', 'train_pool'].some((s) => fs.existsSync(path.join(dataDir, name, `${s}.jsonl`)))) {
+    skipped++;
+    console.log(`\n=== ${name} ===\nSKIPPED: text is not committed; run: npm run build:slices -- ${name}`);
+    continue;
+  }
   const { errors, report } = verifyDataset(dataDir, name);
   console.log(`\n=== ${name} ===`);
   if (report) {
@@ -38,5 +45,5 @@ for (const name of DATASETS) {
   }
 }
 
-console.log(failed ? `\n${failed} dataset(s) failed verification` : '\nAll slices verified.');
+console.log(failed ? `\n${failed} dataset(s) failed verification` : (skipped ? `\nCommitted slices verified; ${skipped} dataset(s) not downloaded.` : '\nAll slices verified.'));
 process.exitCode = failed ? 1 : 0;

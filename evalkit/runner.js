@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readJsonl, writeJson, writeJsonl, toPosix } from './io.js';
 import { loadLabels, buildLabelIndex } from './labels.js';
+import { TEXT_NOT_COMMITTED } from './paths.js';
 import { loadPrompt, buildMessages } from './prompt.js';
 import { parseOutput } from './parser.js';
 import { createCache, cachedChat } from './cache.js';
@@ -16,7 +17,10 @@ export class ModelMismatchError extends Error {
 
 export function loadSplit(dataDir, dataset, split) {
   const file = path.join(dataDir, dataset, `${split}.jsonl`);
-  if (!fs.existsSync(file)) throw new Error(`data file not found: ${file}`);
+  if (!fs.existsSync(file)) {
+    const hint = TEXT_NOT_COMMITTED.has(dataset) ? `; its text is not committed, run: npm run build:slices -- ${dataset}` : '';
+    throw new Error(`data file not found: ${file}${hint}`);
+  }
   return readJsonl(file);
 }
 
@@ -97,7 +101,7 @@ export async function runEval({ promptPath, split, allowTest = false, limit = nu
       valid: parsed.valid,
       error: parsed.error,
       finish_reason: response.finish_reason ?? null,
-      text: row.text,
+      ...(TEXT_NOT_COMMITTED.has(prompt.dataset) ? {} : { text: row.text }),
     };
     done++;
     if (done % 50 === 0 || done === rows.length) log(`  ${done}/${rows.length} (live ${liveCalls}, cached ${cacheHits})`);

@@ -3,11 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROJECT_ROOT, DATASETS } from '../evalkit/paths.js';
+import { PROJECT_ROOT, DATASETS, TEXT_NOT_COMMITTED } from '../evalkit/paths.js';
 import { readJsonl, readJson, writeJson } from '../evalkit/io.js';
 import { allocate, buildEvalSlices, buildTrainPool, normalizeText, rarestLabel, verifyDataset, SLICE_SPECS } from '../evalkit/slices.js';
 
 const dataDir = path.join(PROJECT_ROOT, 'data');
+// AG News text is not committed; its checks run once `npm run build:slices -- agnews` has downloaded it.
+const skipFor = (name) =>
+  TEXT_NOT_COMMITTED.has(name) && !fs.existsSync(path.join(dataDir, name, 'dev.jsonl')) ? `${name} text is not downloaded` : false;
 
 test('normalizeText lowercases and collapses whitespace', () => {
   assert.equal(normalizeText('  Hello\n\tWORLD  again '), 'hello world again');
@@ -60,7 +63,7 @@ test('buildTrainPool excludes eval texts and meets per-label targets', () => {
 });
 
 for (const name of DATASETS) {
-  test(`committed ${name} slices pass verification`, () => {
+  test(`committed ${name} slices pass verification`, { skip: skipFor(name) }, () => {
     const { errors, report } = verifyDataset(dataDir, name);
     assert.deepEqual(errors, []);
     const spec = SLICE_SPECS[name];
@@ -69,7 +72,7 @@ for (const name of DATASETS) {
     assert.ok(report.counts.train_pool <= 2000);
   });
 
-  test(`committed ${name} slices: unique IDs, labels exist, no dev/test text duplicates`, () => {
+  test(`committed ${name} slices: unique IDs, labels exist, no dev/test text duplicates`, { skip: skipFor(name) }, () => {
     const labels = new Set(readJson(path.join(dataDir, name, 'labels.json')).labels);
     const dev = readJsonl(path.join(dataDir, name, 'dev.jsonl'));
     const test_ = readJsonl(path.join(dataDir, name, 'test.jsonl'));
@@ -88,12 +91,12 @@ for (const name of DATASETS) {
 test('verification flags recorded duplicate counts that disagree with the data', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'evalkit-slices-'));
   try {
-    fs.cpSync(path.join(dataDir, 'agnews'), path.join(tmp, 'agnews'), { recursive: true });
-    const metaFile = path.join(tmp, 'agnews', 'slices_meta.json');
+    fs.cpSync(path.join(dataDir, 'banking77'), path.join(tmp, 'banking77'), { recursive: true });
+    const metaFile = path.join(tmp, 'banking77', 'slices_meta.json');
     const meta = readJson(metaFile);
-    assert.deepEqual(verifyDataset(tmp, 'agnews').errors, []);
+    assert.deepEqual(verifyDataset(tmp, 'banking77').errors, []);
     writeJson(metaFile, { ...meta, duplicates: { ...meta.duplicates, within_dev: 3 } });
-    assert.match(verifyDataset(tmp, 'agnews').errors.join('\n'), /duplicates\.within_dev is 3, measured 0/);
+    assert.match(verifyDataset(tmp, 'banking77').errors.join('\n'), /duplicates\.within_dev is 3, measured 0/);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

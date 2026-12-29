@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 export const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const DATASETS = ['agnews', 'banking77', 'goemotions'];
+// Article text of these datasets is not redistributed: it stays out of git, and runs refer to rows by ID.
+export const TEXT_NOT_COMMITTED = new Set(['agnews']);
 export const SPLITS = ['dev', 'test'];
 
 export function resolvePaths(root = PROJECT_ROOT, overrides = {}) {

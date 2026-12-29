@@ -74,6 +74,25 @@ test('loadPrompt reports invalid JSON', () => {
   assert.match(loaded.hash, /^[0-9a-f]{64}$/);
 });
 
+test('few-shot train_pool references expand to the row text and hash like the full prompt', () => {
+  const pool = path.join(paths.dataDir, 'agnews', 'train_pool.jsonl');
+  const text = 'He said "hi" \\ $& bye';
+  const shot = (user) => ({ ...base, few_shot: [{ user, assistant: '{"label": "World"}' }] });
+  const file = path.join(root, 'prompts', 'refs.json');
+  const full = path.join(root, 'prompts', 'full.json');
+  writeJson(file, shot('{train_pool:agnews-train-0001}'));
+  writeJson(full, shot(text));
+  assert.match(loadPrompt(file, paths.dataDir).errors.join(), /agnews text is not downloaded/);
+  fs.writeFileSync(pool, JSON.stringify({ id: 'agnews-train-0001', text, label: 'World' }) + '\n');
+  const loaded = loadPrompt(file, paths.dataDir);
+  assert.deepEqual(loaded.errors, []);
+  assert.equal(loaded.prompt.few_shot[0].user, text);
+  assert.equal(loaded.hash, loadPrompt(full, paths.dataDir).hash);
+  writeJson(file, shot('{train_pool:agnews-train-9999}'));
+  assert.match(loadPrompt(file, paths.dataDir).errors.join(), /agnews-train-9999 is not in the train pool/);
+  fs.rmSync(pool);
+});
+
 test('validate-prompt CLI exits 0 for valid and 1 for invalid prompts', async () => {
   const out = [];
   const log = (s) => out.push(s);

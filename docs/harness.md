@@ -12,7 +12,7 @@ Plain JavaScript ESM, Node.js 20+, no build step. CLI: `node bin/evalkit.js <com
 | `dataset` | yes | `agnews`, `banking77` or `goemotions`. Must match a `data/<dataset>/labels.json`. |
 | `output_schema` | yes | `single` (model returns `{"label": "..."}`) or `multi` (`{"labels": ["...", ...]}`). Must equal the dataset's `task`. |
 | `system` | yes | System message. |
-| `few_shot` | no | List of `{"user": string, "assistant": string}`. Assistant content must be a JSON object string with canonical labels. |
+| `few_shot` | no | List of `{"user": string, "assistant": string}`. Assistant content must be a JSON object string with canonical labels. `{train_pool:<row id>}` in `user` is replaced by that train-pool row's text; AG News prompts use this because their text is not committed. |
 | `user` | yes | User message template containing `{text}` exactly once. |
 
 No other keys are allowed. Messages are built as: system, each few-shot user + assistant pair, then `user` with `{text}` replaced literally by the input text. Extra keys in a model response (for example `reasoning`) are ignored; only `label` / `labels` is read.
@@ -81,7 +81,7 @@ Each command accepts only the options listed above. A mistyped or unknown option
 
 `runs/<dataset>/<split>/<prompt_name>/`:
 
-- `predictions.jsonl`: `id`, `gold`, `raw`, `prediction`, `valid`, `error`, `finish_reason`, `text`.
+- `predictions.jsonl`: `id`, `gold`, `raw`, `prediction`, `valid`, `error`, `finish_reason`, `text` (no `text` for AG News; `errors` reads it from `data/` if downloaded).
 - `metrics.json`: all metrics below, per-label tables, confusion matrix (single), and `per_example` gold/prediction pairs so `score` and `compare` recompute CIs identically.
 - `meta.json`: timestamp, provider, base URL, requested model, actual model, model IDs returned, prompt path and SHA-256, dataset, split, `n`, decoding and rate-limit params (with override flags), live calls, cache hits, retries, invalid count.
 

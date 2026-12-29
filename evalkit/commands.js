@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readJson, readJsonl, writeJson, writeJsonl } from './io.js';
 import { loadLabels, buildLabelIndex } from './labels.js';
+import { PROJECT_ROOT, TEXT_NOT_COMMITTED } from './paths.js';
 import { loadPrompt, buildMessages } from './prompt.js';
 import { parseOutput } from './parser.js';
 import { computeMetrics, primaryMetricNames, pairedDeltaCI } from './metrics.js';
@@ -125,7 +126,14 @@ export function formatCompare(result) {
   return lines.join('\n');
 }
 
-export function listErrors({ runDir, limit = null }) {
+/** Rows of datasets whose text is not committed get it back from data/ once it has been downloaded. */
+function withText(rows, meta, dataDir) {
+  if (!TEXT_NOT_COMMITTED.has(meta.dataset) || !fs.existsSync(path.join(dataDir, meta.dataset, `${meta.split}.jsonl`))) return rows;
+  const texts = new Map(loadSplit(dataDir, meta.dataset, meta.split).map((r) => [r.id, r.text]));
+  return rows.map((r) => ({ ...r, text: texts.get(r.id) }));
+}
+
+export function listErrors({ runDir, limit = null, dataDir = path.join(PROJECT_ROOT, 'data') }) {
   const { meta, predictions } = readRun(runDir);
   const wrong = predictions.filter((p) => {
     if (!p.valid) return true;
@@ -133,7 +141,7 @@ export function listErrors({ runDir, limit = null }) {
     const g = new Set(p.gold);
     return p.prediction.length !== g.size || p.prediction.some((l) => !g.has(l));
   });
-  return { meta, total: predictions.length, errorCount: wrong.length, errors: limit ? wrong.slice(0, limit) : wrong };
+  return { meta, total: predictions.length, errorCount: wrong.length, errors: withText(limit ? wrong.slice(0, limit) : wrong, meta, dataDir) };
 }
 
 export function formatErrors({ meta, total, errorCount, errors }) {
@@ -142,7 +150,7 @@ export function formatErrors({ meta, total, errorCount, errors }) {
     const show = (v) => (Array.isArray(v) ? v.join(', ') : v);
     lines.push('');
     lines.push(`${e.id}  gold: ${show(e.gold)}  pred: ${e.valid ? show(e.prediction) : `INVALID (${e.error})`}`);
-    lines.push(`  text: ${e.text ?? ''}`);
+    lines.push(`  text: ${e.text ?? `(not committed; run: npm run build:slices -- ${meta.dataset})`}`);
     if (!e.valid) lines.push(`  raw: ${JSON.stringify(e.raw).slice(0, 300)}`);
   }
   return lines.join('\n');

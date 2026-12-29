@@ -135,7 +135,7 @@ export async function main(argv, { paths = resolvePaths(), log = console.log, en
     }
     case 'errors': {
       if (!args.run) throw new Error('errors needs --run <dir>');
-      log(formatErrors(listErrors({ runDir: abs(args.run), limit: intOption(args.limit, 'limit') })));
+      log(formatErrors(listErrors({ runDir: abs(args.run), dataDir: paths.dataDir, limit: intOption(args.limit, 'limit') })));
       return 0;
     }
     case 'validate-prompt': {

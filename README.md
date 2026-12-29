@@ -12,6 +12,7 @@ A learning project for evaluating prompts and improving them with planned levers
 - Install: `npm ci` (installs exactly the versions in the committed `package-lock.json`).
 - Dependencies are pinned exactly: `dotenv` (reads `.env`) and `hyparquet` (reads the Hugging Face parquet files when rebuilding slices). The evaluated runner uses plain `fetch`, no vendor SDK.
 - Tests need no network and no `.env`: `npm test`.
+- AG News article text is not in this repo, because the dataset card lists its license as `unknown`. Scores, predictions and row IDs are here. To run AG News prompts yourself, download the text with `npm run build:slices -- agnews`.
 
 ## Commands
 
@@ -28,6 +29,7 @@ node bin/evalkit.js validate-prompt prompts/agnews/baseline.json
 npm test
 npm run verify:slices
 npm run build:slices        # rebuild data/ from Hugging Face (network)
+npm run build:slices -- agnews   # download only the AG News text
 ```
 
 ## Layout

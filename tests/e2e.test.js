@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readJson, readJsonl, writeJson } from '../evalkit/io.js';
-import { runCommand, preflightCommand, compareRuns, listErrors, scoreRun } from '../evalkit/commands.js';
+import { runCommand, preflightCommand, compareRuns, listErrors, formatErrors, scoreRun } from '../evalkit/commands.js';
 import { createHttpClient } from '../evalkit/client.js';
 import { resolveRequestSettings, loadDecodingConfig } from '../evalkit/config.js';
 import { getProvider } from '../evalkit/providers.js';
@@ -114,9 +114,13 @@ test('mocked end-to-end: run -> score -> compare -> errors', async () => {
   // errors lists the wrong and invalid rows with text
   const errs = listErrors({ runDir: r1.outDir });
   assert.equal(errs.errorCount, 2);
+  // AG News text stays out of committed runs and is read back from data/ when present
+  assert.ok(readJsonl(path.join(r1.outDir, 'predictions.jsonl')).every((p) => !('text' in p)));
+  assert.match(formatErrors(listErrors({ runDir: r1.outDir, dataDir: path.join(root, 'no-data') })), /text: \(not committed; run: npm run build:slices -- agnews\)/);
   const errOut = [];
   assert.equal(await main(['errors', '--run', r1.outDir, '--limit', '1'], { paths, log: (s) => errOut.push(s), env: {} }), 0);
   assert.match(errOut.join('\n'), /2 of 6 rows misclassified \(showing 1\)/);
+  assert.match(errOut.join('\n'), /text: (Bank profits|New chip)/);
 });
 
 test('multi-label run end-to-end', async () => {
