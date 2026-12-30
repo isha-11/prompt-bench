@@ -37,10 +37,7 @@ More detail, with real mistakes: [BANKING77](reports/03-medium-banking77.md), [G
 
 ## Limits
 
-- It's one model, and each prompt ran once.
-- I didn't score the first prompts on the test set, so I can't say how much of each gain holds there.
-- The datasets are public, so the model may have seen them in training.
-- Some phrases in the GoEmotions prompts didn't come from the training data, which broke my own rule.
+It's one model with one run per prompt, on public datasets it may have seen in training. The reports linked above cover the rest.
 
 ## Run it
 
